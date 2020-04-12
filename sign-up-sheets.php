@@ -3,7 +3,7 @@
 Plugin Name: Sign-up Sheets
 Plugin URI: https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/
 Description: An online sign-up sheet manager where your users/volunteers can sign up for tasks
-Version: 1.0.11
+Version: 1.0.12
 Author: Fetch Designs
 Author URI: https://www.fetchdesigns.com/
 License: GPL2
@@ -44,7 +44,7 @@ class DLS_Sign_Up_Sheet
     public $db_version = '1.0';
     private $wp_roles;
     public $detailed_errors = false;
-    public $go_pro = '<div style="float: right; padding: .6em; text-align: center;" id="dls-sus-go-pro"><a class="button-primary" href="https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/" target="_blank">Upgrade to <strong>Sign-up Sheets Pro</strong></a></div>';
+    public $go_pro = '<div style="float: right; padding: .6em; text-align: center;" id="dls-sus-go-pro"><a class="button-secondary" href="https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/" target="_blank">Upgrade to <strong>Sign-up Sheets Pro</strong></a></div>';
     
     public function __construct()
     {
@@ -93,6 +93,8 @@ class DLS_Sign_Up_Sheet
             'id' => false,
             'list_title' => 'Current Sign-up Sheets',
         ), $atts ) );
+
+        $return = '';
         
         if ($id === false && !empty($_GET['sheet_id'])) $id = $_GET['sheet_id'];
         
@@ -147,14 +149,14 @@ class DLS_Sign_Up_Sheet
                     <div class="dls-sus-sheet">
                         <h2>'.$sheet->title.'</h2>
                 ';
-        	    
+
 			    $submitted = (isset($_POST['mode']) && $_POST['mode'] == 'submitted');
 			    $err = 0;
 			    $success = false;
-			    
+
 			    // Process Sign-up Form
 			    if ($submitted) {
-                    
+
 				    //Error Handling
 				    if (
 					    empty($_POST['signup_firstname'])
@@ -184,7 +186,7 @@ class DLS_Sign_Up_Sheet
                     }
                     
 			    }
-                
+
                 // Display Sign-up Form
 			    if (!$submitted || $err) {
 				    if (isset($_GET['task_id'])) {
@@ -192,7 +194,7 @@ class DLS_Sign_Up_Sheet
 					    return $return;
 				    }
 			    }
-			    
+
 			    // Sheet Details
 			    if (!$submitted || $success || $err) {
 	                $return .= '
@@ -200,7 +202,7 @@ class DLS_Sign_Up_Sheet
 	                    <p>'.$sheet->details.'</p>
 	                    <h3>Sign up below...</h3>
 	                ';
-				    
+
 	                // Tasks
 	                if (!($tasks = $this->data->get_tasks($sheet->id))) {
 	                    $return .= '<p>No tasks were found.</p>';
@@ -221,7 +223,7 @@ class DLS_Sign_Up_Sheet
 	                                        <td>'.$task->title.'</td>
 	                                        <td>
 	                                        ';
-	                                        
+
                                             $i=1;
                                             $signups = $this->data->get_signups($task->id);
                                             foreach ($signups AS $signup) {
@@ -233,7 +235,7 @@ class DLS_Sign_Up_Sheet
 											    if ($i != 1) $return .= '<br />';
 	                                    	    $return .= '#'.$i.': <a href="'.$this->request_uri.'task_id='.$task->id.'">Sign up &raquo;</a>';
 										    }
-										    
+
 										    $return .= '
 										    </td>
 	                                    </tr>
@@ -307,7 +309,7 @@ class DLS_Sign_Up_Sheet
         add_options_page('Sign-up Sheets Settings', 'Sign-up Sheets', 'manage_options', $this->admin_settings_slug, array(&$this, 'admin_options'));
 
         // Utility Menu
-        add_menu_page('Sign-up Sheets', 'Sign-up Sheets', 'manage_signup_sheets', $this->admin_settings_slug.'_sheets', array(&$this, 'admin_sheet_page'), plugins_url( '/images/admin-icon.png', __FILE__ ));
+        add_menu_page('Sign-up Sheets', 'Sign-up Sheets', 'manage_signup_sheets', $this->admin_settings_slug.'_sheets', array(&$this, 'admin_sheet_page'));
         add_submenu_page($this->admin_settings_slug.'_sheets', 'Sign-up Sheets ', 'All Sheets', 'manage_signup_sheets', $this->admin_settings_slug.'_sheets', array(&$this, 'admin_sheet_page'));
         add_submenu_page($this->admin_settings_slug.'_sheets', 'Add New Sheet', 'Add New', 'manage_signup_sheets', $this->admin_settings_slug.'_modify_sheet', array(&$this, 'admin_modify_sheet_page'));
     }
@@ -590,7 +592,7 @@ class DLS_Sign_Up_Sheet
         $err = 0;
         
         // Process form if submitted
-        if($submitted) {
+        if ($submitted) {
             
             // Sheet
             try {
@@ -601,7 +603,7 @@ class DLS_Sign_Up_Sheet
                 // Tasks
                 echo '<div class="updated"><p><strong>'.__('Sheet saved.', 'dls-sus-menu').'</strong></p></div>';
                 $sheet_id = ($add) ? $this->data->wpdb->insert_id : $_GET['sheet_id'];
-                $tasks = $this->data->get_tasks($_GET['sheet_id']);
+                $tasks = (!empty($_GET['sheet_id'])) ? $this->data->get_tasks($_GET['sheet_id']) : array();
                 $tasks_to_delete = array();
                 $tasks_to_update = array();
                 $qty_to_update = array();
@@ -612,19 +614,22 @@ class DLS_Sign_Up_Sheet
                 }
                 
                 // Queue for removal: tasks where the fields were emptied out
-                for ($i = 0; $i < $count; $i++) {
-                    if (empty($_POST['task_title'][$i])) {
-                        if (!empty($_POST['task_id'][$i])) $tasks_to_delete[] = $_POST['task_id'][$i];
-                        continue;
-                    } else {
-                        $tasks_to_update[] = $_POST['task_id'][$i];
-                        $signup_count = count($this->data->get_signups($_POST['task_id'][$i]));
-                        if ($signup_count > $_POST['task_qty'][$i]) {
-                            $err++;
-                            if (!empty($err)) echo '<div class="error"><p><strong>'.__('The number of spots for task "'.$task->title.'" cannot be set below '.$signup_count.' because it currently has '.$signup_count.' '.(($signup_count > 1) ? 'people' : 'person').' signed up.  Please clear some spots first before updating this task.').'</strong></p></div>';
+                if (!empty($count)) {
+                    for ($i = 0; $i < $count; $i++) {
+                        if (empty($_POST['task_title'][$i])) {
+                            if (!empty($_POST['task_id'][$i])) $tasks_to_delete[] = $_POST['task_id'][$i];
+                            continue;
+                        } else {
+                            $tasks_to_update[] = $_POST['task_id'][$i];
+                            $signup_count = count($this->data->get_signups($_POST['task_id'][$i]));
+                            if ($signup_count > $_POST['task_qty'][$i]) {
+                                $err++;
+                                if (!empty($err)) echo '<div class="error"><p><strong>'.__('The number of spots for task "'.$task->title.'" cannot be set below '.$signup_count.' because it currently has '.$signup_count.' '.(($signup_count > 1) ? 'people' : 'person').' signed up.  Please clear some spots first before updating this task.').'</strong></p></div>';
+                            }
                         }
                     }
                 }
+
                 // Queue for removal: tasks that are no longer in the list
                 foreach ($tasks AS $task) {
                     if (!in_array($task->id, $_POST['task_id'])) {
@@ -642,7 +647,7 @@ class DLS_Sign_Up_Sheet
                     foreach ($keys_to_process AS $key) {
                         if (empty($_POST['task_title'][$key])) continue;
                         foreach ($this->data->tables['task']['allowed_fields'] AS $field=>$nothing) {
-                            $task_data['task_'.$field] = $_POST['task_'.$field][$key];
+                            $task_data['task_'.$field] = (isset($_POST['task_' . $field])) ? $_POST['task_'.$field][$key] : '';
                             $task_data['task_position'] = $i;
                         }
                         $task_data['task_sheet_id'] = $sheet_id;
@@ -720,7 +725,7 @@ class DLS_Sign_Up_Sheet
                     <input type="text" id="sheet_title" name="sheet_title" value="'.((isset($f['sheet_title']) ? esc_attr($f['sheet_title']) : '')).'" size="60">
                     
                     <label for="sheet_date">Date:</label>
-                    <input type="text" id="sheet_date" name="sheet_date" value="'.((isset($f['sheet_date']) && $f['sheet_date'] != '0000-00-00') ? date('m/d/Y', strtotime($f['sheet_date'])) : '').'" size="20" class="dls-sus-datepicker">
+                    <input type="text" id="sheet_date" name="sheet_date" value="'.((isset($f['sheet_date']) && $f['sheet_date'] != '0000-00-00') ? date(get_option('date_format'), strtotime($f['sheet_date'])) : '').'" size="20" class="dls-sus-datepicker">
                 </p>
                 <p>
                     <label for="sheet_details">Details:</label><br />
@@ -831,22 +836,31 @@ class DLS_Sign_Up_Sheet
         
         echo '
             <style type="text/css">
-                ';
-
-                // Remove spacing if no bulk actions
-                if (count(DLS_SUS_List_Table::get_bulk_actions()) === 0) {
-                    echo '
-                    .dls_sus .tablenav.top {
-                        clear: none;
-                        float: right;
-                        width: 50%;
-                        }
-                    ';
+                #toplevel_page_dls-sus-settings_sheets .dashicons-before::before,
+                #dls-sus-go-pro a::before {
+                    font-family: "dls-sign-up-sheets";
+                    content: "b";
                 }
                 
-                echo '
+                #dls-sus-go-pro a {
+                    vertical-align: middle;
+                }
+                
+                #dls-sus-go-pro a::before {
+                    margin-right: .4em;
+                    vertical-align: middle;
+                }
             </style>
         ';
+
+        $pluginData = get_plugin_data(__FILE__);
+
+        wp_enqueue_style(
+            $this->plugin_prefix . '-icon-font',
+            plugins_url('css/icon-font/styles.css', __FILE__),
+            array(),
+            $pluginData['Version']
+        );
     }
     
     /**

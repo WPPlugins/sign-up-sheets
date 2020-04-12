@@ -81,8 +81,8 @@ class DLS_SUS_Data
     }
     
     /**
-    * Get number of sheets
-    */
+     * Get number of sheets
+     */
     public function get_sheet_count($trash=false)
     { 
         $results = $this->wpdb->get_results("
@@ -168,10 +168,12 @@ class DLS_SUS_Data
     }
     
     /**
-    * Get number of signups on a specific sheet
-    * 
-    * @param    int    sheet id
-    */
+     * Get number of signups on a specific sheet
+     *
+     * @param    int    sheet id
+     *
+     * @return int
+     */
     public function get_sheet_signup_count($id)
     {
         $results = $this->wpdb->get_results($this->wpdb->prepare("
@@ -183,10 +185,12 @@ class DLS_SUS_Data
     }
     
     /**
-    * Get number of total spots on a specific sheet
-    * 
-    * @param    int    sheet id
-    */
+     * Get number of total spots on a specific sheet
+     *
+     * @param    int    sheet id
+     *
+     * @return string
+     */
     public function get_sheet_total_spots($id)
     {
         $results = $this->wpdb->get_results($this->wpdb->prepare("
@@ -200,7 +204,9 @@ class DLS_SUS_Data
      * Add a new sheet
      * 
      * @param    array    array of fields and values to insert
+     *
      * @return    mixed    false if insert fails
+     * @throws DLS_SUS_Data_Exception
      */
     public function add_sheet($fields)
     {
@@ -220,7 +226,9 @@ class DLS_SUS_Data
      * 
      * @param    array    array of fields and values to insert
      * @param   int     sheet id
+     *
      * @return    mixed    false if insert fails
+     * @throws DLS_SUS_Data_Exception
      */
     public function add_task($fields, $sheet_id)
     {
@@ -238,7 +246,9 @@ class DLS_SUS_Data
      * 
      * @param   array   array of fields and values to insert
      * @param   int     task id
+     *
      * @return  mixed   false if insert fails
+     * @throws DLS_SUS_Data_Exception
      */
     public function add_signup($fields, $task_id)
     {
@@ -258,13 +268,15 @@ class DLS_SUS_Data
         if ($result === false) throw new DLS_SUS_Data_Exception('Error adding signup.'. (($this->detailed_errors === true) ? '.. '.print_r(mysql_error(), true) : ''));
         return $result;
     }
-    
+
     /**
      * Update a sheet
-     * 
-     * @param    int        sheet id
-     * @param    array     array of fields and values to update
-     * @return    mixed    number of rows update or false if fails
+     *
+     * @param array $fields
+     * @param int   $id sheet id
+     *
+     * @return mixed    number of rows update or false if fails
+     * @throws DLS_SUS_Data_Exception
      */
     public function update_sheet($fields, $id)
     {
@@ -272,19 +284,25 @@ class DLS_SUS_Data
         $clean_fields = array_intersect_key($clean_fields, $this->tables['sheet']['allowed_fields']);
         if (isset($clean_fields['date'])) {
             if ($clean_fields['date'] == '') $clean_fields['date'] = '0000-00-00';
+            error_log('--------------');
+            error_log(($clean_fields['date']));
+            $clean_fields['date'] = str_replace('/', '-', $clean_fields['date']);
+            error_log(strtotime($clean_fields['date']));
             if ($clean_fields['date'] != '0000-00-00') $clean_fields['date'] = date('Y-m-d', strtotime($clean_fields['date']));
         }
         $result = $this->wpdb->update($this->tables['sheet']['name'], $clean_fields, array('id' => $id), null, array('%d'));
         if ($result === false) throw new DLS_SUS_Data_Exception('Error updating sheet.'. (($this->detailed_errors === true) ? '... '.print_r(mysql_error(), true) : ''));
         return $result;
     }
-    
+
     /**
      * Update a task
-     * 
-     * @param    int        task id
-     * @param    array     array of fields and values to update
-     * @return    mixed    number of rows update or false if fails
+     *
+     * @param array $fields array of fields and values to update
+     * @param int   $id     task id
+     *
+     * @return mixed number of rows update or false if fails
+     * @throws DLS_SUS_Data_Exception
      */
     public function update_task($fields, $id)
     {
@@ -304,10 +322,13 @@ class DLS_SUS_Data
     }
     
     /**
-    * Delete a sheet and all associated tasks and signups
-    * 
-    * @param    int     sheet id
-    */
+     * Delete a sheet and all associated tasks and signups
+     *
+     * @param int $id sheet id
+     *
+     * @return true
+     * @throws DLS_SUS_Data_Exception
+     */
     public function delete_sheet($id)
     {
         $tasks = $this->get_tasks($id);
@@ -315,27 +336,27 @@ class DLS_SUS_Data
             // Delete Signups
             if ($this->wpdb->query($this->wpdb->prepare("DELETE FROM ".$this->tables['signup']['name']." WHERE task_id = %d" , $task->id)) === false) {
                 throw new DLS_SUS_Data_Exception('Error deleting signups from task #'.$task->id.' on sheet.'. (($this->detailed_errors === true) ? '.. '.print_r(mysql_error(), true) : ''));
-                return false;
             }
         }
         // Delete Tasks
         if ($this->wpdb->query($this->wpdb->prepare("DELETE FROM ".$this->tables['task']['name']." WHERE sheet_id = %d" , $id)) === false) {
             throw new DLS_SUS_Data_Exception('Error deleting tasks on sheet.'. (($this->detailed_errors === true) ? '.. '.print_r(mysql_error(), true) : ''));
-            return false;
         }
         // Delete Sheet
         if ($this->wpdb->query($this->wpdb->prepare("DELETE FROM ".$this->tables['sheet']['name']." WHERE id = %d" , $id)) === false) {
             throw new DLS_SUS_Data_Exception('Error deleting sheet.'. (($this->detailed_errors === true) ? '.. '.print_r(mysql_error(), true) : ''));
-            return false;
         }
         return true;
     }
     
     /**
-    * Delete a task
-    * 
-    * @param    int     task id
-    */
+     * Delete a task
+     *
+     * @param int $id task id
+     *
+     * @return bool|int
+     * @throws DLS_SUS_Data_Exception
+     */
     public function delete_task($id)
     {
         $result = $this->wpdb->query($this->wpdb->prepare("DELETE FROM ".$this->tables['task']['name']." WHERE id = %d" , $id));
@@ -344,10 +365,13 @@ class DLS_SUS_Data
     }
     
     /**
-    * Delete a signup
-    * 
-    * @param    int     signup id
-    */
+     * Delete a signup
+     *
+     * @param int $id signup id
+     *
+     * @return bool|int
+     * @throws DLS_SUS_Data_Exception
+     */
     public function delete_signup($id)
     {
         $result = $this->wpdb->query($this->wpdb->prepare("DELETE FROM ".$this->tables['signup']['name']." WHERE id = %d" , $id));
@@ -356,10 +380,13 @@ class DLS_SUS_Data
     }
     
     /**
-    * Copy a sheet and all tasks to a new sheet for editing
-    * 
-    * @param    int     sheet id
-    */
+     * Copy a sheet and all tasks to a new sheet for editing
+     *
+     * @param    int     sheet id
+     *
+     * @return int
+     * @throws DLS_SUS_Data_Exception
+     */
     public function copy_sheet($id)
     {
         $new_fields = array();
@@ -387,13 +414,14 @@ class DLS_SUS_Data
     }
     
     /**
-    * Remove prefix from keys of an array and return records that were cleaned
-    * 
-    * @param    array   input array
-    * @param    string  the prefix
-    * @return   array   records that were cleaned
-    */
-    public function clean_array($input=array(), $prefix=false)
+     * Remove prefix from keys of an array and return records that were cleaned
+     *
+     * @param array $input
+     * @param string|false $prefix
+     *
+     * @return array|false records that were cleaned
+     */
+    public function clean_array($input = array(), $prefix = false)
     {
         if (!is_array($input)) return false;
         $clean_fields = array();
@@ -406,11 +434,11 @@ class DLS_SUS_Data
     }
     
     /**
-    * Remove slashes from strings, arrays and objects
-    * 
-    * @param    mixed   input data
-    * @return   mixed   cleaned input data
-    */
+     * Remove slashes from strings, arrays and objects
+     *
+     * @param    mixed   input data
+     * @return   mixed   cleaned input data
+     */
     public function stripslashes_full($input)
     {
         if (is_array($input)) {
