@@ -3,7 +3,7 @@
 Plugin Name: Sign-up Sheets
 Plugin URI: https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/
 Description: An online sign-up sheet manager where your users/volunteers can sign up for tasks
-Version: 1.0.10
+Version: 1.0.11
 Author: Fetch Designs
 Author URI: https://www.fetchdesigns.com/
 License: GPL2
@@ -45,20 +45,20 @@ class DLS_Sign_Up_Sheet
     private $wp_roles;
     public $detailed_errors = false;
     public $go_pro = '<div style="float: right; padding: .6em; text-align: center;" id="dls-sus-go-pro"><a class="button-primary" href="https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/" target="_blank">Upgrade to <strong>Sign-up Sheets Pro</strong></a></div>';
-
+    
     public function __construct()
     {
         $this->data = new DLS_SUS_Data();
-
+        
         if (get_option('dls_sus_detailed_errors') === 'true') {
             $this->detailed_errors = true;
             $this->data->detailed_errors = true;
         }
-
+        
         $plugin = plugin_basename(__FILE__);
-
+        
         $this->plugin_path = dirname(__FILE__).'/';
-
+        
         $this->request_uri = $_SERVER['REQUEST_URI'] . ((strstr($_SERVER['REQUEST_URI'], '?') === false) ? '?' : '&amp;');
 
         $this->all_sheets_uri = substr($_SERVER['REQUEST_URI'], 0, strpos($_SERVER['REQUEST_URI'], "sheet_id="));
@@ -80,10 +80,10 @@ class DLS_Sign_Up_Sheet
         add_filter("plugin_action_links_$plugin", array(&$this, 'admin_settings_link'));
         add_filter('admin_footer_text', array($this, 'admin_footer_text'), 100);
     }
-
+    
     /**
      * Output the volunteer signup form
-     *
+     * 
      * @param array $atts attributes from shortcode call
      * @return string
      */
@@ -93,11 +93,11 @@ class DLS_Sign_Up_Sheet
             'id' => false,
             'list_title' => 'Current Sign-up Sheets',
         ), $atts ) );
-
+        
         if ($id === false && !empty($_GET['sheet_id'])) $id = $_GET['sheet_id'];
-
+        
         if ($id === false) {
-
+            
             // Display all active
             $return = '<h2>'.$list_title.'</h2>';
             $sheets = $this->data->get_sheets(false, true);
@@ -133,28 +133,28 @@ class DLS_Sign_Up_Sheet
                     </table>
                 ';
             }
-
+            
         } else {
-
+            
             // Display Individual Sheet
             if (($sheet = $this->data->get_sheet($id)) === false || !empty($sheet->trash)) {
                 $return .= '<p>Sign-up sheet not found.</p>';
                 return $return;
             } else {
-
+                
                 $return .= '
                     <p><a href="'.$this->all_sheets_uri.'">&laquo; View all Sign-up Sheets</a></p>
                     <div class="dls-sus-sheet">
                         <h2>'.$sheet->title.'</h2>
                 ';
-
+        	    
 			    $submitted = (isset($_POST['mode']) && $_POST['mode'] == 'submitted');
 			    $err = 0;
 			    $success = false;
-
+			    
 			    // Process Sign-up Form
 			    if ($submitted) {
-
+                    
 				    //Error Handling
 				    if (
 					    empty($_POST['signup_firstname'])
@@ -169,7 +169,7 @@ class DLS_Sign_Up_Sheet
                         $err++;
                         $return .= '<p class="dls-sus error">'.__('Oh dear, 7 + 1 does not equal '.esc_attr($_POST['spam_check']).'. Please try again.').'</p>';
                     }
-
+                    
                     // Add Signup
                     if (!$err) {
                         try {
@@ -182,9 +182,9 @@ class DLS_Sign_Up_Sheet
                             $return .= '<p class="dls-sus error">'.__($e->getMessage()).'</p>';
                         }
                     }
-
+                    
 			    }
-
+                
                 // Display Sign-up Form
 			    if (!$submitted || $err) {
 				    if (isset($_GET['task_id'])) {
@@ -192,7 +192,7 @@ class DLS_Sign_Up_Sheet
 					    return $return;
 				    }
 			    }
-
+			    
 			    // Sheet Details
 			    if (!$submitted || $success || $err) {
 	                $return .= '
@@ -200,7 +200,7 @@ class DLS_Sign_Up_Sheet
 	                    <p>'.$sheet->details.'</p>
 	                    <h3>Sign up below...</h3>
 	                ';
-
+				    
 	                // Tasks
 	                if (!($tasks = $this->data->get_tasks($sheet->id))) {
 	                    $return .= '<p>No tasks were found.</p>';
@@ -221,7 +221,7 @@ class DLS_Sign_Up_Sheet
 	                                        <td>'.$task->title.'</td>
 	                                        <td>
 	                                        ';
-
+	                                        
                                             $i=1;
                                             $signups = $this->data->get_signups($task->id);
                                             foreach ($signups AS $signup) {
@@ -233,7 +233,7 @@ class DLS_Sign_Up_Sheet
 											    if ($i != 1) $return .= '<br />';
 	                                    	    $return .= '#'.$i.': <a href="'.$this->request_uri.'task_id='.$task->id.'">Sign up &raquo;</a>';
 										    }
-
+										    
 										    $return .= '
 										    </td>
 	                                    </tr>
@@ -245,12 +245,12 @@ class DLS_Sign_Up_Sheet
 	                    ';
 	                }
 	            }
-
+                
                 $return .= '</div><!-- .dls-sus-sheet -->';
-
+                
             }
         }
-
+        
         return $return;
     }
 
@@ -261,7 +261,7 @@ class DLS_Sign_Up_Sheet
      * @return string
      */
 	public function display_signup_form($task_id)
-	{
+	{	
         $task = $this->data->get_task($task_id);
 		$return = '
 			<h3>Sign-up below</h3>
@@ -298,7 +298,7 @@ class DLS_Sign_Up_Sheet
         $return .= '</div><!-- .dls-sus-sheet -->';
         return $return;
 	}
-
+        
     /**
      * Admin Menu
      */
@@ -307,7 +307,7 @@ class DLS_Sign_Up_Sheet
         add_options_page('Sign-up Sheets Settings', 'Sign-up Sheets', 'manage_options', $this->admin_settings_slug, array(&$this, 'admin_options'));
 
         // Utility Menu
-        add_utility_page('Sign-up Sheets', 'Sign-up Sheets', 'manage_signup_sheets', $this->admin_settings_slug.'_sheets', array(&$this, 'admin_sheet_page'), plugins_url( '/images/admin-icon.png', __FILE__ ));
+        add_menu_page('Sign-up Sheets', 'Sign-up Sheets', 'manage_signup_sheets', $this->admin_settings_slug.'_sheets', array(&$this, 'admin_sheet_page'), plugins_url( '/images/admin-icon.png', __FILE__ ));
         add_submenu_page($this->admin_settings_slug.'_sheets', 'Sign-up Sheets ', 'All Sheets', 'manage_signup_sheets', $this->admin_settings_slug.'_sheets', array(&$this, 'admin_sheet_page'));
         add_submenu_page($this->admin_settings_slug.'_sheets', 'Add New Sheet', 'Add New', 'manage_signup_sheets', $this->admin_settings_slug.'_modify_sheet', array(&$this, 'admin_modify_sheet_page'));
     }
@@ -320,7 +320,7 @@ class DLS_Sign_Up_Sheet
         if (!current_user_can('manage_options') && !current_user_can('manage_signup_sheets'))  {
             wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
         }
-
+        
         $options = array(
             'Confirmation E-mail Settings',
             array('Subject', 'dls_sus_email_subject', 'text', '(If blank, defaults to... "'.$this->email_default_subject.'")'),
@@ -328,7 +328,7 @@ class DLS_Sign_Up_Sheet
             array('Display detailed errors', 'dls_sus_detailed_errors', 'checkbox', '(It is recommended to leave this un-checked for production sites)'),
         );
         $hidden_field_name = 'submit_hidden';
-
+        
         echo '
             <div class="wrap dls_sus">
                 <div id="icon-dls-sus" class="icon32"><br /></div>
@@ -336,7 +336,7 @@ class DLS_Sign_Up_Sheet
                 <h2>' . __( 'Sign-up Sheets Settings', 'dls-sus-menu' ) . '</h2>
                 <form name="form1" method="post" action="">
                     ';
-
+                    
                     $num_saved = 0;
                     foreach ($options AS $key=>$o) {
                         if (!is_array($o)) {
@@ -351,20 +351,20 @@ class DLS_Sign_Up_Sheet
                         $opt_type = $o[2];
                         $opt_note = $o[3];
                         $opt_val = get_option($opt_name);
-
+                            
                         if( isset($_POST[ $hidden_field_name ]) && $_POST[ $hidden_field_name ] == 'Y' ) {
                             $opt_val = $_POST[$opt_name];
                             update_option($opt_name, $opt_val);
                             $num_saved++;
                             if ($num_saved === 1) echo '<div class="updated"><p><strong>'.__('Settings saved.', 'dls-sus-menu').'</strong></p></div>';
                         }
-
+                        
                         echo '
                             <tr valign="top">
                                 <th scope="row">'.__($opt_label.":", 'dls-sus-menu').'</th>
                                 <td>
                                     ';
-
+                                    
                                     switch ($opt_type) {
                                         case 'text':
                                             echo '
@@ -377,7 +377,7 @@ class DLS_Sign_Up_Sheet
                                             ';
                                             break;
                                     }
-
+                                    
                                     echo '
                                     <span class="description">'.$opt_note.'</span>
                                 </tr>
@@ -385,7 +385,7 @@ class DLS_Sign_Up_Sheet
                         ';
 
                     }
-
+                    
                     echo '
                     </table>
                     <hr />
@@ -407,10 +407,10 @@ class DLS_Sign_Up_Sheet
         if (!current_user_can('manage_options') && !current_user_can('manage_signup_sheets'))  {
             wp_die( __( 'You do not have sufficient permissions to access this page.' ) );
         }
-
+        
         $err = false;
         $success = false;
-
+            
         // Remove signup record
         if (isset($_GET['action']) && $_GET['action'] == 'clear') {
             try {
@@ -422,7 +422,7 @@ class DLS_Sign_Up_Sheet
                 echo '<div class="error"><p>Error clearing spot (ID #'.esc_attr($_GET['signup_id']).')</p></div>';
             }
         }
-
+        
         // Set Actons
         $trash = (!empty($_GET['action']) && $_GET['action'] == 'trash');
         $untrash = (!empty($_GET['action']) && $_GET['action'] == 'untrash');
@@ -430,7 +430,7 @@ class DLS_Sign_Up_Sheet
         $copy = (!empty($_GET['action']) && $_GET['action'] == 'copy');
         $view_signups = (!empty($_GET['action']) && $_GET['action'] == 'view_signups');
         $edit = (!$trash && !$untrash && !$delete && !$copy && !empty($_GET['sheet_id']));
-
+        
         echo '<div class="wrap dls_sus">';
         echo '<div id="icon-dls-sus" class="icon32"><br /></div>';
         echo $this->go_pro;
@@ -439,7 +439,7 @@ class DLS_Sign_Up_Sheet
             <a href="'.plugins_url( './' , __FILE__ ).'export.php" class="add-new-h2">Export All as CSV</a>
             </h2>
         ';
-
+        
         if ($untrash) {
             try {
                 $result = $this->data->update_sheet(array('sheet_trash'=>false), $_GET['sheet_id']);
@@ -469,9 +469,9 @@ class DLS_Sign_Up_Sheet
                 echo '<div class="error"><p>Error copying sheet.'. (($this->detailed_errors === true) ? '.. '.print_r(mysql_error(), true) : '').'</p></div>';
             }
         }
-
+        
         if ($edit || $view_signups) {
-
+            
             // View Single Sheet
             if (!($sheet = $this->data->get_sheet($_GET['sheet_id']))) {
                 echo '<p class="error">No sign-up sheet found.</p>';
@@ -485,7 +485,7 @@ class DLS_Sign_Up_Sheet
                 
                 <h4>Signups</h4>
                 ';
-
+        
                 // Tasks
                 if (!($tasks = $this->data->get_tasks($sheet->id))) {
                     echo '<p>No tasks were found.</p>';
@@ -508,7 +508,7 @@ class DLS_Sign_Up_Sheet
                                 echo '
                                     <tr>
                                         ';
-
+                                        
                                         $i=1;
                                         $signups = $this->data->get_signups($task->id);
                                         foreach ($signups AS $signup) {
@@ -533,7 +533,7 @@ class DLS_Sign_Up_Sheet
                                                 </tr>
                                             ';
                                         }
-
+                                        
                                         echo '
                                     </tr>
                                 ';
