@@ -15,7 +15,7 @@ class DLS_SUS_Export
     public function __construct()
     {
         if (!current_user_can('manage_signup_sheets'))  {
-            wp_die(__('You do not have sufficient permissions to access this page.'));
+            wp_die(__('You do not have sufficient permissions to access this page.', 'fdsus'));
         }
         
         global $wpdb;

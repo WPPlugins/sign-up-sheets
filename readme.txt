@@ -1,9 +1,9 @@
 === Sign-up Sheets ===
 Contributors: fetchdesigns,dlsstudios
-Tags: sign up, signup, volunteer, PTO, timeslot, photographer, Non-profit, club, sign-up, signup sheet, sign-up sheet, sign up sheet
+Tags: sign up, signup, volunteer, timeslot, PTO, photographer, Non-profit, club, sign-up, signup sheet, sign-up sheet, sign up sheet
 Requires at least: 3.3
-Tested up to: 5.4
-Stable tag: 1.0.12
+Tested up to: 5.7
+Stable tag: 1.0.13
 License: GPLv2 or later
 
 An online sign-up sheet manager where your users/volunteers can sign up for tasks
@@ -104,6 +104,12 @@ To filter by category, you can include the category id # in the shortcode to det
 
 == Upgrade Notice ==
 
+= 1.0.13 =
+* Added support for adding translations
+* Updated JS in admin when adding/removing tasks to work with latest version of jQuery (required to support WP 5.5)
+* Fixed sheet date from displaying 1970 date when editing the sheet after it throws an error
+* Fixed PHP notices
+
 = 1.0.12 =
 * Fixed date issue when editing sheets for d/m/Y format
 * Fixed PHP notices on sheet save
@@ -154,6 +160,12 @@ To filter by category, you can include the category id # in the shortcode to det
 
 
 == Changelog ==
+
+= 1.0.13 =
+* Added support for adding translations
+* Updated JS in admin when adding/removing tasks to work with latest version of jQuery (required to support WP 5.5)
+* Fixed sheet date from displaying 1970 date when editing the sheet after it throws an error
+* Fixed PHP notices
 
 = 1.0.12 =
 * Fixed date issue when editing sheets for d/m/Y format

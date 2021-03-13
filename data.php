@@ -313,7 +313,17 @@ class DLS_SUS_Data
         
         // Error Handling
         $signup_count = count($this->get_signups($id));
-        if ($signup_count > $clean_fields['qty']) throw new DLS_SUS_Data_Exception('Could not update the number of people needed on task "'.$clean_fields['title'].'" to be "'.$clean_fields['qty'].'" because the number of signups is already "'.$signup_count.'".  You will need to clear spots before adjusting this number.');
+        if ($signup_count > $clean_fields['qty']) {
+            throw new DLS_SUS_Data_Exception(
+                sprintf(
+                    /* translators: %1$s is replaced with name of task, %2$d is replaced with new quantity user entered, %3$d is replaced with the current number of filled spots on that task */
+                    __('Could not update the number of people needed on task "%1$s" to be "%2$d" because the number of signups is already "%3$d". You will need to clear spots before adjusting this number.', 'fdsus'),
+                    esc_html($clean_fields['title']),
+                    $clean_fields['qty'],
+                    $signup_count
+                )
+            );
+        }
         
         // Process
         $result = $this->wpdb->update($this->tables['task']['name'], $clean_fields, array('id' => $id), null, array('%d'));
