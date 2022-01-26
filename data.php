@@ -67,17 +67,17 @@ class DLS_SUS_Data
         $results = $this->stripslashes_full($results);
         return $results;
     }
-     
+
     /**
-     * Get all Sheets
-     * 
-     * @return    mixed    array of sheets
+     * Get single sheet
+     *
+     * @return    mixed|false    array of sheets or false if none found
      */
     public function get_sheet($id)
     {
         $results = $this->wpdb->get_results($this->wpdb->prepare("SELECT * FROM ".$this->tables['sheet']['name']." WHERE id = %d" , $id));
         $results = $this->stripslashes_full($results);
-        return $results[0];
+        return isset($results[0]) ? $results[0] : false;
     }
     
     /**
@@ -117,7 +117,7 @@ class DLS_SUS_Data
     {
         $results = $this->wpdb->get_results($this->wpdb->prepare("SELECT * FROM ".$this->tables['task']['name']." WHERE id = %d" , $id));
         $results = $this->stripslashes_full($results);
-        return $results[0];
+        return isset($results[0]) ? $results[0] : false;
     }
     
     /**
@@ -345,7 +345,7 @@ class DLS_SUS_Data
         foreach ($tasks AS $task) {
             // Delete Signups
             if ($this->wpdb->query($this->wpdb->prepare("DELETE FROM ".$this->tables['signup']['name']." WHERE task_id = %d" , $task->id)) === false) {
-                throw new DLS_SUS_Data_Exception('Error deleting signups from task #'.$task->id.' on sheet.'. (($this->detailed_errors === true) ? '.. '.print_r(mysql_error(), true) : ''));
+                throw new DLS_SUS_Data_Exception('Error deleting signups from task #'.((int)$task->id).' on sheet.'. (($this->detailed_errors === true) ? '.. '.print_r(mysql_error(), true) : ''));
             }
         }
         // Delete Tasks
@@ -400,8 +400,10 @@ class DLS_SUS_Data
     public function copy_sheet($id)
     {
         $new_fields = array();
-        
-        $sheet = $this->get_sheet($id);
+
+        if (!($sheet = $this->get_sheet($id))) {
+            return false;
+        }
         $sheet = (array)$sheet;
         foreach ($this->tables['sheet']['allowed_fields'] AS $field=>$nothing) {
             $new_fields['sheet_'.$field] = $sheet[$field].(($field == 'title') ? " (Copy)" : "");
@@ -437,6 +439,13 @@ class DLS_SUS_Data
         $clean_fields = array();
         foreach ($input AS $k=>$v) {
             if ($prefix === false || (substr($k, 0, strlen($prefix)) == $prefix)) {
+                if ($prefix == 'signup_') {
+                    $v = sanitize_text_field($v);
+                } elseif (in_array($k, array('sheet_title', 'sheet_details', 'task_title'))) {
+                    $v = wp_kses_post($v);
+                } elseif (in_array($k, array('task_qty', 'task_id', 'task_sheet_id', 'task_position'))) {
+                    $v = (int)$v;
+                }
                 $clean_fields[str_replace($prefix, '', $k)] = ($prefix == 'signup_') ? sanitize_text_field($v) : $v;
             }
         }

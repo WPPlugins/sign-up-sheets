@@ -1,15 +1,15 @@
-# Copyright (C) 2020 Fetch Designs
+# Copyright (C) 2021 Fetch Designs
 # This file is distributed under the same license as the Sign-up Sheets plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sign-up Sheets 1.0.13\n"
+"Project-Id-Version: Sign-up Sheets 1.0.14\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sign-up-sheets\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2020-08-02T11:17:54+00:00\n"
+"POT-Creation-Date: 2021-06-19T14:11:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: fdsus\n"
@@ -40,10 +40,22 @@ msgid "Could not update the number of people needed on task \"%1$s\" to be \"%2$
 msgstr ""
 
 #: export.php:18
-#: sign-up-sheets.php:324
-#: sign-up-sheets.php:411
-#: sign-up-sheets.php:586
+#: sign-up-sheets.php:326
+#: sign-up-sheets.php:413
+#: sign-up-sheets.php:588
 msgid "You do not have sufficient permissions to access this page."
+msgstr ""
+
+#: sign-up-sheets.php:103
+msgid "No sheets currently available at this time."
+msgstr ""
+
+#: sign-up-sheets.php:138
+msgid "Sign-up sheet not found."
+msgstr ""
+
+#: sign-up-sheets.php:145
+msgid "&laquo; View all"
 msgstr ""
 
 #: sign-up-sheets.php:169
@@ -59,84 +71,140 @@ msgstr ""
 msgid "You have been signed up!"
 msgstr ""
 
-#: sign-up-sheets.php:339
+#: sign-up-sheets.php:204
+msgid "Sign up below..."
+msgstr ""
+
+#: sign-up-sheets.php:209
+msgid "No tasks were found."
+msgstr ""
+
+#: sign-up-sheets.php:215
+msgid "What"
+msgstr ""
+
+#: sign-up-sheets.php:216
+msgid "Available Spots"
+msgstr ""
+
+#: sign-up-sheets.php:270
+msgid "Sign-up below"
+msgstr ""
+
+#: sign-up-sheets.php:271
+msgid "You are signing up for..."
+msgstr ""
+
+#: sign-up-sheets.php:274
+msgid "First Name"
+msgstr ""
+
+#: sign-up-sheets.php:278
+msgid "Last Name"
+msgstr ""
+
+#: sign-up-sheets.php:282
+msgid "E-mail"
+msgstr ""
+
+#: sign-up-sheets.php:286
+msgid "Phone"
+msgstr ""
+
+#: sign-up-sheets.php:290
+msgid "Answer the following: 7 + 1 ="
+msgstr ""
+
+#: sign-up-sheets.php:296
+msgid "Sign me up!"
+msgstr ""
+
+#: sign-up-sheets.php:298
+msgid "&laquo; go back to the Sign-Up Sheet"
+msgstr ""
+
+#: sign-up-sheets.php:341
 msgid "Sign-up Sheets Settings"
 msgstr ""
 
-#: sign-up-sheets.php:362
+#: sign-up-sheets.php:364
 msgid "Settings saved."
 msgstr ""
 
-#: sign-up-sheets.php:605
+#: sign-up-sheets.php:527
+msgid "Clear Spot"
+msgstr ""
+
+#: sign-up-sheets.php:607
 msgid "Sheet saved."
 msgstr ""
 
 #. translators: %1$s is replaced with name of task, %2$d is replaced with the current number of filled spots on that task, %3$s is replaced with either "people" or "person" depending on filled spot count
-#: sign-up-sheets.php:624
+#: sign-up-sheets.php:626
 msgid "The task \"%1$s\" cannot be removed because it has %2$d %3$s signed up.  Please clear all spots first before removing this task."
 msgstr ""
 
-#: sign-up-sheets.php:627
+#: sign-up-sheets.php:629
 msgid "people"
 msgstr ""
 
-#: sign-up-sheets.php:627
+#: sign-up-sheets.php:629
 msgid "person"
 msgstr ""
 
 #. translators: %1$d is replaced with number of tasks, %2$s is replaced with task or tasks depending on count
-#: sign-up-sheets.php:657
+#: sign-up-sheets.php:659
 msgid "Error saving %1$d %2$s"
 msgstr ""
 
-#: sign-up-sheets.php:659
+#: sign-up-sheets.php:661
 msgid "tasks"
 msgstr ""
 
-#: sign-up-sheets.php:659
+#: sign-up-sheets.php:661
 msgid "task"
 msgstr ""
 
-#: sign-up-sheets.php:665
+#: sign-up-sheets.php:667
 msgid "Error removing a task."
 msgstr ""
 
-#: sign-up-sheets.php:700
+#: sign-up-sheets.php:702
 msgid "Add"
 msgstr ""
 
-#: sign-up-sheets.php:700
+#: sign-up-sheets.php:702
 msgid "Edit"
 msgstr ""
 
-#: sign-up-sheets.php:700
+#: sign-up-sheets.php:702
 msgid "Sign-up Sheet"
 msgstr ""
 
-#: sign-up-sheets.php:718
+#: sign-up-sheets.php:722
 msgid "Title"
 msgstr ""
 
-#: sign-up-sheets.php:721
+#: sign-up-sheets.php:725
 msgid "Date"
 msgstr ""
 
-#: sign-up-sheets.php:725
+#: sign-up-sheets.php:729
 msgid "Details"
 msgstr ""
 
-#: sign-up-sheets.php:728
+#: sign-up-sheets.php:732
 msgid "Tasks"
 msgstr ""
 
-#: sign-up-sheets.php:749
+#: sign-up-sheets.php:753
 msgid "Save"
 msgstr ""
 
-#: sign-up-sheets.php:945
+#: sign-up-sheets.php:953
 msgid "More than one Sign-up Sheets plugin was found. Please only activate one at a time."
 msgstr ""
 
-#: sign-up-sheets.php:987
+#: sign-up-sheets.php:995
 msgid "Sign-up Sheet Manager"
 msgstr ""

@@ -3,13 +3,14 @@
 Plugin Name: Sign-up Sheets
 Plugin URI: https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/
 Description: An online sign-up sheet manager where your users/volunteers can sign up for tasks.
-Version: 1.0.13
+Version: 1.0.14
 Author: Fetch Designs
 Author URI: https://www.fetchdesigns.com/
+Domain Path: /languages/
 License: GPL2
 */
 
-/*  Copyright 2020 Fetch Designs
+/*  Copyright 2021 Fetch Designs
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License, version 2, as 
@@ -35,12 +36,10 @@ class DLS_Sign_Up_Sheet
     
     private $data;
     private $table;
-    private $plugin_path;
     private $plugin_prefix = 'dls-sus';
     private $admin_settings_slug = 'dls-sus-settings';
     private $email_default_subject = 'Thank you for signing up!';
-    private $request_uri;
-    private $all_sheets_uri;
+    private $request_uri; // TODO remove
     public $db_version = '1.0';
     private $wp_roles;
     public $detailed_errors = false;
@@ -54,16 +53,10 @@ class DLS_Sign_Up_Sheet
             $this->detailed_errors = true;
             $this->data->detailed_errors = true;
         }
-        
+
         $plugin = plugin_basename(__FILE__);
         
-        $this->plugin_path = dirname(__FILE__).'/';
-        
         $this->request_uri = $_SERVER['REQUEST_URI'] . ((strstr($_SERVER['REQUEST_URI'], '?') === false) ? '?' : '&amp;');
-
-        $this->all_sheets_uri = substr($_SERVER['REQUEST_URI'], 0, strpos($_SERVER['REQUEST_URI'], "sheet_id="));
-        if (substr($this->all_sheets_uri, -1) == '?') $this->all_sheets_uri = substr($this->all_sheets_uri, 0, strlen($this->all_sheets_uri)-1);
-        if (substr($this->all_sheets_uri, -1) == '&') $this->all_sheets_uri = substr($this->all_sheets_uri, 0, strlen($this->all_sheets_uri)-1);
 
         add_shortcode('sign_up_sheet', array(&$this, 'display_sheet'));
         register_activation_hook(__FILE__, array(&$this, 'activate'));
@@ -89,6 +82,8 @@ class DLS_Sign_Up_Sheet
      */
     function display_sheet($atts)
     {
+        /** @var string|bool $id */
+        /** @var string $list_title */
         extract( shortcode_atts( array(
             'id' => false,
             'list_title' => 'Current Sign-up Sheets',
@@ -101,11 +96,11 @@ class DLS_Sign_Up_Sheet
         if ($id === false) {
             
             // Display all active
-            $return = '<h2>'.$list_title.'</h2>';
+            $return = '<h2>' . wp_kses_post($list_title) . '</h2>';
             $sheets = $this->data->get_sheets(false, true);
             $sheets = array_reverse($sheets);
             if (empty($sheets)) {
-                $return .= '<p>No sheets currently available at this time.</p>';
+                $return .= '<p>' . __('No sheets currently available at this time.', 'fdsus') . '</p>';
             } else {
                 $return .= '
                     <table class="dls-sus-sheets" cellspacing="0">
@@ -123,10 +118,10 @@ class DLS_Sign_Up_Sheet
                             $open_spots = ($this->data->get_sheet_total_spots($sheet->id) - $this->data->get_sheet_signup_count($sheet->id));
                             $return .= '
                                 <tr'.(($open_spots === 0) ? ' class="filled"' : '').'>
-                                    <td class="column-title"><a href="'.$this->request_uri.'sheet_id='.$sheet->id.'">'.$sheet->title.'</a></td>
+                                    <td class="column-title"><a href="'.$this->request_uri.'sheet_id='.((int)$sheet->id).'">'.wp_kses_post($sheet->title).'</a></td>
                                     <td class="column-date">'.(($sheet->date == '0000-00-00') ? 'N/A' : date(get_option('date_format'), strtotime($sheet->date))).'</td>
-                                    <td class="column-open_spots">'.$open_spots.'</td>
-                                    <td class="column-view_link">'.(($open_spots > 0) ? '<a href="'.$this->request_uri.'sheet_id='.$sheet->id.'">View &amp; sign-up &raquo;</a>' : '&#10004; Filled').'</td>
+                                    <td class="column-open_spots">'.((int)$open_spots).'</td>
+                                    <td class="column-view_link">'.(($open_spots > 0) ? '<a href="'.$this->request_uri.'sheet_id='.((int)$sheet->id).'">View &amp; sign-up &raquo;</a>' : '&#10004; Filled').'</td>
                                 </tr>
                             ';
                         }
@@ -140,14 +135,19 @@ class DLS_Sign_Up_Sheet
             
             // Display Individual Sheet
             if (($sheet = $this->data->get_sheet($id)) === false || !empty($sheet->trash)) {
-                $return .= '<p>Sign-up sheet not found.</p>';
+                $return .= '<p>' . __('Sign-up sheet not found.', 'fdsus') . '</p>';
                 return $return;
             } else {
-                
-                $return .= '
-                    <p><a href="'.$this->all_sheets_uri.'">&laquo; View all Sign-up Sheets</a></p>
+
+                $backlink = sprintf(
+                    '<p class="dls-sus-backlink"><a href="%s">%s</a></p>',
+                    remove_query_arg(array('sheet_id', 'task_id'), $_SERVER['REQUEST_URI']),
+                    __('&laquo; View all', 'fdsus')
+                );
+
+                $return .= $backlink . '
                     <div class="dls-sus-sheet">
-                        <h2>'.$sheet->title.'</h2>
+                        <h2>'.wp_kses_post($sheet->title).'</h2>
                 ';
 
                 $submitted = (isset($_POST['mode']) && $_POST['mode'] == 'submitted');
@@ -200,20 +200,20 @@ class DLS_Sign_Up_Sheet
                 if (!$submitted || $success || $err) {
                     $return .= '
                         '.(($sheet->date && $sheet->date != '0000-00-00') ? '<p>Date: '.date(get_option('date_format'), strtotime($sheet->date)).'</p>' : '' ).'
-                        <p>'.$sheet->details.'</p>
-                        <h3>Sign up below...</h3>
+                        <p>'.wp_kses_post($sheet->details).'</p>
+                        <h3>' . __('Sign up below...', 'fdsus') . '</h3>
                     ';
 
                     // Tasks
                     if (!($tasks = $this->data->get_tasks($sheet->id))) {
-                        $return .= '<p>No tasks were found.</p>';
+                        $return .= '<p>' . __('No tasks were found.', 'fdsus') . '</p>';
                     } else {
                         $return .= '
                             <table class="dls-sus-tasks" cellspacing="0">
                                 <thead>
                                     <tr>
-                                        <th>What</th>
-                                        <th>Available Spots</th>
+                                        <th>' . __('What', 'fdsus') . '</th>
+                                        <th>' . __('Available Spots', 'fdsus') . '</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -221,7 +221,7 @@ class DLS_Sign_Up_Sheet
                                 foreach ($tasks AS $task) {
                                     $return .= '
                                         <tr>
-                                            <td>'.$task->title.'</td>
+                                            <td>'.wp_kses_post($task->title).'</td>
                                             <td>
                                             ';
 
@@ -229,12 +229,12 @@ class DLS_Sign_Up_Sheet
                                             $signups = $this->data->get_signups($task->id);
                                             foreach ($signups AS $signup) {
                                                 if ($i != 1) $return .= '<br />';
-                                                $return .= '#'.$i.': <em>'.$signup->firstname.' '.substr($signup->lastname, 0, 1).'.</em>';
+                                                $return .= '#'.$i.': <em>'.esc_html($signup->firstname).' '.substr(esc_html($signup->lastname), 0, 1).'.</em>';
                                                 $i++;
                                             }
                                             for ($i=$i; $i<=$task->qty; $i++) {
                                                 if ($i != 1) $return .= '<br />';
-                                                $return .= '#'.$i.': <a href="'.$this->request_uri.'task_id='.$task->id.'">Sign up &raquo;</a>';
+                                                $return .= '#'.$i.': <a href="'.$this->request_uri.'task_id='.((int)$task->id).'">Sign up &raquo;</a>';
                                             }
 
                                             $return .= '
@@ -267,34 +267,36 @@ class DLS_Sign_Up_Sheet
     {    
         $task = $this->data->get_task($task_id);
         $return = '
-            <h3>Sign-up below</h3>
-            <p>You are signing up for... <em>'.$task->title.'</em></p>
+            <h3>' . __('Sign-up below', 'fdsus') . '</h3>
+            <p>' . __('You are signing up for...', 'fdsus') . ' <em>'.wp_kses_post($task->title).'</em></p>
             <form name="form1" method="post" action="">
                 <p>
-                    <label for="signup_firstname">First Name</label>
+                    <label for="signup_firstname">' . __('First Name', 'fdsus') . '</label>
                     <input type="text" id="signup_firstname" name="signup_firstname" value="'.((isset($_POST['signup_firstname'])) ? esc_attr($_POST['signup_firstname']) : '').'" />
                 </p>
                 <p>
-                    <label for="signup_lastname">Last Name</label>
+                    <label for="signup_lastname">' . __('Last Name', 'fdsus') . '</label>
                     <input type="text" id="signup_lastname" name="signup_lastname" value="'.((isset($_POST['signup_lastname'])) ? esc_attr($_POST['signup_lastname']) : '').'" />
                 </p>
                 <p>
-                    <label for="signup_email">E-mail</label>
+                    <label for="signup_email">' . __('E-mail', 'fdsus') . '</label>
                     <input type="text" id="signup_email" name="signup_email" value="'.((isset($_POST['signup_email'])) ? esc_attr($_POST['signup_email']) : '').'" />
                 </p>
                 <p>
-                    <label for="signup_phone">Phone</label>
+                    <label for="signup_phone">' . __('Phone', 'fdsus') . '</label>
                     <input type="text" id="signup_phone" name="signup_phone" value="'.((isset($_POST['signup_phone'])) ? esc_attr($_POST['signup_phone']) : '').'" />
                 </p>
                 <p>
-                    <label for="spam_check">Answer the following: 7 + 1 = </label>
+                    <label for="spam_check">' . __('Answer the following: 7 + 1 =', 'fdsus') . '</label>
                     <input type="text" id="spam_check" name="spam_check" size="4" value="'.((isset($_POST['spam_check'])) ? esc_attr($_POST['spam_check']) : '').'" />
                 </p>
                 <p class="submit">
-                    <input type="hidden" name="signup_task_id" value="'.esc_attr($_GET['task_id']).'" />
+                    <input type="hidden" name="signup_task_id" value="'.((int)$_GET['task_id']).'" />
                     <input type="hidden" name="mode" value="submitted" />
-                    <input type="submit" name="Submit" class="button-primary" value="'.esc_attr('Sign me up!').'" />
-                    or <a href="'.$this->all_sheets_uri.((strstr($this->all_sheets_uri, '?') === false) ? '?' : '&amp;').'sheet_id='.$_GET['sheet_id'].'">&laquo; go back to the Sign-Up Sheet</a>
+                    <input type="submit" name="Submit" class="button-primary" value="'.esc_attr(__('Sign me up!', 'fdsus')).'" />
+                    or <a href="' . esc_url(remove_query_arg(array('task_id'))) . '" class="dls-sus-backlink-from-task">
+                        ' . __('&laquo; go back to the Sign-Up Sheet', 'fdsus') . '
+                    </a>
                 </p>
             </form>
         ';
@@ -480,11 +482,11 @@ class DLS_Sign_Up_Sheet
                 echo '<p class="error">No sign-up sheet found.</p>';
             } else {
                 echo '
-                <h3>'.$sheet->title.'</h3>
+                <h3>'.wp_kses_post($sheet->title).'</h3>
                 
                 <p>Date: '.(($sheet->date == '0000-00-00') ? 'N/A' : date(get_option('date_format'), strtotime($sheet->date))).'</p>
                 
-                <p>'.$sheet->details.'</p>
+                <p>'.wp_kses_post($sheet->details).'</p>
                 
                 <h4>Signups</h4>
                 ';
@@ -517,12 +519,12 @@ class DLS_Sign_Up_Sheet
                                         foreach ($signups AS $signup) {
                                             echo '
                                                 <tr>
-                                                    <td>'.(($i === 1) ? $task->title : '' ).'</td>
-                                                    <td>#'.$i.': <em>'.$signup->firstname.' '.$signup->lastname.'</em>
-                                                    <td>'.$signup->email.'</td>
-                                                    <td>'.$signup->phone.'</td>
+                                                    <td>'.(($i === 1) ? wp_kses_post($task->title) : '' ).'</td>
+                                                    <td>#'.$i.': <em>'. esc_html($signup->firstname).' '. esc_html($signup->lastname).'</em></td>
+                                                    <td>'.esc_html($signup->email).'</td>
+                                                    <td>'.esc_html($signup->phone).'</td>
                                                     <td>&nbsp;</td>
-                                                    <td><span class="delete"><a href="?page='.$this->admin_settings_slug.'_sheets&amp;sheet_id='.$_GET['sheet_id'].'&amp;signup_id='.$signup->id.'&amp;action=clear">Clear Spot</a></span></td>
+                                                    <td><span class="delete"><a href="?page='.$this->admin_settings_slug.'_sheets&amp;sheet_id='.((int)$_GET['sheet_id']).'&amp;signup_id='.((int)$signup->id).'&amp;action=clear">' . __('Clear Spot', 'fdsus') . '</a></span></td>
                                                 </tr>
                                             ';
                                             $i++;
@@ -531,7 +533,7 @@ class DLS_Sign_Up_Sheet
                                         for ($i=$i; $i<=$task->qty; $i++) {
                                             echo '
                                                 <tr>
-                                                    <td>'.(($i === 1) ? $task->title : '' ).'</td>
+                                                    <td>'.(($i === 1) ? wp_kses_post($task->title) : '' ).'</td>
                                                     <td colspan="5">#'.$i.': (empty)</td>
                                                 </tr>
                                             ';
@@ -622,7 +624,7 @@ class DLS_Sign_Up_Sheet
                                 echo '<div class="error"><p><strong>' . sprintf(
                                         /* translators: %1$s is replaced with name of task, %2$d is replaced with the current number of filled spots on that task, %3$s is replaced with either "people" or "person" depending on filled spot count */
                                         __('The task "%1$s" cannot be removed because it has %2$d %3$s signed up.  Please clear all spots first before removing this task.', 'fdsus'),
-                                        $task->title,
+                                        wp_kses_post($task->title),
                                         $signup_count,
                                         ($signup_count > 1) ? __('people', 'fdsus') : __('person', 'fdsus')
                                     ) . '</strong></p></div>';
@@ -711,6 +713,8 @@ class DLS_Sign_Up_Sheet
     {
         $count = (isset($f['task_title'])) ? count($f['task_title']) : 3;
         if ($count < 3) $count = 3;
+
+        $f = $this->data->stripslashes_full($f);
         
         echo '
             <form name="add_sheet" id="dls-sus-modify-sheet" method="post" action="">
@@ -723,7 +727,7 @@ class DLS_Sign_Up_Sheet
                 </p>
                 <p>
                     <label for="sheet_details">' . __('Details', 'fdsus') . ':</label><br />
-                    <textarea id="sheet_details" name="sheet_details" style="width: 100%;" rows="3">'.((isset($f['sheet_details']) ? esc_attr($f['sheet_details']) : '')).'</textarea>
+                    <textarea id="sheet_details" name="sheet_details" style="width: 100%;" rows="3">'.((isset($f['sheet_details']) ? wp_kses_post($f['sheet_details']) : '')).'</textarea>
                 </p>
                 <h3>' . __('Tasks', 'fdsus') . '</h3>
                 <ul class="tasks">
@@ -733,8 +737,8 @@ class DLS_Sign_Up_Sheet
                     echo '
                         <li id="task-'.$i.'">
                             <input type="text" name="task_title['.$i.']" value="'.((isset($f['task_title'][$i]) ? esc_attr($f['task_title'][$i]) : '')).'" size="20">&nbsp;&nbsp;&nbsp;
-                            # of People Needed: <input type="text" name="task_qty['.$i.']" value="'.((isset($f['task_qty'][$i]) ? $f['task_qty'][$i] : '')).'" size="5">
-                            <input type="hidden" name="task_id['.$i.']" value="'.((isset($f['task_id'][$i]) ? $f['task_id'][$i] : '')).'">
+                            # of People Needed: <input type="text" name="task_qty['.$i.']" value="'.((isset($f['task_qty'][$i]) ? ((int)$f['task_qty'][$i]) : '')).'" size="5">
+                            <input type="hidden" name="task_id['.$i.']" value="'.((isset($f['task_id'][$i]) ? ((int)$f['task_id'][$i]) : '')).'">
                             <a href="#" class="add-task-after">+</a>
                             <a href="#" class="remove-task">-</a>
                         </li>
@@ -761,8 +765,12 @@ class DLS_Sign_Up_Sheet
      */
     public function send_mail($to, $task_id)
     {
-        $task = $this->data->get_task($task_id);
-        $sheet = $this->data->get_sheet($task->sheet_id);
+        if (($task = $this->data->get_task($task_id)) === false) {
+            return false;
+        }
+        if (($sheet = $this->data->get_sheet($task->sheet_id)) === false) {
+            return false;
+        }
         
         $from = get_option('dls_sus_email_from');
         if (empty($from)) $from = get_bloginfo('admin_email');
@@ -770,17 +778,17 @@ class DLS_Sign_Up_Sheet
         $subject = get_option('dls_sus_email_subject');
         if (empty($subject)) $subject = $this->email_default_subject;
         
-        $headers = "From: ".get_bloginfo('name')." <$from>\n" .
-                "Reply-To: $from\n" .
-                "Content-Type: text/plain; charset=iso-8859-1\n";
+        $headers = "From: ".get_bloginfo('name')." <" . sanitize_email($from) . ">" . PHP_EOL .
+                "Reply-To: " . sanitize_email($from) . PHP_EOL .
+                "Content-Type: text/plain; charset=iso-8859-1" . PHP_EOL;
 
-        $message = "This message was sent to confirm that you signed up for...\n\n".
-            (($sheet->date != '0000-00-00') ? "Date: ".date(get_option('date_format'), strtotime($sheet->date))."\n" : "").
-            "Event: $sheet->title \n".
-            "What: $task->title \n\n".
-            "If you need to change this or if this was sent in error, please contact us at $from\n\n".
-            "Thanks,\n".
-            get_bloginfo('name')."\n".
+        $message = "This message was sent to confirm that you signed up for..." . PHP_EOL . PHP_EOL .
+            (($sheet->date != '0000-00-00') ? "Date: ".date(get_option('date_format'), strtotime($sheet->date)). PHP_EOL : "").
+            "Event: " . wp_kses_post($sheet->title) . PHP_EOL .
+            "What: " . wp_kses_post($task->title) . PHP_EOL . PHP_EOL .
+            "If you need to change this or if this was sent in error, please contact us at " . sanitize_email($from) . PHP_EOL . PHP_EOL .
+            "Thanks," . PHP_EOL .
+            get_bloginfo('name') . PHP_EOL .
             get_bloginfo('url');
 
         return wp_mail($to, $subject, $message, $headers);

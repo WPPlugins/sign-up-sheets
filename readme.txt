@@ -1,9 +1,9 @@
 === Sign-up Sheets ===
-Contributors: fetchdesigns,dlsstudios
+Contributors: fetchdesigns
 Tags: sign up, signup, volunteer, timeslot, PTO, photographer, Non-profit, club, sign-up, signup sheet, sign-up sheet, sign up sheet
 Requires at least: 3.3
-Tested up to: 5.7
-Stable tag: 1.0.13
+Tested up to: 5.9
+Stable tag: 1.0.14
 License: GPLv2 or later
 
 An online sign-up sheet manager where your users/volunteers can sign up for tasks
@@ -20,7 +20,7 @@ Sign-up Sheets can be used for many purposes:
 
 * Volunteer sign-ups
 * Timeslot sign-ups
-* Personell and resource coordination
+* Personnel and resource coordination
 * And many more...
 
 The basic version of Sign-Up Sheets includes the following features:
@@ -104,6 +104,13 @@ To filter by category, you can include the category id # in the shortcode to det
 
 == Upgrade Notice ==
 
+= 1.0.14 =
+* Fixed sanitization security issue
+* Updated more text to allow for translations
+* Fixed slashes being added before quotes on add/edit sheet form when an error message is thrown
+* Fixed error handling of get_sheet and get_task to clean up debug log
+* Moved POT file from /i18n/ to more standardized /languages/ directory
+
 = 1.0.13 =
 * Added support for adding translations
 * Updated JS in admin when adding/removing tasks to work with latest version of jQuery (required to support WP 5.5)
@@ -160,6 +167,14 @@ To filter by category, you can include the category id # in the shortcode to det
 
 
 == Changelog ==
+
+= 1.0.14 =
+* Fixed sanitization security issue
+* Updated more text to allow for translations
+* Fixed slashes being added before quotes on add/edit sheet form when an error message is thrown
+* Fixed missing closing table tag on View Sign-ups page causing misaligned data in some cases
+* Fixed error handling of get_sheet and get_task to clean up debug log
+* Moved POT file from /i18n/ to more standardized /languages/ directory
 
 = 1.0.13 =
 * Added support for adding translations

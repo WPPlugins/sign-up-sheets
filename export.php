@@ -54,14 +54,27 @@ class DLS_SUS_Export
     }
     
     /**
-     * Clean/escape CSV values
+     * Clean, escape and sanitize CSV values
      * 
      * @param   string   input value
      * @return  string   cleaned value
      */
     private function clean_csv($value)
     {
-        return str_replace('"', '""', $value);
+        // Prevent CSV Injection - if value starts with +, -, =, @ or " prepend ' to neutralize
+        if (strpos($value, '=') === 0
+            || strpos($value, '@') === 0
+            || strpos($value, '+') === 0
+            || strpos($value, '-') === 0
+            || strpos($value, '"') === 0
+        ) {
+            $value = "'" . $value;
+        }
+
+        // Escape double quotes
+        $value = str_replace('"', '""', $value);
+
+        return $value;
     }
     
 }

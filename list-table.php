@@ -78,7 +78,7 @@ class DLS_SUS_List_Table extends WP_List_Table
     }
     
     /**
-    * Custom column title processer
+    * Custom column title processor
     * 
     * @see      WP_List_Table::::single_row_columns()
     * @param    array   one row of data
@@ -87,24 +87,25 @@ class DLS_SUS_List_Table extends WP_List_Table
     function column_title($item)
     {
         // Set actions
+        $listPage = 'dls-sus-settings_sheets';
         if ($this->show_trash) {
             $actions = array(
-                'untrash'   => sprintf('<a href="?page=%s&action=%s&sheet_id=%s">Restore</a>', $_REQUEST['page'], 'untrash', $item['id']),
-                'delete'    => sprintf('<a href="?page=%s&action=%s&sheet_id=%s">Delete</a>', $_REQUEST['page'], 'delete', $item['id']),
+                'untrash'   => sprintf('<a href="?page=%s&action=%s&sheet_id=%d">Restore</a>', $listPage, 'untrash', $item['id']),
+                'delete'    => sprintf('<a href="?page=%s&action=%s&sheet_id=%d">Delete</a>', $listPage, 'delete', $item['id']),
             );
         } else {
             $actions = array(
-                'view_signup'   => sprintf('<a href="?page=%s&action=%s&sheet_id=%s">View Sign-ups</a>', $_REQUEST['page'], 'view_signup', $item['id']),
-                'edit'          => sprintf('<a href="?page=%s&action=%s&sheet_id=%s">Edit</a>', 'dls-sus-settings_modify_sheet', 'edit', $item['id']),
-                'copy'          => sprintf('<a href="?page=%s&action=%s&sheet_id=%s">Copy</a>', $_REQUEST['page'], 'copy', $item['id']),
-                'trash'         => sprintf('<a href="?page=%s&action=%s&sheet_id=%s">Trash</a>', $_REQUEST['page'], 'trash', $item['id']),
+                'view_signup'   => sprintf('<a href="?page=%s&action=%s&sheet_id=%d">View Sign-ups</a>', $listPage, 'view_signup', $item['id']),
+                'edit'          => sprintf('<a href="?page=%s&action=%s&sheet_id=%d">Edit</a>', 'dls-sus-settings_modify_sheet', 'edit', $item['id']),
+                'copy'          => sprintf('<a href="?page=%s&action=%s&sheet_id=%d">Copy</a>', $listPage, 'copy', $item['id']),
+                'trash'         => sprintf('<a href="?page=%s&action=%s&sheet_id=%d">Trash</a>', $listPage, 'trash', $item['id']),
             );
         }
         
-        return sprintf('<strong><a href="?page=%1$s&action=view_signups&sheet_id=%2$s">%3$s</a></strong>%4$s', 
-            $_REQUEST['page'], // %1$s
+        return sprintf('<strong><a href="?page=%1$s&action=view_signups&sheet_id=%2$d">%3$s</a></strong>%4$s',
+            $listPage, // %1$s
             $item['id'],  // %2$s
-            $item['title'], // %3$s
+            wp_kses_post($item['title']), // %3$s
             $this->row_actions($actions) // %4$s
         );
     }
@@ -201,8 +202,6 @@ class DLS_SUS_List_Table extends WP_List_Table
     
     /**
     * Get data and prepare for use
-    * 
-    * @todo finish data
     */
     function prepare_items()
     {
@@ -217,8 +216,10 @@ class DLS_SUS_List_Table extends WP_List_Table
         // Sort Data
         function usort_reorder($a,$b)
         {
-            $orderby = (!empty($_REQUEST['orderby'])) ? $_REQUEST['orderby'] : 'title'; // If no sort, default to title
-            $order = (!empty($_REQUEST['order'])) ? $_REQUEST['order'] : 'asc'; // If no order, default to asc
+            $orderby = !empty($_REQUEST['orderby']) && in_array($_REQUEST['orderby'], array('id', 'title', 'date'))
+                ? $_REQUEST['orderby'] : 'title';
+            $order = !empty($_REQUEST['order']) && in_array($_REQUEST['order'], array('desc', 'asc'))
+                ? $_REQUEST['order'] : 'asc';
             $result = strcmp($a[$orderby], $b[$orderby]); // Determine sort order
             return ($order === 'asc') ? $result : -$result; // Send final sort direction to usort
         }
