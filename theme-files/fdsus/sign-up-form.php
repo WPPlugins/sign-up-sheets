@@ -1,0 +1,172 @@
+<?php
+/**
+ * Template for display the sign-up sheet
+ *
+ * This template can be overridden by copying it to yourtheme/fdsus/sign-up-form.php
+ *
+ * @package     FetchDesigns
+ * @subpackage  Sign_Up_Sheets
+ * @see         https://www.fetchdesigns.com/sign-up-sheets-pro-overriding-templates-in-your-theme/
+ * @since       2.2 (plugin version)
+ * @version     1.0.0 (template file version)
+ */
+
+/** @var array $args */
+/** @var FDSUS\Model\Sheet $sheet */
+$sheet = $args['sheet'];
+?>
+
+<h3><?php _e( 'Sign-up below', 'fdsus'); ?></h3>
+<p>
+    <?php _e( 'You are signing up for...', 'fdsus'); ?>
+    <em class="dls-sus-task-title"><?php echo wp_kses_post($args['signup_titles_str']); ?></em>
+</p>
+
+<form id="fdsus-signup-form" name="dls-sus-signup-form" method="post" action="<?php echo esc_url(fdsus_current_url()); ?>" class="dls-sus-signup-form">
+    <p>
+        <label for="signup_firstname" class="signup_firstname">
+            <?php _e('First Name', 'fdsus'); ?>
+            <span class="dls-sus-required-icon">*</span>
+        </label>
+        <input type="text" id="signup_firstname" class="signup_firstname" name="signup_firstname"
+               maxlength="100" required aria-required="true" autocomplete="given-name"
+               value="<?php esc_attr_e($args['initial']['firstname']); ?>"/>
+        <?php echo $args['multi_tag']; ?>
+    </p>
+
+    <p>
+        <label for="signup_lastname" class="signup_lastname">
+            <?php _e('Last Name', 'fdsus'); ?>
+            <span class="dls-sus-required-icon">*</span>
+        </label>
+        <input type="text" id="signup_lastname" class="signup_lastname" name="signup_lastname"
+               maxlength="100" required aria-required="true" autocomplete="family-name"
+               value="<?php esc_attr_e($args['initial']['lastname']); ?>"/>
+    </p>
+
+    <p>
+        <label for="signup_email" class="signup_email">
+            <?php _e('E-mail', 'fdsus'); ?>
+            <span class="dls-sus-required-icon">*</span>
+        </label>
+        <input type="email" id="signup_email" class="signup_email" name="signup_email"
+               maxlength="100" required aria-required="true" autocomplete="email"
+               value="<?php esc_attr_e($args['initial']['email']); ?>"/>
+    </p>
+
+    <?php if (get_option('dls_sus_deactivate_email_validation') !== 'true') : ?>
+        <div id="dls-sus-mailcheck-suggestion"></div>
+    <?php endif; ?>
+
+    <?php if ($sheet->showPhone()): ?>
+        <p>
+            <label for="signup_phone" class="signup_phone">
+                <?php _e('Phone', 'fdsus'); ?>
+                <?php if ($sheet->isPhoneRequired()): ?>
+                    <span class="dls-sus-required-icon">*</span>
+                <?php endif; ?>
+            </label>
+            <input type="text" id="signup_phone" class="signup_phone" name="signup_phone"
+                   maxlength="50" <?php if ($sheet->isPhoneRequired()) echo 'required aria-required="true"'; ?>
+                   autocomplete="tel-national"
+                   value="<?php esc_attr_e($args['initial']['phone']); ?>"/>
+        </p>
+    <?php endif; ?>
+
+    <?php if ($sheet->showAddress()): ?>
+        <p>
+            <label for="signup_address" class="signup_address">
+                <?php _e('Address', 'fdsus'); ?>
+                <?php if ($sheet->isAddressRequired()): ?>
+                    <span class="dls-sus-required-icon">*</span>
+                <?php endif; ?>
+            </label>
+            <input type="text" id="signup_address" class="signup_address" name="signup_address"
+                   maxlength="200" <?php if ($sheet->isAddressRequired()) echo 'required aria-required="true"'; ?>
+                   autocomplete="street-address"
+                   value="<?php esc_attr_e($args['initial']['address']); ?>"/>
+        </p>
+        <p class="dls-sus-city">
+            <label for="signup_city" class="signup_city">
+                <?php _e('City', 'fdsus'); ?>
+                <?php if ($sheet->isAddressRequired()): ?>
+                    <span class="dls-sus-required-icon">*</span>
+                <?php endif; ?>
+            </label>
+            <input type="text" id="signup_city" class="signup_city" name="signup_city"
+                   maxlength="50" <?php if ($sheet->isAddressRequired()) echo 'required aria-required="true"'; ?>
+                   autocomplete="address-level2"
+                   value="<?php esc_attr_e($args['initial']['city']); ?>"/>
+        </p>
+        <p class="dls-sus-state">
+            <label for="signup_state" class="signup_state">
+                <?php _e('State', 'fdsus'); ?>
+                <?php if ($sheet->isAddressRequired()): ?>
+                    <span class="dls-sus-required-icon">*</span>
+                <?php endif; ?>
+            </label>
+            <select id="signup_state" class="signup_state" name="signup_state" <?php if ($sheet->isAddressRequired()) echo 'required aria-required="true"'; ?> autocomplete="address-level1">
+                <option value=""></option>
+                <?php
+                foreach ($args['states'] as $abbr => $name) {
+                    $selected = ($args['initial']['state'] == $abbr) ? ' selected="selected"' : null;
+                    echo sprintf( '<option value="%s"%s>%s</option>', $abbr, $selected, $abbr);
+                }
+                ?>
+            </select>
+        </p>
+        <p class="dls-sus-zip">
+            <label for="signup_zip" class="signup_zip">
+                <?php _e('Zip', 'fdsus'); ?>
+                <?php if ($sheet->isAddressRequired()): ?>
+                    <span class="dls-sus-required-icon">*</span>
+                <?php endif; ?>
+            </label>
+            <input type="text" id="signup_zip" class="signup_zip"
+                   name="signup_zip" maxlength="10" autocomplete="postal-code"
+                   value="<?php esc_attr_e($args['initial']['zip']) ?>"/>
+        </p>
+    <?php endif; ?>
+
+    <?php
+    fdsus_the_signup_form_additional_fields($sheet);
+
+    if (!fdsus_is_all_captcha_disabled()) {
+        // Captcha
+        if (fdsus_is_recaptcha_enabled()) {
+            echo fdsus_recaptcha();
+        } else {
+            // Simple Captcha
+            ?>
+            <p>
+                <label for="spam_check" class="spam_check">
+                    <?php _e('Answer the following: 7 + 1 = __', 'fdsus'); ?>
+                    <span class="dls-sus-required-icon">*</span>
+                </label>
+                <input type="text" id="spam_check" class="spam_check" name="spam_check" size="4"
+                       required aria-required="true"
+                       value="<?php echo((isset($_POST['spam_check'])) ? esc_attr($_POST['spam_check']) : ''); ?>"/>
+            </p>
+            <?php
+        }
+    }
+
+    fdsus_the_signup_form_last_fields($sheet);
+    ?>
+
+    <p class="submit">
+        <?php if (!fdsus_is_honeypot_disabled()): ?>
+            <input type="hidden" name="website" id="dlssus-website" value="" />
+        <?php endif; ?>
+        <input type="hidden" name="dlssus_submitted" value="<?php echo $args['task_id']; ?>" />
+        <input type="submit" name="Submit" <?php echo fdsus_signup_form_button_attributes(); ?>
+               value="<?php _e('Sign me up!', 'fdsus' ); ?>"/>
+        <?php _e('or', 'fdsus'); ?>
+        <a href="<?php echo esc_url(fdsus_back_to_sheet_url($args['task_id'])); ?>" class="dls-sus-backlink-from-task">
+            <?php _e('&laquo; go back to the Sign-Up Sheet', 'fdsus'); ?>
+        </a>
+    </p>
+
+    <p><span class="dls-sus-required-icon">*</span>= <?php _e('required', 'fdsus'); ?></p>
+<?php wp_nonce_field('dlssus_signup_submit', 'signup_nonce') ?>
+</form><!-- .dls-sus-signup-form -->

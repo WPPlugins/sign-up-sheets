@@ -1,20 +1,22 @@
-# Copyright (C) 2021 Fetch Designs
+# Copyright (C) 2022 Fetch Designs
 # This file is distributed under the same license as the Sign-up Sheets plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sign-up Sheets 1.0.14\n"
+"Project-Id-Version: Sign-up Sheets 2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sign-up-sheets\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2021-06-19T14:11:23+00:00\n"
+"POT-Creation-Date: 2022-01-30T18:24:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: fdsus\n"
 
 #. Plugin Name of the plugin
+#: controller/admin/help.php:66
+#: controller/admin/settings.php:613
 msgid "Sign-up Sheets"
 msgstr ""
 
@@ -23,7 +25,7 @@ msgid "https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/"
 msgstr ""
 
 #. Description of the plugin
-msgid "An online sign-up sheet manager where your users/volunteers can sign up for tasks."
+msgid "An online sign-up sheet manager where your users/volunteers can sign up for tasks"
 msgstr ""
 
 #. Author of the plugin
@@ -34,177 +36,976 @@ msgstr ""
 msgid "https://www.fetchdesigns.com/"
 msgstr ""
 
-#. translators: %1$s is replaced with name of task, %2$d is replaced with new quantity user entered, %3$d is replaced with the current number of filled spots on that task
-#: data.php:320
-msgid "Could not update the number of people needed on task \"%1$s\" to be \"%2$d\" because the number of signups is already \"%3$d\". You will need to clear spots before adjusting this number."
+#: controller/admin.php:95
+msgid "Sign-up sheets database upgrade is processing."
 msgstr ""
 
-#: export.php:18
-#: sign-up-sheets.php:326
-#: sign-up-sheets.php:413
-#: sign-up-sheets.php:588
+#: controller/admin.php:108
+#: controller/admin/export.php:270
+msgid "Sheet Date"
+msgstr ""
+
+#: controller/admin.php:109
+msgid "# of Tasks"
+msgstr ""
+
+#: controller/admin.php:110
+msgid "Total Spots"
+msgstr ""
+
+#: controller/admin.php:111
+msgid "Filled Spots"
+msgstr ""
+
+#: controller/admin.php:167
+#: controller/admin/manage-signups.php:52
+#: controller/admin/settings.php:592
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: sign-up-sheets.php:103
-msgid "No sheets currently available at this time."
+#: controller/admin.php:171
+#: controller/admin/manage-signups.php:56
+msgid "No sheet ID found."
 msgstr ""
 
-#: sign-up-sheets.php:138
-msgid "Sign-up sheet not found."
+#: controller/admin.php:176
+#: controller/admin/export.php:126
+#: controller/admin/manage-signups.php:61
+msgid "Invalid sheet ID."
 msgstr ""
 
-#: sign-up-sheets.php:145
-msgid "&laquo; View all"
+#: controller/admin.php:326
+msgid "ID"
 msgstr ""
 
-#: sign-up-sheets.php:169
-msgid "Please complete all fields."
+#: controller/admin.php:343
+#: controller/admin/manage-signups.php:37
+#: controller/admin/manage-signups.php:38
+#: controller/admin/manage-signups.php:81
+#: controller/admin/manage-signups.php:188
+msgid "Manage Sign-ups"
 msgstr ""
 
-#. translators: %d is replaced with the simple captcha value the user entered
-#: sign-up-sheets.php:173
-msgid "Oh dear, 7 + 1 does not equal %d. Please try again."
+#: controller/admin.php:358
+msgid "Copy"
 msgstr ""
 
-#: sign-up-sheets.php:181
-msgid "You have been signed up!"
+#: controller/admin.php:406
+msgid "Made by"
 msgstr ""
 
-#: sign-up-sheets.php:204
-msgid "Sign up below..."
+#: controller/admin.php:410
+msgid "Get Pro"
 msgstr ""
 
-#: sign-up-sheets.php:209
-msgid "No tasks were found."
+#: controller/admin.php:414
+msgid "Need help? Get Support &raquo;"
 msgstr ""
 
-#: sign-up-sheets.php:215
-msgid "What"
+#: controller/admin.php:434
+#: controller/admin/settings.php:47
+#: controller/admin/settings.php:613
+msgid "Settings"
 msgstr ""
 
-#: sign-up-sheets.php:216
-msgid "Available Spots"
+#. translators: %1$s is replaced with task name, %2$d is replaced with the current number of signups on that task, %3$s is replaced with "person" or "people" depending on the number of signups
+#: controller/admin.php:505
+msgid "The number of spots for task \"%1$s\" cannot be set below %2$d because it currently has %2$d %3$s signed up. Please clear some spots first before updating this task."
 msgstr ""
 
-#: sign-up-sheets.php:270
-msgid "Sign-up below"
-msgstr ""
-
-#: sign-up-sheets.php:271
-msgid "You are signing up for..."
-msgstr ""
-
-#: sign-up-sheets.php:274
-msgid "First Name"
-msgstr ""
-
-#: sign-up-sheets.php:278
-msgid "Last Name"
-msgstr ""
-
-#: sign-up-sheets.php:282
-msgid "E-mail"
-msgstr ""
-
-#: sign-up-sheets.php:286
-msgid "Phone"
-msgstr ""
-
-#: sign-up-sheets.php:290
-msgid "Answer the following: 7 + 1 ="
-msgstr ""
-
-#: sign-up-sheets.php:296
-msgid "Sign me up!"
-msgstr ""
-
-#: sign-up-sheets.php:298
-msgid "&laquo; go back to the Sign-Up Sheet"
-msgstr ""
-
-#: sign-up-sheets.php:341
-msgid "Sign-up Sheets Settings"
-msgstr ""
-
-#: sign-up-sheets.php:364
-msgid "Settings saved."
-msgstr ""
-
-#: sign-up-sheets.php:527
-msgid "Clear Spot"
-msgstr ""
-
-#: sign-up-sheets.php:607
-msgid "Sheet saved."
-msgstr ""
-
-#. translators: %1$s is replaced with name of task, %2$d is replaced with the current number of filled spots on that task, %3$s is replaced with either "people" or "person" depending on filled spot count
-#: sign-up-sheets.php:626
+#. translators: %1$s is replaced with task name, %2$d is replaced with the current number of signups on that task, %3$s is replaced with "person" or "people" depending on the number of signups
+#: controller/admin.php:532
 msgid "The task \"%1$s\" cannot be removed because it has %2$d %3$s signed up.  Please clear all spots first before removing this task."
 msgstr ""
 
-#: sign-up-sheets.php:629
-msgid "people"
+#: controller/admin/edit-sheet.php:66
+msgid "Copy Row"
 msgstr ""
 
-#: sign-up-sheets.php:629
-msgid "person"
+#: controller/admin/edit-sheet.php:71
+msgid "Add Header Row"
 msgstr ""
 
-#. translators: %1$d is replaced with number of tasks, %2$s is replaced with task or tasks depending on count
-#: sign-up-sheets.php:659
-msgid "Error saving %1$d %2$s"
+#: controller/admin/export.php:56
+msgid "Export All as CSV"
 msgstr ""
 
-#: sign-up-sheets.php:661
-msgid "tasks"
+#: controller/admin/export.php:80
+msgid "Export as CSV"
 msgstr ""
 
-#: sign-up-sheets.php:661
-msgid "task"
+#: controller/admin/export.php:103
+msgid "Export Sheet as CSV"
 msgstr ""
 
-#: sign-up-sheets.php:667
-msgid "Error removing a task."
+#: controller/admin/export.php:122
+msgid "You do not have sufficient permissions to export."
 msgstr ""
 
-#: sign-up-sheets.php:702
-msgid "Add"
+#: controller/admin/export.php:268
+msgid "Sheet ID"
 msgstr ""
 
-#: sign-up-sheets.php:702
-msgid "Edit"
+#: controller/admin/export.php:269
+msgid "Sheet Title"
 msgstr ""
 
-#: sign-up-sheets.php:702
-msgid "Sign-up Sheet"
+#: controller/admin/export.php:283
+msgid "Task ID"
 msgstr ""
 
-#: sign-up-sheets.php:722
-msgid "Title"
+#: controller/admin/export.php:284
+msgid "Task Title"
 msgstr ""
 
-#: sign-up-sheets.php:725
+#: controller/admin/export.php:297
+msgid "Sign-up ID"
+msgstr ""
+
+#: controller/admin/export.php:298
+msgid "Sign-up First Name"
+msgstr ""
+
+#: controller/admin/export.php:299
+msgid "Sign-up Last Name"
+msgstr ""
+
+#: controller/admin/export.php:300
+msgid "Sign-up Phone"
+msgstr ""
+
+#: controller/admin/export.php:301
+msgid "Sign-up Email"
+msgstr ""
+
+#: controller/admin/export.php:302
+#: controller/scode/sign-up-form.php:316
+#: controller/task-table.php:189
+#: theme-files/fdsus/sign-up-form.php:79
+msgid "Address"
+msgstr ""
+
+#: controller/admin/export.php:303
+#: controller/task-table.php:190
+#: theme-files/fdsus/sign-up-form.php:91
+msgid "City"
+msgstr ""
+
+#: controller/admin/export.php:304
+#: controller/task-table.php:191
+#: theme-files/fdsus/sign-up-form.php:103
+msgid "State"
+msgstr ""
+
+#: controller/admin/export.php:305
+#: controller/task-table.php:192
+#: theme-files/fdsus/sign-up-form.php:120
+msgid "Zip"
+msgstr ""
+
+#: controller/admin/help.php:43
+msgid "Sign-up Sheets Help"
+msgstr ""
+
+#: controller/admin/help.php:44
+#: controller/admin/help.php:66
+msgid "Help"
+msgstr ""
+
+#: controller/admin/help.php:262
+#: controller/mail.php:133
+msgid "Error sending email."
+msgstr ""
+
+#: controller/admin/manage-signups.php:68
+msgid "Invalid signup ID."
+msgstr ""
+
+#: controller/admin/manage-signups.php:75
+msgid "No sign-up sheet found."
+msgstr ""
+
+#: controller/admin/manage-signups.php:83
+msgid "View Sheet"
+msgstr ""
+
+#: controller/admin/manage-signups.php:84
+msgid "Edit Sheet"
+msgstr ""
+
+#: controller/admin/manage-signups.php:91
+#: controller/mail.php:176
+#: model/meta-boxes.php:42
+#: theme-files/fdsus/sheet-list.php:35
 msgid "Date"
 msgstr ""
 
-#: sign-up-sheets.php:729
-msgid "Details"
+#: controller/admin/manage-signups.php:93
+#: theme-files/fdsus/sheet-list.php:48
+msgid "N/A"
 msgstr ""
 
-#: sign-up-sheets.php:732
+#: controller/admin/manage-signups.php:100
+msgid "Sign-ups"
+msgstr ""
+
+#: controller/admin/manage-signups.php:148
+msgid "Manage sign-up sheet nonce not valid"
+msgstr ""
+
+#: controller/admin/manage-signups.php:157
+msgid "Invalid Sheet"
+msgstr ""
+
+#: controller/admin/manage-signups.php:163
+msgid "Spot(s) cleared."
+msgstr ""
+
+#. translators: %d is replaced with the sheet ID
+#: controller/admin/manage-signups.php:166
+msgid "Error clearing a spot (Sheet ID #%d)"
+msgstr ""
+
+#: controller/admin/settings.php:46
+msgid "Sign-up Sheets Settings"
+msgstr ""
+
+#: controller/admin/settings.php:86
+msgid "All"
+msgstr ""
+
+#: controller/admin/settings.php:111
+msgid "Sign-up Sheet"
+msgstr ""
+
+#: controller/admin/settings.php:115
+msgid "Sheet order on Front-end"
+msgstr ""
+
+#: controller/admin/settings.php:122
+msgid "Show All Sign-up Data Fields on Front-end"
+msgstr ""
+
+#: controller/admin/settings.php:125
+msgid "WARNING: Sign-up sheet table will appear much like the table when sign-ups are viewed via the admin. This option will potentially display personal user information on the frontend like email address and phone.  This option is best used if you are using the [sign_up_sheet] short code within a password protected area. (This also overrides the \"Front-end Display Names\" option and displays all as full names.)"
+msgstr ""
+
+#: controller/admin/settings.php:129
+msgid "Front-end Display Names"
+msgstr ""
+
+#: controller/admin/settings.php:132
+msgid "How the user's name should be displayed on the front-end after they sign-up"
+msgstr ""
+
+#: controller/admin/settings.php:136
+msgid "Filled"
+msgstr ""
+
+#: controller/admin/settings.php:136
+msgid "anonymous"
+msgstr ""
+
+#: controller/admin/settings.php:142
+msgid "Show All Sheets in Compact Sign-up Mode"
+msgstr ""
+
+#: controller/admin/settings.php:145
+#: model/meta-boxes.php:153
+msgid "Show sign-up spots on one line with just # of open spots and a link to sign-up if open."
+msgstr ""
+
+#: controller/admin/settings.php:150
+#: model/meta-boxes.php:166
+msgid "Enable task sign-up limit"
+msgstr ""
+
+#: controller/admin/settings.php:153
+msgid "Prevent users from being able to sign-up for a task more than once.  This is checked by email address."
+msgstr ""
+
+#: controller/admin/settings.php:158
+#: model/meta-boxes.php:174
+msgid "Enable contiguous task sign-up limit"
+msgstr ""
+
+#: controller/admin/settings.php:161
+msgid "Prevent users from being able to sign-up for a task directly before or after a task for which they have already signed up.  This is checked by email address."
+msgstr ""
+
+#: controller/admin/settings.php:166
+#: model/meta-boxes.php:158
+msgid "Enable Task Checkboxes"
+msgstr ""
+
+#: controller/admin/settings.php:169
+msgid "Allow check boxes on signup line items that allow user to sign up for multiple tasks."
+msgstr ""
+
+#: controller/admin/settings.php:174
+msgid "Enable Spot Lock"
+msgstr ""
+
+#: controller/admin/settings.php:177
+msgid "Spot will be locked and held for current user for 3 minutes when they access the sign-up form page.  Spot Lock is available when signing up for a single task at a time."
+msgstr ""
+
+#: controller/admin/settings.php:182
+msgid "Hide self-removal from Sign-up Sheet"
+msgstr ""
+
+#: controller/admin/settings.php:185
+msgid "Hides the \"Remove\" link from the sign-up form if users were logged in when they signed up. This is always hidden if \"Front-end Display Names\" is set to \"anonymous\"."
+msgstr ""
+
+#: controller/admin/settings.php:190
+msgid "Show Filled Spots in Admin Edit Sheet"
+msgstr ""
+
+#: controller/admin/settings.php:193
+msgid "Show names and count of filled spots in the admin Edit Sheet screen."
+msgstr ""
+
+#: controller/admin/settings.php:198
+msgid "Custom Task Fields"
+msgstr ""
+
+#: controller/admin/settings.php:217
+msgid "Sign-up Form"
+msgstr ""
+
+#: controller/admin/settings.php:221
+msgid "Show \"Remember Me\" checkbox"
+msgstr ""
+
+#: controller/admin/settings.php:228
+#: model/meta-boxes.php:101
+msgid "Set Phone as Optional"
+msgstr ""
+
+#: controller/admin/settings.php:234
+#: model/meta-boxes.php:108
+msgid "Set Address as Optional"
+msgstr ""
+
+#: controller/admin/settings.php:240
+#: model/meta-boxes.php:115
+msgid "Hide Phone Field"
+msgstr ""
+
+#: controller/admin/settings.php:246
+#: model/meta-boxes.php:122
+msgid "Hide Address Fields"
+msgstr ""
+
+#: controller/admin/settings.php:252
+msgid "Disable Mail Check Validation"
+msgstr ""
+
+#: controller/admin/settings.php:255
+msgid "Validation includes a JS check for standard email formatting, possible incorrect domains with suggestions as well as an MX record check on the domain to confirm it is setup to receive emails"
+msgstr ""
+
+#: controller/admin/settings.php:259
+msgid "Sign-up Success Message Receipt"
+msgstr ""
+
+#: controller/admin/settings.php:262
+msgid "Displays a receipt below the sign-up success message which includes a copy of all the task details and all fields they entered in the sign-up form. Default: `unchecked`"
+msgstr ""
+
+#: controller/admin/settings.php:267
+msgid "Custom Sign-up Fields"
+msgstr ""
+
+#: controller/admin/settings.php:288
+msgid "Captcha and Spam Prevention"
+msgstr ""
+
+#: controller/admin/settings.php:292
+msgid "Disable honeypot"
+msgstr ""
+
+#: controller/admin/settings.php:295
+msgid "A honeypot is a less-invasive technique to reduce SPAM submission using a hidden field on the sign-up form.  It can be used in place of or alongside the captcha."
+msgstr ""
+
+#: controller/admin/settings.php:298
+msgid "Disable all Captcha"
+msgstr ""
+
+#: controller/admin/settings.php:300
+msgid "Will disable all captcha even if you have reCAPTCHA enabled below"
+msgstr ""
+
+#: controller/admin/settings.php:301
+msgid "Will replace the default simple captcha validation"
+msgstr ""
+
+#: controller/admin/settings.php:302
+#: controller/admin/settings.php:303
+msgid "From your account at www.recaptcha.com"
+msgstr ""
+
+#: controller/admin/settings.php:310
+msgid "Confirmation E-mail"
+msgstr ""
+
+#: controller/admin/settings.php:314
+#: controller/admin/settings.php:430
+#: controller/admin/settings.php:488
+msgid "Subject"
+msgstr ""
+
+#. translators: %s is replaced with the default subject
+#: controller/admin/settings.php:318
+msgid "If blank, defaults to... \"%s\""
+msgstr ""
+
+#: controller/admin/settings.php:322
+#: controller/admin/settings.php:437
+#: controller/admin/settings.php:495
+msgid "From E-mail Address"
+msgstr ""
+
+#: controller/admin/settings.php:325
+#: controller/admin/settings.php:440
+#: controller/admin/settings.php:498
+msgid "If blank, defaults to WordPress email on file under Settings > General"
+msgstr ""
+
+#: controller/admin/settings.php:329
+#: controller/admin/settings.php:444
+msgid "BCC"
+msgstr ""
+
+#: controller/admin/settings.php:332
+#: controller/admin/settings.php:447
+msgid "Comma separate for multiple email addresses"
+msgstr ""
+
+#: controller/admin/settings.php:337
+#: controller/admin/settings.php:370
+#: controller/admin/settings.php:451
+msgid "Message"
+msgstr ""
+
+#: controller/admin/settings.php:349
+#: controller/admin/settings.php:381
+#: controller/admin/settings.php:462
+msgid "Variables that can be used in template..."
+msgstr ""
+
+#: controller/admin/settings.php:350
+#: controller/admin/settings.php:382
+#: controller/admin/settings.php:463
+msgid "Multi-line list of sign-up details such as date, sheet title, task title"
+msgstr ""
+
+#: controller/admin/settings.php:351
+#: controller/admin/settings.php:383
+#: controller/admin/settings.php:464
+msgid "First name of user that signed up"
+msgstr ""
+
+#: controller/admin/settings.php:352
+#: controller/admin/settings.php:384
+#: controller/admin/settings.php:465
+msgid "Last name of user that signed up"
+msgstr ""
+
+#: controller/admin/settings.php:353
+#: controller/admin/settings.php:385
+#: controller/admin/settings.php:466
+msgid "Email of user that signed up"
+msgstr ""
+
+#: controller/admin/settings.php:354
+#: controller/admin/settings.php:386
+#: controller/admin/settings.php:467
+msgid "Name of site as defined in Settings > General > Site Title"
+msgstr ""
+
+#: controller/admin/settings.php:355
+#: controller/admin/settings.php:387
+#: controller/admin/settings.php:468
+msgid "URL of site"
+msgstr ""
+
+#: controller/admin/settings.php:356
+msgid "Link to remove sign-up"
+msgstr ""
+
+#: controller/admin/settings.php:366
+msgid "Removal Confirmation E-mail"
+msgstr ""
+
+#: controller/admin/settings.php:412
+msgid "Reminder E-mail"
+msgstr ""
+
+#: controller/admin/settings.php:416
+msgid "Enable Reminders"
+msgstr ""
+
+#: controller/admin/settings.php:423
+#: model/meta-boxes.php:137
+msgid "Reminder Schedule"
+msgstr ""
+
+#: controller/admin/settings.php:426
+#: controller/migrate.php:675
+#: model/meta-boxes.php:141
+msgid "Number of days before the date on the sign-up sheet that the email should be sent.  Use whole numbers, for example, to remind one day before use..."
+msgstr ""
+
+#: controller/admin/settings.php:426
+msgid "This field is required."
+msgstr ""
+
+#: controller/admin/settings.php:477
+msgid "Status E-mail"
+msgstr ""
+
+#: controller/admin/settings.php:481
+msgid "Enable Status E-mail"
+msgstr ""
+
+#: controller/admin/settings.php:484
+msgid "Shows all signups for a sheet.  Sent when a user adds or removes a signup from the frontend."
+msgstr ""
+
+#: controller/admin/settings.php:502
+msgid "Send to main admin emails"
+msgstr ""
+
+#: controller/admin/settings.php:505
+msgid "E-mail address specified under Settings > General"
+msgstr ""
+
+#: controller/admin/settings.php:509
+msgid "Send to \"Sheet BCC\" recipients"
+msgstr ""
+
+#: controller/admin/settings.php:512
+msgid "These addresses will be added as a recipient only for sheets on which they are assigned."
+msgstr ""
+
+#: controller/admin/settings.php:520
+msgid "Advanced"
+msgstr ""
+
+#: controller/admin/settings.php:532
+msgid "Text Overrides"
+msgstr ""
+
+#: controller/admin/settings.php:604
+msgid "Sign-up Sheets database upgrade has been triggered."
+msgstr ""
+
+#: controller/admin/settings.php:614
+msgid "+ Expand All"
+msgstr ""
+
+#: controller/admin/settings.php:628
+msgid "Save Changes"
+msgstr ""
+
+#: controller/admin/settings.php:701
+msgid "Settings saved."
+msgstr ""
+
+#: controller/ajax.php:52
+msgid "Restart Upgrade"
+msgstr ""
+
+#: controller/mail.php:177
+msgid "Event"
+msgstr ""
+
+#. translators: %1$s is replaced with the URL to retry
+#: controller/migrate.php:75
+msgid "Migration has already been completed. <a href=\"%1$s\" class=\"button\">Run Migration Again</a>"
+msgstr ""
+
+#: controller/migrate.php:596
+msgid "(comma-separated list of emails to be copied on sign-up confirmations/removals for this sheet)"
+msgstr ""
+
+#: controller/migrate.php:604
+#: controller/migrate.php:612
+#: controller/migrate.php:620
+#: controller/migrate.php:628
+#: controller/migrate.php:652
+#: controller/migrate.php:660
+#: controller/migrate.php:668
+msgid "(Global setting in Settings > Sign-up Sheets)"
+msgstr ""
+
+#: controller/migrate.php:636
+msgid "(Show sign-up spots on one line with just # of open spots and a link to sign-up if open. Global setting in Settings > Sign-up Sheets.)"
+msgstr ""
+
+#: controller/migrate.php:675
+#: model/meta-boxes.php:143
+msgid "(If this is blank Global setting is used. Global setting in Settings > Sign-up Sheets.)"
+msgstr ""
+
+#: controller/migrate.php:683
+#: controller/migrate.php:691
+#: model/meta-boxes.php:185
+#: model/meta-boxes.php:193
+msgid "Global setting in Settings > Sign-up Sheets"
+msgstr ""
+
+#: controller/migrate.php:854
+msgid "Sign-up Sheets migration timed out."
+msgstr ""
+
+#: controller/scode/sign-up-form.php:116
+msgid "Task not found."
+msgstr ""
+
+#: controller/scode/sign-up-form.php:122
+msgid "No Sign-up Form Found."
+msgstr ""
+
+#: controller/scode/sign-up-form.php:128
+msgid "No Sign-up Sheet Found."
+msgstr ""
+
+#: controller/scode/sign-up-form.php:150
+#: controller/scode/sign-up-form.php:166
+#: controller/scode/sign-up-form.php:176
+msgid "on"
+msgstr ""
+
+#: controller/scode/sign-up-form.php:261
+msgid "Sign-up nonce not valid"
+msgstr ""
+
+#: controller/scode/sign-up-form.php:300
+#: theme-files/fdsus/sign-up-form.php:28
+msgid "First Name"
+msgstr ""
+
+#: controller/scode/sign-up-form.php:303
+#: theme-files/fdsus/sign-up-form.php:39
+msgid "Last Name"
+msgstr ""
+
+#: controller/scode/sign-up-form.php:306
+#: controller/task-table.php:184
+#: theme-files/fdsus/sign-up-form.php:49
+msgid "E-mail"
+msgstr ""
+
+#: controller/scode/sign-up-form.php:309
+#: controller/task-table.php:186
+#: theme-files/fdsus/sign-up-form.php:64
+msgid "Phone"
+msgstr ""
+
+#: controller/scode/sign-up-form.php:331
+msgid "Math Question"
+msgstr ""
+
+#. translators: %s is replaced with a comma separated list of all missing required fields
+#: controller/scode/sign-up-form.php:337
+msgid "Please complete the following required fields: %s"
+msgstr ""
+
+#: controller/scode/sign-up-form.php:349
+msgid "Please check that the reCAPTCHA field is valid."
+msgstr ""
+
+#: controller/scode/sign-up-form.php:353
+msgid "Please check that your email address is properly formatted"
+msgstr ""
+
+#: controller/scode/sign-up-form.php:355
+msgid "Whoops, it looks like your email domain may not be valid."
+msgstr ""
+
+#. translators: %s is replaced with the users response to the simple captcha
+#: controller/scode/sign-up-form.php:362
+msgid "Oh dear, 7 + 1 does not equal %s. Please try again."
+msgstr ""
+
+#: controller/scode/sign-up-form.php:366
+msgid "Sorry, your submission has been blocked."
+msgstr ""
+
+#: controller/scode/sign-up-sheet.php:70
+msgid "Current Sign-up Sheets"
+msgstr ""
+
+#: controller/scode/sign-up-sheet.php:81
+msgid "No sheet found, please contact the webmaster."
+msgstr ""
+
+#. translators: %s is replaced with the task title
+#: controller/sheet.php:198
+msgid "You have been signed up for <em>%s</em>!"
+msgstr ""
+
+#: controller/task-table.php:181
+msgid "Name"
+msgstr ""
+
+#: controller/task-table.php:213
+msgid "Clear Selected"
+msgstr ""
+
+#: controller/task-table.php:213
+msgid "This will permanently remove all selected sign-ups for this sheet."
+msgstr ""
+
+#: controller/task-table.php:396
+msgid "This will permanently remove this sign-up."
+msgstr ""
+
+#: controller/task-table.php:397
+msgid "Clear Spot"
+msgstr ""
+
+#: controller/task-table.php:418
+msgid "Sign up &raquo;"
+msgstr ""
+
+#: controller/task-table.php:421
+msgid "(empty)"
+msgstr ""
+
+#: controller/task-table.php:425
+msgid " - sign-ups closed"
+msgstr ""
+
+#: controller/task-table.php:497
+msgid "No tasks were found."
+msgstr ""
+
+#: lib/dls/meta-boxes/meta-boxes.php:724
+#: model/meta-boxes.php:27
+#: model/meta-boxes.php:152
+#: model/meta-boxes.php:161
+#: model/meta-boxes.php:169
+#: model/meta-boxes.php:177
+msgid "True"
+msgstr ""
+
+#: lib/dls/meta-boxes/meta-boxes.php:775
+msgid "Edit"
+msgstr ""
+
+#: lib/dls/meta-boxes/meta-boxes.php:776
+msgid "Remove"
+msgstr ""
+
+#: lib/dls/meta-boxes/meta-boxes.php:926
+msgid "Map not loaded. Check your api key."
+msgstr ""
+
+#: lib/dls/meta-boxes/meta-boxes.php:963
+msgid "Add Row"
+msgstr ""
+
+#: lib/dls/meta-boxes/meta-boxes.php:967
+msgid "Delete Row"
+msgstr ""
+
+#. translators: %1$s is replaced with the name of the plugin, %2$s is replaced with the URL for the plugin homepage, %3$s is replaced with a link to the plugin settings page
+#: lib/plugin-license.php:139
+msgid "Your %1$s license has expired. <a href=\"%2$s\" target=\"_blank\">Purchase a new license</a> and then activate using the new license key on the <a href=\"%3$s\">Settings</a> page to allow updates and support."
+msgstr ""
+
+#. translators: %1$s is replaced with the name of the plugin, %2$s is replaced with a link to the plugin settings page
+#: lib/plugin-license.php:149
+msgid "The %1$s license is not active. Activate on the <a href=\"%2$s\">Settings</a> page to allow updates and support."
+msgstr ""
+
+#. translators: %s is replaced with the URL to the Sign-up Sheets homepage
+#: lib/plugin-license.php:404
+msgid " <br>To get the latest update, <a href=\"%s\" target=\"_blank\">purchase a new license</a>."
+msgstr ""
+
+#: model/meta-boxes.php:26
+#: model/meta-boxes.php:152
+#: model/meta-boxes.php:161
+#: model/meta-boxes.php:169
+#: model/meta-boxes.php:177
+msgid "Global"
+msgstr ""
+
+#: model/meta-boxes.php:28
+#: model/meta-boxes.php:152
+#: model/meta-boxes.php:161
+#: model/meta-boxes.php:169
+#: model/meta-boxes.php:177
+msgid "False"
+msgstr ""
+
+#: model/meta-boxes.php:36
+msgid "General"
+msgstr ""
+
+#: model/meta-boxes.php:53
 msgid "Tasks"
 msgstr ""
 
-#: sign-up-sheets.php:753
-msgid "Save"
+#: model/meta-boxes.php:64
+#: model/settings.php:76
+msgid "What"
 msgstr ""
 
-#: sign-up-sheets.php:953
-msgid "More than one Sign-up Sheets plugin was found. Please only activate one at a time."
+#: model/meta-boxes.php:70
+msgid "# of Spots"
 msgstr ""
 
-#: sign-up-sheets.php:995
-msgid "Sign-up Sheet Manager"
+#: model/meta-boxes.php:129
+msgid "Sheet Specific BCC"
+msgstr ""
+
+#: model/meta-boxes.php:132
+msgid "Comma-separated list of emails to be copied on confirmations/removals"
+msgstr ""
+
+#: model/meta-boxes.php:149
+msgid "Compact Sign-ups"
+msgstr ""
+
+#: model/meta-boxes.php:190
+msgid "Reminder Email Message"
+msgstr ""
+
+#: model/settings.php:36
+msgid "Thank you for signing up!"
+msgstr ""
+
+#: model/settings.php:37
+msgid "Sign-up has been removed"
+msgstr ""
+
+#: model/settings.php:38
+msgid "Sign-up Reminder"
+msgstr ""
+
+#: model/settings.php:39
+msgid "Sign-up Status Report"
+msgstr ""
+
+#: model/settings.php:75
+msgid "Task Title Label"
+msgstr ""
+
+#: model/sheet-base.php:249
+msgid " (Copy)"
+msgstr ""
+
+#. translators: %1$s is replaced with task title and %2$s is replaced with optional detailed errors if enabled
+#: model/signup.php:128
+msgid "Error adding signup for <em>%1$s</em>.  All spots are filled. %2$s"
+msgstr ""
+
+#: model/signup.php:161
+msgid "You have already signed up for this task.  Do you want to sign up again?"
+msgstr ""
+
+#: model/signup.php:186
+msgid "Yes, sign me up"
+msgstr ""
+
+#: model/signup.php:187
+msgid "No, thanks"
+msgstr ""
+
+#. translators: %s is replaced with the sign-up email
+#: model/signup.php:212
+msgid "Error adding the sign-up for \"%s\""
+msgstr ""
+
+#: model/signup.php:259
+msgid "Error adding additional fields to signup."
+msgstr ""
+
+#. translators: %s is replaced with the task title
+#: model/task-base.php:146
+msgid "Error adding the task \"%s\""
+msgstr ""
+
+#: model/task-base.php:181
+msgid "Error adding additional fields to task."
+msgstr ""
+
+#. translators: %s is replaced with the task title
+#: model/task-base.php:230
+msgid "Error updating the task \"%s\""
+msgstr ""
+
+#: model/task-base.php:274
+msgid "Error deleting task."
+msgstr ""
+
+#: theme-files/archive-dlssus_sheet.php:34
+msgid "No sign-up sheets found."
+msgstr ""
+
+#: theme-files/content-dlssus_sheet.php:19
+msgid "Sign up below..."
+msgstr ""
+
+#: theme-files/fdsus/sheet-list.php:25
+msgid "No sheets available at this time."
+msgstr ""
+
+#: theme-files/fdsus/sheet-list.php:34
+msgid "Title"
+msgstr ""
+
+#: theme-files/fdsus/sheet-list.php:36
+msgid "Open Spots"
+msgstr ""
+
+#: theme-files/fdsus/sheet-list.php:64
+msgid "View &amp; sign-up &raquo;"
+msgstr ""
+
+#: theme-files/fdsus/sheet-list.php:66
+msgid "&#10004; Filled"
+msgstr ""
+
+#: theme-files/fdsus/sheet-none.php:15
+msgid "Sign-up sheet not found."
+msgstr ""
+
+#: theme-files/fdsus/sheet.php:22
+msgid "&laquo; View all"
+msgstr ""
+
+#: theme-files/fdsus/sign-up-form.php:19
+msgid "Sign-up below"
+msgstr ""
+
+#: theme-files/fdsus/sign-up-form.php:21
+msgid "You are signing up for..."
+msgstr ""
+
+#: theme-files/fdsus/sign-up-form.php:143
+msgid "Answer the following: 7 + 1 = __"
+msgstr ""
+
+#: theme-files/fdsus/sign-up-form.php:163
+msgid "Sign me up!"
+msgstr ""
+
+#: theme-files/fdsus/sign-up-form.php:164
+msgid "or"
+msgstr ""
+
+#: theme-files/fdsus/sign-up-form.php:166
+msgid "&laquo; go back to the Sign-Up Sheet"
+msgstr ""
+
+#: theme-files/fdsus/sign-up-form.php:170
+msgid "required"
 msgstr ""

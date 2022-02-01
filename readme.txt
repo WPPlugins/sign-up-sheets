@@ -1,9 +1,9 @@
 === Sign-up Sheets ===
 Contributors: fetchdesigns
 Tags: sign up, signup, volunteer, timeslot, PTO, photographer, Non-profit, club, sign-up, signup sheet, sign-up sheet, sign up sheet
-Requires at least: 3.3
+Requires at least: 5.5
 Tested up to: 5.9
-Stable tag: 1.0.14
+Stable tag: 2.2
 License: GPLv2 or later
 
 An online sign-up sheet manager where your users/volunteers can sign up for tasks
@@ -87,13 +87,27 @@ Yes, in `Settings > Sign-up Sheets` you can specify any email you want.  It defa
 Send us an email through our website at https://www.fetchdesigns.com/contact/  We appreciate any and all feedback, but can't guarantee it will make it into the next version.  If you are in need a modification immediately, we are available for hire.  Please contact us at the link above and we can provide a quote.
 
 = What is the difference between "Custom Task Fields" and "Custom Sign-up Fields (pro version only) =
-**Custom Task Fields:** (on the Sign-up Sheet) are fields that appear when you create or edit a sheet in the admin on each task that you create. They are for display purposes only on the front-end of the Sign-up Sheet.  
+**Custom Task Fields:** (on the Sign-up Sheet) are fields that appear when you create or edit a sheet in the admin on each task that you create. They are for display purposes only on the front-end of the Sign-up Sheet.
 **Custom Sign-up Fields:** (on the Sign-up Form) are fields that users fill out on the front-end on the form they use to sign-up for an open spot
 
 = How do I display sheets from only 1 specific category (Pro version only) =
 To filter by category, you can include the category id # in the shortcode to determine which category will display on that page.   As an example, the following shortcode would show all sheets associated with category #5... `[sign_up_sheet category_id="5"]`
 
+= When are email reminders sent? (Pro version only) =
+When you have the "reminder" setting turned on in `Settings > Sign-up Sheets`, a WordPress event will be triggered to check for reminders needing to be sent out.  This happens when someone visits your site, but no more than once per hour.  You can set how many days prior to the event you would like reminders to go out.
 
+= How do I change the sheet list heading? =
+The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can add the option `list_title` to your shortcode (example: `[sign_up_sheet list_title=""]`).  If you are using the Pro version and filtering by a specific category, you can also have this default to the name of the category by adding the option `list_title_is_category` (example: `[sign_up_sheet category_id=4 list_title_is_category=true]`).
+
+= What dynamic variables can I use in my confirmation email? (Pro version only) =
+{site_name}
+{site_url}
+{from_email}
+{removal_link}
+{signup_details}
+{signup_firstname}
+{signup_lastname}
+{signup_email}
 == Screenshots ==
 
 1. Admin Sign-up Sheets Listing
@@ -103,6 +117,29 @@ To filter by category, you can include the category id # in the shortcode to det
 
 
 == Upgrade Notice ==
+
+= 2.2 =
+* Updated data structure to use WordPress custom post types to allow for features previously only available in the Pro version
+* Added option for reCAPTCHA SPAM prevention and ability to switch between reCAPTCHA v2 "checkbox" or "invisible" (previously only on Pro)
+* Added automatically generated sheet URLs with customizable SEO-friendly URL... example.com/sheet/your-sheet (previously only on Pro)
+* Added ability to copy a task when editing a sheet (previously only on Pro)
+* Added ability to sort frontend sheet listing by date or sheet id (previously only on Pro)
+* Added ability to display all sign-up data on the frontend (previously only on Pro)
+* Added ability to set “Phone” and “Address” field as optional or remove altogether (previously only on Pro)
+* Added ability to set publish scheduling of sheets (previously only on Pro)
+* Added WYSIWYG editor on sheet description editor (previously only on Pro)
+* Added ability to export specific sheets (previously only on Pro)
+* Added option for email validation on sign-up form (previously only on Pro)
+* Added verification before submitting sign-up for same task using same email address (previously only on Pro)
+* Added ability to allow multiple shortcodes on the same page (previously only on Pro)
+* Added admin search on sheets grid (previously only on Pro)
+* Added accessibility improvements to task table
+* Added required attribute to applicable fields in sign-up form
+* Added View and Edit Sheet links on Manage Sign-ups pages for easier access between screens
+* Added minification on frontend JS file for improved performance
+* Added ability to modify States dropdown via the "fdsus_states" filter
+* Updated required field error messaging to list field names that are missing to make it more clear
+* Updated to require a minimum of WordPress 5.5+
 
 = 1.0.14 =
 * Fixed sanitization security issue
@@ -117,56 +154,31 @@ To filter by category, you can include the category id # in the shortcode to det
 * Fixed sheet date from displaying 1970 date when editing the sheet after it throws an error
 * Fixed PHP notices
 
-= 1.0.12 =
-* Fixed date issue when editing sheets for d/m/Y format
-* Fixed PHP notices on sheet save
-* Updated Sign-up icon
-* Updated linking to Fetch Designs
-
-= 1.0.11 =
-* Fixed fatal error when activating plugin in WP 4.5
-
-= 1.0.10 =
-* Fixed bug where trashed sheets were showing up on Export All
-* Fixed fatal error if activating Pro before deactivating the free version
-
-= 1.0.9 =
-* Fixed bug where trashed sheets with no date specified would display on frontend
-* fixed bug where trashed individual sheet pages were available on the frontend
-* Removed debug statement that was causing issues in certain browsers
-
-= 1.0.8 =
-* Fixed security bug on export
-* Fixed sheet edit screen to prevent the quantity of available tasks from being decreased below the number of current signups
-* Fixed sheets disappearing before the end of day on date of event
-* Fixed bug that disallowed leaving the date field blank
-
-= 1.0.7 =
-* Corrected export CSV headers
-
-= 1.0.6 =
-* Security fix for sign-up form
-
-= 1.0.5 =
-* Fixed task sorting
-* Added additional error detail on adding a signup
-
-= 1.0.4 =
-* Fixed export CSV bug when WordPress is installed in a subfolder
-* Added option for detailed debug messages
-
-= 1.0.3 =
-* Fixed compatibility bug with WordPress v3.5 prepare statement
-* Cleaned markup for standards compliance and missing closing tags
-
-= 1.0.2 =
-* Fixed bug with `[sign_up_sheet]` shortcode sometimes messing up headers in certain themes
-
-= 1.0.1 =
-* Fixed bug with sites using query strings on sign-up sheet page
-
 
 == Changelog ==
+
+= 2.2 =
+* Updated data structure to use WordPress custom post types to allow for features previously only available in the Pro version
+* Added option for reCAPTCHA SPAM prevention and ability to switch between reCAPTCHA v2 "checkbox" or "invisible" (previously only on Pro)
+* Added automatically generated sheet URLs with customizable SEO-friendly URL... example.com/sheet/your-sheet (previously only on Pro)
+* Added ability to copy a task when editing a sheet (previously only on Pro)
+* Added ability to sort frontend sheet listing by date or sheet id (previously only on Pro)
+* Added ability to display all sign-up data on the frontend (previously only on Pro)
+* Added ability to set “Phone” and “Address” field as optional or remove altogether (previously only on Pro)
+* Added ability to set publish scheduling of sheets (previously only on Pro)
+* Added WYSIWYG editor on sheet description editor (previously only on Pro)
+* Added ability to export specific sheets (previously only on Pro)
+* Added option for email validation on sign-up form (previously only on Pro)
+* Added verification before submitting sign-up for same task using same email address (previously only on Pro)
+* Added ability to allow multiple shortcodes on the same page (previously only on Pro)
+* Added admin search on sheets grid (previously only on Pro)
+* Added accessibility improvements to task table
+* Added required attribute to applicable fields in sign-up form
+* Added View and Edit Sheet links on Manage Sign-ups pages for easier access between screens
+* Added minification on frontend JS file for improved performance
+* Added ability to modify States dropdown via the "fdsus_states" filter
+* Updated required field error messaging to list field names that are missing to make it more clear
+* Updated to require a minimum of WordPress 5.5+
 
 = 1.0.14 =
 * Fixed sanitization security issue
