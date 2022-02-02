@@ -47,6 +47,8 @@ table.dls-sus-sheets {
 }
 
 table.dls-sus-tasks {
+  border-bottom: 1px solid #ccc;
+
   td, th {
     border-bottom: 0;
   }
@@ -55,12 +57,10 @@ table.dls-sus-tasks {
     font-weight: normal;
   }
 
-  .dls-sus-spot-1 td {
-    border-top: 1px solid #ccc;
-  }
-
-  .dls-sus-last-task.dls-sus-last-spot td {
-    border-bottom: 1px solid #ccc;
+  .dls-sus-spot-1 {
+    th, td {
+      border-top: 1px solid #ccc;
+    }
   }
 
   tfoot {

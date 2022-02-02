@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Sign-up Sheets plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sign-up Sheets 2.2\n"
+"Project-Id-Version: Sign-up Sheets 2.2.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sign-up-sheets\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-01-30T18:24:52+00:00\n"
+"POT-Creation-Date: 2022-01-31T12:33:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: fdsus\n"
@@ -41,7 +41,7 @@ msgid "Sign-up sheets database upgrade is processing."
 msgstr ""
 
 #: controller/admin.php:108
-#: controller/admin/export.php:270
+#: controller/admin/export.php:275
 msgid "Sheet Date"
 msgstr ""
 
@@ -69,7 +69,7 @@ msgid "No sheet ID found."
 msgstr ""
 
 #: controller/admin.php:176
-#: controller/admin/export.php:126
+#: controller/admin/export.php:131
 #: controller/admin/manage-signups.php:61
 msgid "Invalid sheet ID."
 msgstr ""
@@ -138,66 +138,66 @@ msgstr ""
 msgid "Export Sheet as CSV"
 msgstr ""
 
-#: controller/admin/export.php:122
+#: controller/admin/export.php:127
 msgid "You do not have sufficient permissions to export."
 msgstr ""
 
-#: controller/admin/export.php:268
+#: controller/admin/export.php:273
 msgid "Sheet ID"
 msgstr ""
 
-#: controller/admin/export.php:269
+#: controller/admin/export.php:274
 msgid "Sheet Title"
 msgstr ""
 
-#: controller/admin/export.php:283
+#: controller/admin/export.php:288
 msgid "Task ID"
 msgstr ""
 
-#: controller/admin/export.php:284
+#: controller/admin/export.php:289
 msgid "Task Title"
 msgstr ""
 
-#: controller/admin/export.php:297
+#: controller/admin/export.php:302
 msgid "Sign-up ID"
 msgstr ""
 
-#: controller/admin/export.php:298
+#: controller/admin/export.php:303
 msgid "Sign-up First Name"
 msgstr ""
 
-#: controller/admin/export.php:299
+#: controller/admin/export.php:304
 msgid "Sign-up Last Name"
 msgstr ""
 
-#: controller/admin/export.php:300
+#: controller/admin/export.php:305
 msgid "Sign-up Phone"
 msgstr ""
 
-#: controller/admin/export.php:301
+#: controller/admin/export.php:306
 msgid "Sign-up Email"
 msgstr ""
 
-#: controller/admin/export.php:302
+#: controller/admin/export.php:307
 #: controller/scode/sign-up-form.php:316
 #: controller/task-table.php:189
 #: theme-files/fdsus/sign-up-form.php:79
 msgid "Address"
 msgstr ""
 
-#: controller/admin/export.php:303
+#: controller/admin/export.php:308
 #: controller/task-table.php:190
 #: theme-files/fdsus/sign-up-form.php:91
 msgid "City"
 msgstr ""
 
-#: controller/admin/export.php:304
+#: controller/admin/export.php:309
 #: controller/task-table.php:191
 #: theme-files/fdsus/sign-up-form.php:103
 msgid "State"
 msgstr ""
 
-#: controller/admin/export.php:305
+#: controller/admin/export.php:310
 #: controller/task-table.php:192
 #: theme-files/fdsus/sign-up-form.php:120
 msgid "Zip"

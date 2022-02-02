@@ -3,7 +3,7 @@ Contributors: fetchdesigns
 Tags: sign up, signup, volunteer, timeslot, PTO, photographer, Non-profit, club, sign-up, signup sheet, sign-up sheet, sign up sheet
 Requires at least: 5.5
 Tested up to: 5.9
-Stable tag: 2.2
+Stable tag: 2.2.0.1
 License: GPLv2 or later
 
 An online sign-up sheet manager where your users/volunteers can sign up for tasks
@@ -118,6 +118,10 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 
 == Upgrade Notice ==
 
+= 2.2.0.1 =
+* Fixed error when opening theme customizer and various other admin tasks
+* Fixed missing table borders on some themes
+
 = 2.2 =
 * Updated data structure to use WordPress custom post types to allow for features previously only available in the Pro version
 * Added option for reCAPTCHA SPAM prevention and ability to switch between reCAPTCHA v2 "checkbox" or "invisible" (previously only on Pro)
@@ -156,6 +160,10 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 
 
 == Changelog ==
+
+= 2.2.0.1 =
+* Fixed error when opening theme customizer and various other admin tasks
+* Fixed missing table borders on some themes
 
 = 2.2 =
 * Updated data structure to use WordPress custom post types to allow for features previously only available in the Pro version

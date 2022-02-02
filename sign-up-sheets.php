@@ -3,7 +3,7 @@
 Plugin Name: Sign-up Sheets
 Plugin URI: https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/
 Description: An online sign-up sheet manager where your users/volunteers can sign up for tasks
-Version: 2.2
+Version: 2.2.0.1
 Author: Fetch Designs
 Author URI: https://www.fetchdesigns.com/
 Domain Path: /languages/

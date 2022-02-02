@@ -109,7 +109,12 @@ class Export
      */
     public function maybeProcessExport()
     {
-        $screen = get_current_screen();
+        if (!function_exists('\get_current_screen')) {
+            return;
+        }
+
+        $screen = \get_current_screen();
+
         if (!isset($_GET['action']) || $_GET['action'] != $this->action
             || !is_a($screen, 'WP_Screen')
             || $screen->base != Id::PREFIX . '_sheet_page_' . Id::PREFIX . '-manage'
@@ -392,7 +397,12 @@ class Export
      */
     public function modifyCollectionWhere($where, $wpQuery)
     {
-        $screen = get_current_screen();
+        if (!function_exists('\get_current_screen')) {
+            return $where;
+        }
+
+        $screen = \get_current_screen();
+
         if (!isset($_GET['action']) || $_GET['action'] != $this->action
             || !is_a($screen, 'WP_Screen')
             || $screen->base != Id::PREFIX . '_sheet_page_' . Id::PREFIX . '-manage'
