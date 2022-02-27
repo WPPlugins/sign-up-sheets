@@ -61,9 +61,10 @@ if (!class_exists('\FDSUS\Main')):
             new \FDSUS\Controller\Task();
             new \FDSUS\Controller\Signup();
             new \FDSUS\Controller\Ajax();
+            new \FDSUS\Controller\Block(__DIR__);
             new \FDSUS\Controller\MailCustomization();
-            if (is_admin()) {
-                new \FDSUS\Controller\Admin(plugin_basename(__FILE__));
+            if (is_admin() || defined('FD_UNIT_TEST')) { // TODO keep?  or move all non-admin specific things like save actions into proper controller
+                new \FDSUS\Controller\Admin();
                 new \FDSUS\Controller\Admin\Settings();
                 new \FDSUS\Controller\Admin\Help();
                 new \FDSUS\Controller\Admin\ManageSignups();
@@ -80,8 +81,8 @@ if (!class_exists('\FDSUS\Main')):
                 $this->data->detailed_errors = true;
             }
 
-            register_activation_hook(__FILE__, array(&$this, 'activate'));
-            register_deactivation_hook(__FILE__, array(&$this, 'deactivate'));
+            register_activation_hook(Settings::getCurrentPluginBasename(), array(&$this, 'activate'));
+            register_deactivation_hook(Settings::getCurrentPluginBasename(), array(&$this, 'deactivate'));
 
             add_action('wp_enqueue_scripts', array(&$this, 'add_css_and_js_to_frontend'));
             add_action('init', array(&$this, 'setDefaultOptions'), 0);
@@ -238,8 +239,8 @@ if (!class_exists('\FDSUS\Main')):
          */
         public function dupPluginVersionCheck()
         {
-            if ((Id::isPro() && is_plugin_active('sign-up-sheets/sign-up-sheets.php'))
-                || (!Id::isPro() && is_plugin_active('sign-up-sheets-pro/sign-up-sheets.php'))
+            if ((Id::isPro() && is_plugin_active(Id::FREE_PLUGIN_BASENAME))
+                || (!Id::isPro() && is_plugin_active(Id::PRO_PLUGIN_BASENAME))
             ) {
                 if (!function_exists('get_plugins')) {
                     require_once(ABSPATH . 'wp-admin/includes/plugin.php');
@@ -247,8 +248,8 @@ if (!class_exists('\FDSUS\Main')):
 
                 $plugins = get_plugins();
 
-                if ($plugins['sign-up-sheets/sign-up-sheets.php']['Version']
-                    <> $plugins['sign-up-sheets-pro/sign-up-sheets.php']['Version']
+                if ($plugins[Id::FREE_PLUGIN_BASENAME]['Version']
+                    <> $plugins[Id::PRO_PLUGIN_BASENAME]['Version']
                 ) {
                     add_action('admin_notices', array($this, 'dupPluginVersionAdminNotice'));
                 }
@@ -266,8 +267,8 @@ if (!class_exists('\FDSUS\Main')):
 
             $plugins = get_plugins();
 
-            $versionFree = $plugins['sign-up-sheets/sign-up-sheets.php']['Version'];
-            $versionPro = $plugins['sign-up-sheets-pro/sign-up-sheets.php']['Version']
+            $versionFree = $plugins[Id::FREE_PLUGIN_BASENAME]['Version'];
+            $versionPro = $plugins[Id::PRO_PLUGIN_BASENAME]['Version']
             ?>
             <div id="<?php echo Id::PREFIX; ?>'-dup-plugin" class="error">
                 <p><?php echo sprintf(__('The <strong>Sign-up Sheets Pro</strong> plugin version (%s) does not match the version number of the main <strong>Sign-up Sheets</strong> plugin (%s).  Please update so both version numbers match to prevent possible conflicts.'),

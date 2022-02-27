@@ -1,0 +1,71 @@
+table.dls-sus-tasks,
+table.dls-sus-sheets {
+    td {
+        border-collapse: collapse;
+        border-spacing: 0;
+    }
+
+    td, th {
+        border-bottom: 1px solid #ccc;
+        padding: .2em .6em;
+        text-align: left;
+        vertical-align: top;
+    }
+}
+
+table.dls-sus-sheets {
+    width: 100%;
+
+    tr.filled {
+        background: #eee;
+    }
+
+    .column-open_spots {
+        text-align: center;
+    }
+
+    .column-open_spots {
+        text-align: center;
+    }
+
+    .column-view_link {
+        a::after {
+            content: "\00BB" / ""; // alt text
+            alt: ""; // alt text for Safari
+            display: inline-block;
+            margin-left: .2em;
+        }
+
+        @media (min-width: 400px) {
+            white-space: nowrap;
+        }
+    }
+}
+
+table.dls-sus-tasks {
+    border-bottom: 1px solid #ccc;
+
+    td, th {
+        border-bottom: 0;
+    }
+
+    tbody th {
+        font-weight: normal;
+    }
+
+    .dls-sus-spot-1 {
+        th, td {
+            border-top: 1px solid #ccc;
+        }
+    }
+
+    tfoot {
+        display: none;
+    }
+
+    .dls-sus-task-expired {
+        th, td {
+            background: #f2f2f2;
+        }
+    }
+}

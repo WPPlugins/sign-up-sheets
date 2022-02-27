@@ -169,4 +169,14 @@ class Settings extends SettingsParent
 
         return !$version ? 'v2-checkbox' : $version;
     }
+
+    /**
+     * Get current plugin basename depending on if we are in the pro or free version
+     *
+     * @return string
+     */
+    public static function getCurrentPluginBasename()
+    {
+        return Id::isPro() ? Id::PRO_PLUGIN_BASENAME : Id::FREE_PLUGIN_BASENAME;
+    }
 }

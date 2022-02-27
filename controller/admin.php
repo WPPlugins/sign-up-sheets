@@ -6,39 +6,30 @@
 namespace FDSUS\Controller;
 
 use FDSUS\Id;
-use FDSUS\Controller\Mail as Mail;
 use FDSUS\Controller\Migrate as Migrate;
 use FDSUS\Model\Data;
 use FDSUS\Model\Sheet as SheetModel;
+use FDSUS\Model\SignupCollection as SignupCollection;
 use FDSUS\Model\Task as TaskModel;
 use FDSUS\Model\Signup as SignupModel;
-use FDSUS\Model\MetaBoxes as MetaBoxesModel;
+use FDSUS\Model\Settings;
 use FDSUS\Lib\Dls\Notice;
-use FDSUS\Lib\Exception;
-use FDSUS\Lib\Dls\MetaBoxes\MetaBoxes;
 use WP_Query;
 
 class Admin
 {
 
     private $data;
-    private $mail;
-    private $notice;
-    private $detailed_errors = false;
     public $table;
 
     /**
-     * Admin constructor.
-     *
-     * @param string $plugin_basename
+     * Admin constructor
      */
-    public function __construct($plugin_basename)
+    public function __construct()
     {
-        $this->data   = new Data();
-        $this->mail   = new Mail();
+        $this->data = new Data();
 
         if (Id::DEBUG_DISPLAY || get_option('dls_sus_detailed_errors') === 'true') {
-            $this->detailed_errors = true;
             $this->data->detailed_errors = true;
         }
 
@@ -49,7 +40,6 @@ class Admin
         ) {
             add_action('admin_footer', array(&$this, 'footer'));
         }
-        add_action('admin_init', array(&$this, 'initMetaboxes'), 0);
         add_action('admin_init', array(&$this, 'process_sheet_copy'), 11);
         add_action('wp_print_scripts', array(&$this, 'dequeueUnused'), 100);
         add_action('admin_enqueue_scripts', array(&$this, 'add_scripts'), 999);
@@ -58,9 +48,8 @@ class Admin
         add_action('manage_' . SheetModel::POST_TYPE . '_posts_custom_column', array(&$this, 'add_sheets_columns'), 10, 2);
         add_action('admin_init', array(&$this, 'checkMigrateStatus'), 0);
         add_action('pre_get_posts', array(&$this, 'orderby_task_date'));
-        add_filter("plugin_action_links_{$plugin_basename}", array(&$this, 'settings_link'));
+        add_filter('plugin_action_links_' . Settings::getCurrentPluginBasename(), array(&$this, 'settingsLink'));
         add_action('in_admin_footer', array(&$this, 'admin_footer_text'), 100);
-        add_filter('dlsmb_update_post_metadata', array(&$this, 'process_tasks'), 10, 4);
         add_filter('post_row_actions', array(&$this, 'post_row_actions'), 10, 2);
         add_filter('manage_edit-' . SheetModel::POST_TYPE . '_columns', array(&$this, 'add_sheets_column_header'));
         add_filter('manage_edit-' . SheetModel::POST_TYPE . '_sortable_columns', array(&$this, 'add_sheets_sortable_columns'));
@@ -194,48 +183,39 @@ class Admin
      * Enqueue plugin css and js files
      */
     public function head()
-    { ?>
-        <style type="text/css">
-            #menu-posts-dlssus_sheet .dashicons-admin-post:before,
-            #menu-posts-dlssus_sheet .dashicons-format-standard:before {
-                font-family: 'dls-sign-up-sheets';
-                content: "b";
-            }
-        </style>
-        <?php
-
+    {
         wp_enqueue_style(
             Id::PREFIX . '-icon-font',
-            plugins_url( 'css/icon-font/styles.css', dirname(__FILE__) ),
+            plugins_url('css/icon-font/styles.css', dirname(__FILE__)),
             array(),
             Id::VERSION
         );
 
-        //dequeue meta library scripts for now
-        if (wp_script_is( 'dlsmb-main', $list = 'enqueued' )){
+        // Dequeue meta library scripts for now
+        if (wp_script_is('dlsmb-main', $list = 'enqueued')) {
             wp_dequeue_script('dlsmb-main');
         }
-        if (wp_style_is( 'dlsmb-style', $list = 'enqueued' )){
-            wp_dequeue_style( 'dlsmb-style' );
+        if (wp_style_is('dlsmb-style', $list = 'enqueued')) {
+            wp_dequeue_style('dlsmb-style');
         }
 
         global $post_type;
         $page = isset($_GET['page']) ? $_GET['page'] : '';
         if ('dlssus_sheet' == $post_type || strpos($page, 'dlssus') === 0) {
-            //add  back scripts
+            // Add back scripts
             wp_enqueue_script('metabox-main-js', plugins_url('lib/dls/meta-boxes/assets/admin.js', dirname(__FILE__)));
             wp_enqueue_style('metabox-main-style', plugins_url('lib/dls/meta-boxes/assets/style.css', dirname(__FILE__)));
 
             wp_enqueue_style(
                 Id::PREFIX . '-admin',
-                plugins_url( 'css/admin.css', dirname(__FILE__) ),
+                plugins_url('css/admin.css', dirname(__FILE__)),
                 array( Id::PREFIX . '-icon-font' ),
                 Id::VERSION
             );
 
             wp_enqueue_script(
                 Id::PREFIX . '-admin',
-                plugins_url( 'js/admin.js', dirname(__FILE__) ),
+                plugins_url('js/admin.js', dirname(__FILE__)),
                 array(
                     'jquery',
                     'post',
@@ -246,11 +226,11 @@ class Admin
                 true
             );
 
-            wp_enqueue_script( 'post' );
+            wp_enqueue_script('post');
 
             wp_enqueue_script(
                 Id::PREFIX . '-jquery-comments',
-                plugins_url( 'js/jquery.comments.js', dirname(__FILE__) ),
+                plugins_url('js/jquery.comments.js', dirname(__FILE__)),
                 array( 'jquery' ),
                 Id::VERSION,
                 true
@@ -295,18 +275,6 @@ class Admin
             wp_enqueue_script('jquery-ui-datepicker');
             wp_enqueue_script('jquery-ui-sortable');
             wp_enqueue_style('dlsmb-jquery-ui');
-        }
-    }
-
-    /**
-     * Init metaboxes
-     */
-    public function initMetaboxes()
-    {
-        $metaBoxesModel = new MetaBoxesModel;
-        $metaBoxes = $metaBoxesModel->get();
-        foreach ($metaBoxes as $metaBox) {
-            new MetaBoxes($metaBox);
         }
     }
 
@@ -426,167 +394,16 @@ class Admin
      *
      * @return array
      */
-    function settings_link($links)
+    function settingsLink($links)
     {
         $this->data->getSettingsUrl();
-        $settings_link = sprintf( '<a href="%s">%s</a>',
+        $settingsLink = sprintf( '<a href="%s">%s</a>',
             admin_url('edit.php?post_type=dlssus_sheet&page=dlssus-settings'),
-            __( 'Settings', 'fdsus')
+            __('Settings', 'fdsus')
         );
-        array_unshift($links, $settings_link);
+        array_unshift($links, $settingsLink);
 
         return $links;
-    }
-
-    /**
-     * Override the saving of tasks as meta data and save as post types instead
-     *
-     * @param null|bool $check      Whether to allow updating metadata.
-     * @param int       $sheetId    Sheet post ID.
-     * @param string    $metaKey    Meta key.
-     * @param mixed     $metaValue  Meta value. Should be array of task data
-     *                              from sheet admin screen
-     *
-     * @return bool|null If not null, meta field will not be updated by default method
-     * @since 2.1
-     */
-    public function process_tasks($check, $sheetId, $metaKey, $metaValue)
-    {
-        if ($metaKey !== Id::PREFIX . '_tasks' || !is_array($metaValue)) {
-            return null;
-        }
-
-        $err = 0;
-        $sheet = new SheetModel($sheetId);
-        $prevTasks = $sheet->getTasks();
-        $toProcess = array(
-            'add' => array(),
-            'update' => array(),
-            'delete' => array(),
-        );
-        $submittedTaskIds = array();
-
-        /**
-         * Filter metaValue at the start of processing of the task save
-         *
-         * @param array      $metaValue
-         * @param SheetModel $sheet
-         * @param array      $prevTasks
-         *
-         * @return array
-         * @since 2.2
-         */
-        $metaValue = apply_filters('fdsus_meta_value_before_process_task', $metaValue, $sheet, $prevTasks);
-
-        // Queue for removal: tasks where the fields were emptied out
-        $i = 0;
-
-        foreach ($metaValue as $key => $data) {
-            $submittedTaskIds[] = $data['id'];
-            $data['sort'] = $i;
-            if (empty($data['title'])) {
-                if (!empty($data['id'])) {
-                    $toProcess['delete'][] = $data['id']; // Delete if title is empty
-                }
-                continue;
-            } elseif (empty($data['id'])) {
-                $toProcess['add'][] = $data;
-            } else {
-                $toProcess['update'][] = $data;
-                // Check if qty was reduced
-                if ($data['task_row_type'] != 'header') {
-                    $signupCount = count($this->data->get_signups($data['id']));
-                    if ($signupCount > $data['qty']) {
-                        $err++;
-                        if (!empty($err)) {
-                            $this->add_admin_notice(
-                                sprintf(
-                                    /* translators: %1$s is replaced with task name, %2$d is replaced with the current number of signups on that task, %3$s is replaced with "person" or "people" depending on the number of signups  */
-                                    __('The number of spots for task "%1$s" cannot be set below %2$d because it currently has %2$d %3$s signed up. Please clear some spots first before updating this task.', 'fdsus'),
-                                    esc_html($data['title']),
-                                    $signupCount,
-                                    (($signupCount > 1) ? 'people' : 'person')
-                                )
-                            );
-                        }
-                    }
-                }
-            }
-            $i++;
-        }
-        reset( $metaValue );
-
-        // Queue for removal: tasks that are no longer in the list
-        /** $prevTasks TaskModel[] */
-        if (!empty($prevTasks) && is_array($prevTasks)) {
-            foreach ($prevTasks as $task) {
-                if (!in_array((string)$task->ID, $submittedTaskIds)) {
-                    $toProcess['delete'][] = (string)$task->ID;
-                    $signupCount = count($task->getSignups());
-                    if ($signupCount > 0) {
-                        $err++;
-                        if (!empty($err)) {
-                            $this->add_admin_notice(
-                                sprintf(
-                                /* translators: %1$s is replaced with task name, %2$d is replaced with the current number of signups on that task, %3$s is replaced with "person" or "people" depending on the number of signups  */
-                                __('The task "%1$s" cannot be removed because it has %2$d %3$s signed up.  Please clear all spots first before removing this task.', 'fdsus'),
-                                    $task->post_title,
-                                    $signupCount,
-                                    ($signupCount > 1) ? 'people' : 'person'
-                                )
-                            );
-                        }
-                    }
-                }
-            }
-            reset($prevTasks);
-        }
-
-        // Error handling
-        if (!empty($err)) {
-            return false;
-        }
-
-        // Process Add
-        foreach ($toProcess['add'] as $data) {
-            try {
-                // Disable/Re-enable filter to avoid infinite recursion
-                remove_filter(current_filter(), array(&$this, __FUNCTION__));
-                $taskModel = new TaskModel();
-                $taskModel->add($data, $sheetId);
-                add_filter(current_filter(), array(&$this, __FUNCTION__), 10, 4);
-            } catch (Exception $e) {
-                $this->add_admin_notice($e->getMessage());
-            }
-        }
-
-        // Process Update
-        foreach ($toProcess['update'] as $data) {
-            // Disable/Re-enable filter to avoid infinite recursion
-            remove_filter(current_filter(), array(&$this, __FUNCTION__));
-            $taskModel = new TaskModel($data['id']);
-            $result = $taskModel->update($data);
-            add_filter(current_filter(), array(&$this, __FUNCTION__), 10, 4);
-
-            if (is_wp_error($result)) {
-                $this->add_admin_notice($result->get_error_message());
-            }
-        }
-
-        // Process Delete
-        foreach ($toProcess['delete'] as $data) {
-            // Disable/Re-enable filter to avoid infinite recursion
-            remove_filter(current_filter(), array(&$this, __FUNCTION__));
-            $taskModel = new TaskModel();
-            $result = $taskModel->delete($data);
-            add_filter(current_filter(), array(&$this, __FUNCTION__), 10, 4);
-
-            if (is_wp_error($result)) {
-                $this->add_admin_notice($result->get_error_message());
-            }
-        }
-
-        return true;
     }
 
     /**
@@ -613,7 +430,8 @@ class Admin
                 break;
 
             case TaskModel::POST_TYPE:
-                $signups = $this->data->get_signups($postId);
+                $signupCollection = new SignupCollection();
+                $signups = $signupCollection->getByTask($postId);
                 foreach ($signups as $signup) {
                     $signup->delete();
                 }
@@ -622,29 +440,6 @@ class Admin
                 break;
 
         }
-    }
-
-    /**
-     * Add admin notice
-     *
-     * Example notice array structure:
-     *
-     * $notices = array(
-     *     'error'      => array(),
-     *     'update'     => array(),
-     *     'update-nag' => array()
-     * );
-     *
-     * @param string $text
-     */
-    public function add_admin_notice($text)
-    {
-        $notices = get_transient(Id::PREFIX . '_admin_notices');
-        if (empty($notices)) {
-            $notices = array();
-        }
-        $notices['error'][] = esc_html($text);
-        set_transient(Id::PREFIX . '_admin_notices', $notices, 60 * 60);
     }
 
     /**

@@ -1,16 +1,18 @@
 jQuery(document).ready(function ($) {
 
     // Prevent double submissions
-    let submittedOnce = false;
-    document.getElementById('fdsus-signup-form').onsubmit = function () {
-        let submitButton = this.querySelectorAll('[type=submit]')[0];
-        if (!submittedOnce) {
-            submittedOnce = true;
-            submitButton.disabled = true;
-        } else {
-            return false;
-        }
-    };
+    if (document.getElementById('fdsus-signup-form') !== null) {
+        let submittedOnce = false;
+        document.getElementById('fdsus-signup-form').onsubmit = function () {
+            let submitButton = this.querySelectorAll('[type=submit]')[0];
+            if (!submittedOnce) {
+                submittedOnce = true;
+                submitButton.disabled = true;
+            } else {
+                return false;
+            }
+        };
+    }
 
     // Querystring param functions
     // Examples...

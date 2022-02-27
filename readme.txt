@@ -1,34 +1,27 @@
 === Sign-up Sheets ===
 Contributors: fetchdesigns
-Tags: sign up, signup, volunteer, timeslot, PTO, photographer, Non-profit, club, sign-up, signup sheet, sign-up sheet, sign up sheet
+Tags: sign up, signup, volunteer, timeslot, PTO, PTA, church, photographer, Non-profit, club, sign-up, signup sheet, sign up sheet
 Requires at least: 5.5
 Tested up to: 5.9
-Stable tag: 2.2.0.1
+Stable tag: 2.2.1
 License: GPLv2 or later
 
-An online sign-up sheet manager where your users/volunteers can sign up for tasks
+An online sign-up sheet manager where your users can sign up for tasks
 
 
 == Description ==
 
-This plugin lets you quickly and easily setup sign-up sheets on your WordPress site.
+This plugin lets you quickly and easily setup sign-up sheets on your WordPress site.  Use it for volunteer and timeslot sign-ups, personnel and resource coordination, and much more.
 
-For many more features, check out Sign-up Sheets Pro here:
-[https://www.fetchdesigns.com.com/sign-up-sheets-wordpress-plugin/](https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/)
+The free version of Sign-Up Sheets includes the following features:
 
-Sign-up Sheets can be used for many purposes:
-
-* Volunteer sign-ups
-* Timeslot sign-ups
-* Personnel and resource coordination
-* And many more...
-
-The basic version of Sign-Up Sheets includes the following features:
-
-* Unlimited number of sign-up sheets and unlimited number of sign-up slots
-* Administrator can clear sign-up slots if needed
-* Ability to copy a sheet
-* Export all sign-up information to CSV
+* Unlimited number of sign-up sheets and sign-up spot
+* Administrator can clear sign-up spots as needed
+* Ability to copy a sheet or a task
+* Confirmation emails on sign-up
+* reCAPTCHA (optional) - NEW as of version 2.2
+* Export sign-up information for a single sheet or all sheets to a CSV
+* And much more... [full list of Sign-up Sheets features](https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/)
 
 The Pro version of Sign-Up Sheets includes the following features:
 
@@ -37,22 +30,11 @@ The Pro version of Sign-Up Sheets includes the following features:
 * Allows customization of the confirmation and reminder emails per sheet
 * Assign categories to sheets and filter by category with the [sign_up_sheet] shortcode
 * Spot Locking - Locks and holds a spot for 3 minutes when a user accesses the sign-up form (optional)
-* Compact View option
-* WYSIWYG Visual Editor
-* Setup task sign-up limits
-* 1 year of Support and Updates
-* For more features, checkout Sign-up Sheets Pro here:
-[https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/](https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/)
+* Compact View to condense tasks with a large number of spots into a single line (optional)
+* Enable sign-up limits per task
+* And much more... [full list of Sign-up Sheets features](https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/)
 
-Sign-up sheets is being used on 1000s of WordPress websites and for dozens of functions including:
-
-* Non-profits volunteer opportunities
-* Schools and PTO volunteer opportunities
-* Church volunteer opportunities
-* Club volunteer opportunities
-* Photographer timeslot sign-ups
-* Meeting room timeslot sign-ups
-* And many more...
+Sign-up Sheets is currently being used by organizations and businesses for non-profit and church volunteer opportunities, schools and PTO/PTA volunteering, club sign-ups, photographer and meeting room timeslot sign-ups, and more.
 
 
 == Installation ==
@@ -77,7 +59,10 @@ Manual Install - FTP
 = How do I create a Sign-up Sheet page on my site? =
 You can do this by creating any page or post and adding the shortcode `[sign_up_sheet]` to the content.  Then, go to the "Sign-up Sheets" section of your WP admin and create a new sheet.
 
-= If i update to the Pro version, will i lose my information from the free version? =
+= Is Sign-up Sheets GDPR compliant? =
+Please read our [GDPR and Sign-up Sheet](https://www.fetchdesigns.com/doc/gdpr-sign-up-sheets-wordpress-plugin/) article for how to configure your sign-ups to adhere to GDPR.
+
+= If I update to the Pro version, will I lose my information from the free version? =
 No, you will not lose any information and will retain all of your current sign-up sheets and sign-ups.
 
 = Can I change the "from" address on the confirmation email? =
@@ -108,15 +93,28 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 {signup_firstname}
 {signup_lastname}
 {signup_email}
+
+
 == Screenshots ==
 
-1. Admin Sign-up Sheets Listing
-2. Admin Sign-up Sheet Details
-3. Admin Edit Sign-up Sheet
-4. Frontend Example
+1. Front-end Current Sign-up Sheets Listing
+2. Front-end Sign-up Sheet
+3. Front-end Sign-up Form
+4. Admin Sign-up Sheets Listing
+5. Admin Edit Sign-up Sheet
+6. Admin Manage Sign-up Sheet
 
 
 == Upgrade Notice ==
+
+= 2.2.1 =
+* Added Sign-up Sheets Gutenberg Block
+* Updated "View & sign-up" links on sheet page to improve accessibility for screen readers
+* Fixed compatibility issue with block themes like Twenty Twenty-Two
+* Fixed issue with reCAPTCHA in case-sensitive file systems
+* Fixed JS console error when not on sign-up form
+* Removed unused JS
+* Fixed SUS Manager Role on activation
 
 = 2.2.0.1 =
 * Fixed error when opening theme customizer and various other admin tasks
@@ -160,6 +158,15 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 
 
 == Changelog ==
+
+= 2.2.1 =
+* Added Sign-up Sheets Gutenberg Block
+* Updated "View & sign-up" links on sheet page to improve accessibility for screen readers
+* Fixed compatibility issue with block themes like Twenty Twenty-Two
+* Fixed issue with reCAPTCHA in case-sensitive file systems
+* Fixed JS console error when not on sign-up form
+* Removed unused JS
+* Fixed SUS Manager Role on activation
 
 = 2.2.0.1 =
 * Fixed error when opening theme customizer and various other admin tasks

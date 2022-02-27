@@ -248,6 +248,8 @@ class SignUpForm extends Base
 
     /**
      * Process signup form if it needs to be
+     *
+     * @return bool
      */
     public function maybe_process_signup_form()
     {
@@ -256,7 +258,7 @@ class SignUpForm extends Base
             return false;
         }
         if (!isset($_POST['signup_nonce'])
-            || !wp_verify_nonce($_POST['signup_nonce'], Id::PREFIX . '_signup_submit')
+            || !wp_verify_nonce($_POST['signup_nonce'], 'fdsus_signup_submit')
         ) {
             Notice::add('error', __('Sign-up nonce not valid', 'fdsus'), false, Id::PREFIX . '-signup-nonce-invalid');
             return false;

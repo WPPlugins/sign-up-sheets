@@ -8,13 +8,15 @@ if (!class_exists('\\' . __NAMESPACE__ . '\Id')):
     {
 
         const PREFIX = 'dlssus';
-        const VERSION = '2.2.0.1';
+        const VERSION = '2.2.1';
         const NAME = 'Sign-up Sheets - WordPress Plugin';
         const AUTHOR = 'Fetch Designs';
         const URL = 'https://www.fetchdesigns.com';
         const DEBUG = false; // log detailed debug info to logs
         const DEBUG_DISPLAY = false; // display detailed debug info on screen
         const IS_LOCAL = false;
+        CONST FREE_PLUGIN_BASENAME = 'sign-up-sheets/sign-up-sheets.php'; // Use Settings::getCurrentPluginBasename() to get current
+        CONST PRO_PLUGIN_BASENAME = 'sign-up-sheets-pro/sign-up-sheets.php'; // Use Settings::getCurrentPluginBasename() to get current
 
         /**
          * @var int

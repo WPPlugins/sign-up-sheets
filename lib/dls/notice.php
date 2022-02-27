@@ -7,11 +7,14 @@
  * Notice::add('error', 'My error message'); // add a notice
  *
  * == Changelog ==
+ * = 1.0.4 =
+ * * Added fix for block themes like Twenty Twenty-Two which output the content before wp_head.  Instead of only setting enableOutput=true at the end of the head, it now disables at the beginning of wp_head and enables at the end to prevent plugins like Yoast (which output content in th head) from displaying the notice.
+ *
  * = 1.0.3 =
  * * Added fix for Yoast the_content in the head issue and Gravity Forms admin page error
  * * Added inline SVG icons
  *
- * @version 1.0.3
+ * @version 1.0.4
  */
 
 namespace FDSUS\Lib\Dls;
@@ -20,8 +23,8 @@ class Notice
 {
 
     /**
-     * Amount of time to be able to call Notice::get()
-     * Set to zero to disable (recommended due to the_content() being called more than once with Yoast, etc)
+     * Amount of times to be able to call Notice::get()
+     * Default is 1 (recommended due to the_content() being called more than once with Yoast, etc)
      *
      * @var int
      * @since 1.0.3
@@ -35,7 +38,7 @@ class Notice
      * @var bool
      * @since 1.0.3
      */
-    private static $enableOutput = false;
+    private static $enableOutput = true;
 
     private static $prefix = 'dlsntc';
     private static $instance = null;
@@ -57,6 +60,9 @@ class Notice
     {
         add_filter(self::$frontendFilter, array(__CLASS__, 'display'), 99999); // display after all notices have been added
         add_action('admin_notices', array(__CLASS__, 'display'), 99999);  // display after all notices have been added
+
+        // Prevent output in the head (plugins like Yoast may output content in the head)
+        add_action('wp_head', array(__CLASS__, 'disableOutput'), 0, 0);
         add_action('wp_head', array(__CLASS__, 'enableOutput'), 99999, 0);
 
         if (is_admin()) {
@@ -186,8 +192,19 @@ class Notice
     }
 
     /**
-     * Prevent output of notices until after this flag is set
-     * (to prevent Yoast and other plugins from outputting earlier than body)
+     * Disable output
+     *
+     * @since 1.0.4
+     */
+    public static function disableOutput()
+    {
+        self::$enableOutput = false;
+    }
+
+    /**
+     * Enable output
+     *
+     * @since 1.0.3
      */
     public static function enableOutput()
     {

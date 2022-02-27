@@ -43,8 +43,8 @@ class Settings
     {
         add_submenu_page(
             'edit.php?post_type=' . SheetModel::POST_TYPE,
-            __('Sign-up Sheets Settings', 'fdsus'),
-            __('Settings', 'fdsus'),
+            esc_html__('Sign-up Sheets Settings', 'fdsus'),
+            esc_html__('Settings', 'fdsus'),
             'manage_options',
             Id::PREFIX . '-settings',
             array(&$this, 'page')
@@ -56,7 +56,7 @@ class Settings
      *
      * $options = array(
      *     'id'      => 'sheet',
-     *     'title'   => __('Sign-up Sheet', 'fdsus'),
+     *     'title'   => esc_html__('Sign-up Sheet', 'fdsus'),
      *     'order'   => 10,
      *     'options' => array(
      *         'label'    => 'Display Label',
@@ -83,7 +83,7 @@ class Settings
         unset($roles['signup_sheet_manager']);
 
         // Sheets Listing
-        $sheetSelection = array('' => __('All', 'fdsus'));
+        $sheetSelection = array('' => esc_html__('All', 'fdsus'));
         if (Id::isPro()) {
             $sheetCollection = new SheetCollectionModel();
             $sheets = $sheetCollection->get();
@@ -108,94 +108,94 @@ class Settings
 
         $options['sheet'] = array(
             'id'      => 'sheet',
-            'title'   => __('Sign-up Sheet', 'fdsus'),
+            'title'   => esc_html__('Sign-up Sheet', 'fdsus'),
             'order'   => 10,
             'options' => array(
                 array(
-                    'label'   => __('Sheet order on Front-end', 'fdsus'),
+                    'label'   => esc_html__('Sheet order on Front-end', 'fdsus'),
                     'name'    => 'dls_sus_sheet_order',
                     'type'    => 'dropdown',
                     'options' => array('date', 'sheet id'),
                     'order'   => 10
                 ),
                 array(
-                    'label' => __('Show All Sign-up Data Fields on Front-end', 'fdsus'),
+                    'label' => esc_html__('Show All Sign-up Data Fields on Front-end', 'fdsus'),
                     'name'  => 'dls_sus_display_all',
                     'type'  => 'checkbox',
-                    'note'  => __('WARNING: Sign-up sheet table will appear much like the table when sign-ups are viewed via the admin. This option will potentially display personal user information on the frontend like email address and phone.  This option is best used if you are using the [sign_up_sheet] short code within a password protected area. (This also overrides the "Front-end Display Names" option and displays all as full names.)', 'fdsus'),
+                    'note'  => esc_html__('WARNING: Sign-up sheet table will appear much like the table when sign-ups are viewed via the admin. This option will potentially display personal user information on the frontend like email address and phone.  This option is best used if you are using the [sign_up_sheet] short code within a password protected area. (This also overrides the "Front-end Display Names" option and displays all as full names.)', 'fdsus'),
                     'order' => 20
                 ),
                 array(
-                    'label'   => __('Front-end Display Names', 'fdsus'),
+                    'label'   => esc_html__('Front-end Display Names', 'fdsus'),
                     'name'    => 'dls_sus_display_name',
                     'type'    => 'dropdown',
-                    'note'    => __('How the user\'s name should be displayed on the front-end after they sign-up', 'fdsus'),
+                    'note'    => esc_html__('How the user\'s name should be displayed on the front-end after they sign-up', 'fdsus'),
                     'options' => array(
                         'default'   => '"John S." - first name plus first letter of last name',
                         'full'      => '"John Smith" - full name',
-                        'anonymous' => '"' . __('Filled', 'fdsus') . '" - ' . __('anonymous', 'fdsus'),
+                        'anonymous' => '"' . esc_html__('Filled', 'fdsus') . '" - ' . esc_html__('anonymous', 'fdsus'),
                     ),
                     'order'   => 30,
                     'pro'     => true
                 ),
                 array(
-                    'label' => __('Show All Sheets in Compact Sign-up Mode', 'fdsus'),
+                    'label' => esc_html__('Show All Sheets in Compact Sign-up Mode', 'fdsus'),
                     'name'  => 'dls_sus_compact_signups',
                     'type'  => 'checkbox',
-                    'note'  => __('Show sign-up spots on one line with just # of open spots and a link to sign-up if open.', 'fdsus'),
+                    'note'  => esc_html__('Show sign-up spots on one line with just # of open spots and a link to sign-up if open.', 'fdsus'),
                     'order' => 40,
                     'pro'   => true
                 ),
                 array(
-                    'label' => __('Enable task sign-up limit', 'fdsus'),
+                    'label' => esc_html__('Enable task sign-up limit', 'fdsus'),
                     'name'  => 'dls_sus_task_signup_limit',
                     'type'  => 'checkbox',
-                    'note'  => __('Prevent users from being able to sign-up for a task more than once.  This is checked by email address.', 'fdsus'),
+                    'note'  => esc_html__('Prevent users from being able to sign-up for a task more than once.  This is checked by email address.', 'fdsus'),
                     'order' => 50,
                     'pro'   => true
                 ),
                 array(
-                    'label' => __('Enable contiguous task sign-up limit', 'fdsus'),
+                    'label' => esc_html__('Enable contiguous task sign-up limit', 'fdsus'),
                     'name'  => 'dls_sus_contiguous_task_signup_limit',
                     'type'  => 'checkbox',
-                    'note'  => __('Prevent users from being able to sign-up for a task directly before or after a task for which they have already signed up.  This is checked by email address.', 'fdsus'),
+                    'note'  => esc_html__('Prevent users from being able to sign-up for a task directly before or after a task for which they have already signed up.  This is checked by email address.', 'fdsus'),
                     'order' => 60,
                     'pro'   => true
                 ),
                 array(
-                    'label' => __('Enable Task Checkboxes', 'fdsus'),
+                    'label' => esc_html__('Enable Task Checkboxes', 'fdsus'),
                     'name'  => 'dls_sus_enable_task_checkbox',
                     'type'  => 'checkbox',
-                    'note'  => __('Allow check boxes on signup line items that allow user to sign up for multiple tasks.', 'fdsus'),
+                    'note'  => esc_html__('Allow check boxes on signup line items that allow user to sign up for multiple tasks.', 'fdsus'),
                     'order' => 70,
                     'pro'   => true
                 ),
                 array(
-                    'label' => __('Enable Spot Lock', 'fdsus'),
+                    'label' => esc_html__('Enable Spot Lock', 'fdsus'),
                     'name'  => 'dls_sus_spot_lock',
                     'type'  => 'checkbox',
-                    'note'  => __('Spot will be locked and held for current user for 3 minutes when they access the sign-up form page.  Spot Lock is available when signing up for a single task at a time.', 'fdsus'),
+                    'note'  => esc_html__('Spot will be locked and held for current user for 3 minutes when they access the sign-up form page.  Spot Lock is available when signing up for a single task at a time.', 'fdsus'),
                     'order' => 80,
                     'pro'   => true
                 ),
                 array(
-                    'label' => __('Hide self-removal from Sign-up Sheet', 'fdsus'),
+                    'label' => esc_html__('Hide self-removal from Sign-up Sheet', 'fdsus'),
                     'name'  => 'dls_sus_hide_removal',
                     'type'  => 'checkbox',
-                    'note' => __('Hides the "Remove" link from the sign-up form if users were logged in when they signed up. This is always hidden if "Front-end Display Names" is set to "anonymous".', 'fdsus'),
+                    'note' => esc_html__('Hides the "Remove" link from the sign-up form if users were logged in when they signed up. This is always hidden if "Front-end Display Names" is set to "anonymous".', 'fdsus'),
                     'order' => 85,
                     'pro'   => true
                 ),
                 array(
-                    'label' => __('Show Filled Spots in Admin Edit Sheet', 'fdsus'),
+                    'label' => esc_html__('Show Filled Spots in Admin Edit Sheet', 'fdsus'),
                     'name'  => 'dls_sus_show_filled_spots_admin_edit',
                     'type'  => 'checkbox',
-                    'note'  => __('Show names and count of filled spots in the admin Edit Sheet screen.', 'fdsus'),
+                    'note'  => esc_html__('Show names and count of filled spots in the admin Edit Sheet screen.', 'fdsus'),
                     'order' => 90,
                     'pro'   => true
                 ),
                 array(
-                    'label'   => __('Custom Task Fields', 'fdsus'),
+                    'label'   => esc_html__('Custom Task Fields', 'fdsus'),
                     'name'    => 'dls_sus_custom_task_fields',
                     'type'    => 'repeater',
                     'note'    => 'To add more fields, save this page and a new blank row will appear.<br />* Options are for checkbox, radio and dropdown fields.  Put multiple values on new lines.<br /><br /><strong>NOTE: Custom Task Fields are for display only on the frontend. To add custom fields that your users fill out, use the Custom Sign-up Fields in the "Sign-up Form" section below.</strong>',
@@ -214,57 +214,57 @@ class Settings
 
         $options['form'] = array(
             'id'      => 'form',
-            'title'   => __('Sign-up Form', 'fdsus'),
+            'title'   => esc_html__('Sign-up Form', 'fdsus'),
             'order'   => 20,
             'options' => array(
                 array(
-                    'label' => __('Show "Remember Me" checkbox', 'fdsus'),
+                    'label' => esc_html__('Show "Remember Me" checkbox', 'fdsus'),
                     'name'  => 'dls_sus_remember',
                     'type'  => 'checkbox',
                     'order' => 5,
                     'pro'   => true
                 ),
                 array(
-                    'label' => __('Set Phone as Optional', 'fdsus'),
+                    'label' => esc_html__('Set Phone as Optional', 'fdsus'),
                     'name'  => 'dls_sus_optional_phone',
                     'type'  => 'checkbox',
                     'order' => 10
                 ),
                 array(
-                    'label' => __('Set Address as Optional', 'fdsus'),
+                    'label' => esc_html__('Set Address as Optional', 'fdsus'),
                     'name' => 'dls_sus_optional_address',
                     'type' => 'checkbox',
                     'order' => 20
                 ),
                 array(
-                    'label' => __('Hide Phone Field', 'fdsus'),
+                    'label' => esc_html__('Hide Phone Field', 'fdsus'),
                     'name'  => 'dls_sus_hide_phone',
                     'type'  => 'checkbox',
                     'order' => 30
                 ),
                 array(
-                    'label' => __('Hide Address Fields', 'fdsus'),
+                    'label' => esc_html__('Hide Address Fields', 'fdsus'),
                     'name'  => 'dls_sus_hide_address',
                     'type'  => 'checkbox',
                     'order' => 40
                 ),
                 array(
-                    'label' => __('Disable Mail Check Validation', 'fdsus'),
+                    'label' => esc_html__('Disable Mail Check Validation', 'fdsus'),
                     'name'  => 'dls_sus_deactivate_email_validation',
                     'type'  => 'checkbox',
-                    'note'  => __('Validation includes a JS check for standard email formatting, possible incorrect domains with suggestions as well as an MX record check on the domain to confirm it is setup to receive emails', 'fdsus'),
+                    'note'  => esc_html__('Validation includes a JS check for standard email formatting, possible incorrect domains with suggestions as well as an MX record check on the domain to confirm it is setup to receive emails', 'fdsus'),
                     'order' => 50
                 ),
                 array(
-                    'label' => __('Sign-up Success Message Receipt', 'fdsus'),
+                    'label' => esc_html__('Sign-up Success Message Receipt', 'fdsus'),
                     'name'  => 'dls_sus_signup_receipt',
                     'type'  => 'checkbox',
-                    'note'  => __('Displays a receipt below the sign-up success message which includes a copy of all the task details and all fields they entered in the sign-up form. Default: `unchecked`', 'fdsus'),
+                    'note'  => esc_html__('Displays a receipt below the sign-up success message which includes a copy of all the task details and all fields they entered in the sign-up form. Default: `unchecked`', 'fdsus'),
                     'order' => 60,
                     'pro'   => true
                 ),
                 array(
-                    'label'   => __('Custom Sign-up Fields', 'fdsus'),
+                    'label'   => esc_html__('Custom Sign-up Fields', 'fdsus'),
                     'name'    => 'dls_sus_custom_fields',
                     'type'    => 'repeater',
                     'note'    => 'To add more fields, save this page and a new blank row will appear.<br />* Options are for checkbox, radio and dropdown fields.  Put multiple values on new lines.',
@@ -285,33 +285,33 @@ class Settings
 
         $options['spam'] = array(
             'id'      => 'spam',
-            'title'   => __('Captcha and Spam Prevention', 'fdsus'),
+            'title'   => esc_html__('Captcha and Spam Prevention', 'fdsus'),
             'order'   => 30,
             'options' => array(
                 array(
-                    'label' => __('Disable honeypot', 'fdsus'),
+                    'label' => esc_html__('Disable honeypot', 'fdsus'),
                     'name'  => 'dls_sus_disable_honeypot',
                     'type'  => 'checkbox',
-                    'note'  => __('A honeypot is a less-invasive technique to reduce SPAM submission using a hidden field on the sign-up form.  It can be used in place of or alongside the captcha.', 'fdsus')
+                    'note'  => esc_html__('A honeypot is a less-invasive technique to reduce SPAM submission using a hidden field on the sign-up form.  It can be used in place of or alongside the captcha.', 'fdsus')
                 ),
                 array(
-                    'label' => __('Disable all Captcha', 'fdsus'),
+                    'label' => esc_html__('Disable all Captcha', 'fdsus'),
                     'name'  => 'dls_sus_disable_captcha',
-                    'type' => 'checkbox', __('Will disable all captcha even if you have reCAPTCHA enabled below', 'fdsus')),
-                array('Use reCAPTCHA', 'dls_sus_recaptcha', 'checkbox', __('Will replace the default simple captcha validation', 'fdsus')),
-                array('reCAPTCHA Public Key', 'dls_sus_recaptcha_public_key', 'text', __('From your account at www.recaptcha.com', 'fdsus')),
-                array('reCAPTCHA Private Key', 'dls_sus_recaptcha_private_key', 'text', __('From your account at www.recaptcha.com', 'fdsus')),
+                    'type' => 'checkbox', esc_html__('Will disable all captcha even if you have reCAPTCHA enabled below', 'fdsus')),
+                array('Use reCAPTCHA', 'dls_sus_recaptcha', 'checkbox', esc_html__('Will replace the default simple captcha validation', 'fdsus')),
+                array('reCAPTCHA Public Key', 'dls_sus_recaptcha_public_key', 'text', esc_html__('From your account at www.recaptcha.com', 'fdsus')),
+                array('reCAPTCHA Private Key', 'dls_sus_recaptcha_private_key', 'text', esc_html__('From your account at www.recaptcha.com', 'fdsus')),
                 array('reCAPTCHA Version', 'dls_sus_recaptcha_version', 'dropdown', '', array('v2-checkbox' => 'v2 Checkbox', 'v2-invisible' => 'v2 Invisible')),
             )
         );
 
         $options['confirmation_email'] = array(
             'id'      => 'confirmation_email',
-            'title'   => __('Confirmation E-mail', 'fdsus'),
+            'title'   => esc_html__('Confirmation E-mail', 'fdsus'),
             'order'   => 40,
             'options' => array(
                 array(
-                    'label' => __('Subject', 'fdsus'),
+                    'label' => esc_html__('Subject', 'fdsus'),
                     'name'  => 'dls_sus_email_subject',
                     'type'  => 'text',
                     /* translators: %s is replaced with the default subject */
@@ -319,22 +319,22 @@ class Settings
                     'order' => 10
                 ),
                 array(
-                    'label' => __('From E-mail Address', 'fdsus'),
+                    'label' => esc_html__('From E-mail Address', 'fdsus'),
                     'name'  => 'dls_sus_email_from',
                     'type'  => 'text',
-                    'note'  => __('If blank, defaults to WordPress email on file under Settings > General', 'fdsus'),
+                    'note'  => esc_html__('If blank, defaults to WordPress email on file under Settings > General', 'fdsus'),
                     'order' => 20
                 ),
                 array(
-                    'label'    => __('BCC', 'fdsus'),
+                    'label'    => esc_html__('BCC', 'fdsus'),
                     'name'     => 'dls_sus_email_bcc',
                     'type'     => 'text',
-                    'note'     => __('Comma separate for multiple email addresses', 'fdsus'),
+                    'note'     => esc_html__('Comma separate for multiple email addresses', 'fdsus'),
                     'order'    => 30,
                     'pro'      => true
                 ),
                 array(
-                    'label'    => __('Message', 'fdsus'),
+                    'label'    => esc_html__('Message', 'fdsus'),
                     'name'     => 'dls_sus_email_message',
                     'type'     => 'textarea',
                     'note'     => sprintf(
@@ -346,14 +346,14 @@ class Settings
                             <code>{site_name}</code> - %s<br>
                             <code>{site_url}</code> - %s<br>
                             <code>{removal_link}</code> - %s',
-                        __('Variables that can be used in template...', 'fdsus'),
-                        __('Multi-line list of sign-up details such as date, sheet title, task title', 'fdsus'),
-                        __('First name of user that signed up', 'fdsus'),
-                        __('Last name of user that signed up', 'fdsus'),
-                        __('Email of user that signed up', 'fdsus'),
-                        __('Name of site as defined in Settings > General > Site Title', 'fdsus'),
-                        __('URL of site', 'fdsus'),
-                        __('Link to remove sign-up', 'fdsus')
+                        esc_html__('Variables that can be used in template...', 'fdsus'),
+                        esc_html__('Multi-line list of sign-up details such as date, sheet title, task title', 'fdsus'),
+                        esc_html__('First name of user that signed up', 'fdsus'),
+                        esc_html__('Last name of user that signed up', 'fdsus'),
+                        esc_html__('Email of user that signed up', 'fdsus'),
+                        esc_html__('Name of site as defined in Settings > General > Site Title', 'fdsus'),
+                        esc_html__('URL of site', 'fdsus'),
+                        esc_html__('Link to remove sign-up', 'fdsus')
                     ),
                     'order'    => 40,
                     'pro'      => true
@@ -363,11 +363,11 @@ class Settings
 
         $options['removal_confirmation_email'] = array(
             'id'      => 'removal_confirmation_email',
-            'title'   => __('Removal Confirmation E-mail', 'fdsus') . (!Id::isPro() ? ' <span class="dls-sus-pro" title="Pro Feature">Pro</span>' : ''),
+            'title'   => esc_html__('Removal Confirmation E-mail', 'fdsus') . (!Id::isPro() ? ' <span class="dls-sus-pro" title="Pro Feature">Pro</span>' : ''),
             'order'   => 50,
             'options' => array(
                 array(
-                    'label' => __('Message', 'fdsus'),
+                    'label' => esc_html__('Message', 'fdsus'),
                     'name'  => 'dls_sus_removed_email_message',
                     'type'  => 'textarea',
                     'note'  => sprintf(
@@ -378,13 +378,13 @@ class Settings
                             <code>{signup_email}</code> - %s<br>
                             <code>{site_name}</code> - %s<br>
                             <code>{site_url}</code> - %s',
-                        __('Variables that can be used in template...', 'fdsus'),
-                        __('Multi-line list of sign-up details such as date, sheet title, task title', 'fdsus'),
-                        __('First name of user that signed up', 'fdsus'),
-                        __('Last name of user that signed up', 'fdsus'),
-                        __('Email of user that signed up', 'fdsus'),
-                        __('Name of site as defined in Settings > General > Site Title', 'fdsus'),
-                        __('URL of site', 'fdsus')
+                        esc_html__('Variables that can be used in template...', 'fdsus'),
+                        esc_html__('Multi-line list of sign-up details such as date, sheet title, task title', 'fdsus'),
+                        esc_html__('First name of user that signed up', 'fdsus'),
+                        esc_html__('Last name of user that signed up', 'fdsus'),
+                        esc_html__('Email of user that signed up', 'fdsus'),
+                        esc_html__('Name of site as defined in Settings > General > Site Title', 'fdsus'),
+                        esc_html__('URL of site', 'fdsus')
                     ),
                     'pro' => true
                 ),
@@ -393,7 +393,7 @@ class Settings
 
         // Set next scheduled reminder check
         $reminderCheckUtcTimestamp = wp_next_scheduled('dls_sus_send_reminders');
-        $displayReminderCheckTime = 'NOT SCHEDULED';
+        $displayReminderCheckTime = esc_html__('Not Scheduled', 'fdsus');
         if (!empty($reminderCheckUtcTimestamp)) {
             $timezoneString = get_option('timezone_string');
             if (empty($timezoneString)) {
@@ -409,46 +409,54 @@ class Settings
 
         $options['reminder_email'] = array(
             'id'      => 'reminder_email',
-            'title'   => __('Reminder E-mail', 'fdsus') . (!Id::isPro() ? ' <span class="dls-sus-pro" title="Pro Feature">Pro</span>' : ''),
+            'title'   => esc_html__('Reminder E-mail', 'fdsus') . (!Id::isPro() ? ' <span class="dls-sus-pro" title="' . esc_html__('Pro Feature', 'fdsus') . '">' . esc_html__('Pro', 'fdsus') . '</span>' : ''),
             'order'   => 60,
             'options' => array(
                 array(
-                    'label' => __('Enable Reminders', 'fdsus'),
+                    'label' => esc_html__('Enable Reminders', 'fdsus'),
                     'name'  => 'dls_sus_reminder_email',
                     'type'  => 'checkbox',
-                    'note'   => 'Next scheduled reminder check: ' . $displayReminderCheckTime . ' <br />* Your site will check hourly to see if there are reminders that need to be sent using the WordPress Cron.<br />* If you just enabled/disabled this, you may need to refresh this page to see the updated "Next scheduled reminder"',
+                    'note'  => sprintf(
+                        /* translators: %s is replaced with the timestamp of the next reminder cron scheduled */
+                        __(
+                            'Next scheduled reminder check: %s<br />'
+                            . '* Your site will check hourly to see if there are reminders that need to be sent using the <a href="https://developer.wordpress.org/plugins/cron/">WordPress Cron</a>.<br />'
+                            . '* If you just enabled/disabled this, you may need to refresh this page to see the updated "Next scheduled reminder"',
+                            'fdsus'
+                        ), $displayReminderCheckTime
+                    ),
                     'pro' => true
                 ),
                 array(
-                    'label' => __('Reminder Schedule', 'fdsus'),
+                    'label' => esc_html__('Reminder Schedule', 'fdsus'),
                     'name'  => 'dls_sus_reminder_email_days_before',
                     'type'  => 'text',
-                    'note'  => __('Number of days before the date on the sign-up sheet that the email should be sent.  Use whole numbers, for example, to remind one day before use...', 'fdsus') . ' <code>1</code> ' . __('This field is required.', 'fdsus'),
+                    'note'  => esc_html__('Number of days before the date on the sign-up sheet that the email should be sent.  Use whole numbers, for example, to remind one day before use...', 'fdsus') . ' <code>1</code> ' . esc_html__('This field is required.', 'fdsus'),
                     'pro' => true
                 ),
                 array(
-                    'label' => __('Subject', 'fdsus'),
+                    'label' => esc_html__('Subject', 'fdsus'),
                     'name'  => 'dls_sus_reminder_email_subject',
                     'type'  => 'text',
                     'note'  => 'If blank, defaults to... "' . SettingsModel::$defaultMailSubjects['reminder'] . '"',
                     'pro' => true
                 ),
                 array(
-                    'label' => __('From E-mail Address', 'fdsus'),
+                    'label' => esc_html__('From E-mail Address', 'fdsus'),
                     'name'  => 'dls_sus_reminder_email_from',
                     'type'  => 'text',
-                    'note'  => __('If blank, defaults to WordPress email on file under Settings > General', 'fdsus'),
+                    'note'  => esc_html__('If blank, defaults to WordPress email on file under Settings > General', 'fdsus'),
                     'pro' => true
                 ),
                 array(
-                    'label' => __('BCC', 'fdsus'),
+                    'label' => esc_html__('BCC', 'fdsus'),
                     'name'  => 'dls_sus_reminder_email_bcc',
                     'type'  => 'text',
-                    'note'  => __('Comma separate for multiple email addresses', 'fdsus'),
+                    'note'  => esc_html__('Comma separate for multiple email addresses', 'fdsus'),
                     'pro' => true
                 ),
                 array(
-                    'label' => __('Message', 'fdsus'),
+                    'label' => esc_html__('Message', 'fdsus'),
                     'name'  => 'dls_sus_reminder_email_message',
                     'type'  => 'textarea',
                     'note'  => sprintf(
@@ -459,13 +467,13 @@ class Settings
                             <code>{signup_email}</code> - %s<br>
                             <code>{site_name}</code> - %s<br>
                             <code>{site_url}</code> - %s',
-                        __('Variables that can be used in template...', 'fdsus'),
-                        __('Multi-line list of sign-up details such as date, sheet title, task title', 'fdsus'),
-                        __('First name of user that signed up', 'fdsus'),
-                        __('Last name of user that signed up', 'fdsus'),
-                        __('Email of user that signed up', 'fdsus'),
-                        __('Name of site as defined in Settings > General > Site Title', 'fdsus'),
-                        __('URL of site', 'fdsus')
+                        esc_html__('Variables that can be used in template...', 'fdsus'),
+                        esc_html__('Multi-line list of sign-up details such as date, sheet title, task title', 'fdsus'),
+                        esc_html__('First name of user that signed up', 'fdsus'),
+                        esc_html__('Last name of user that signed up', 'fdsus'),
+                        esc_html__('Email of user that signed up', 'fdsus'),
+                        esc_html__('Name of site as defined in Settings > General > Site Title', 'fdsus'),
+                        esc_html__('URL of site', 'fdsus')
                     ),
                     'pro' => true
                 ),
@@ -474,42 +482,42 @@ class Settings
 
         $options['status_email'] = array(
             'id'      => 'status_email',
-            'title'   => __('Status E-mail', 'fdsus') . (!Id::isPro() ? ' <span class="dls-sus-pro" title="Pro Feature">Pro</span>' : ''),
+            'title'   => esc_html__('Status E-mail', 'fdsus') . (!Id::isPro() ? ' <span class="dls-sus-pro" title="Pro Feature">Pro</span>' : ''),
             'order'   => 70,
             'options' => array(
                 array(
-                    'label' => __('Enable Status E-mail', 'fdsus'),
+                    'label' => esc_html__('Enable Status E-mail', 'fdsus'),
                     'name'  => 'dls_sus_status_email',
                     'type'  => 'checkbox',
-                    'note'  => __('Shows all signups for a sheet.  Sent when a user adds or removes a signup from the frontend.', 'fdsus'),
+                    'note'  => esc_html__('Shows all signups for a sheet.  Sent when a user adds or removes a signup from the frontend.', 'fdsus'),
                     'pro'   => true
                 ),
                 array(
-                    'label' => __('Subject', 'fdsus'),
+                    'label' => esc_html__('Subject', 'fdsus'),
                     'name'  => 'dls_sus_status_email_subject',
                     'type'  => 'text',
                     'note'  => 'If blank, defaults to... "' . SettingsModel::$defaultMailSubjects['status'] . '"',
                     'pro'   => true
                 ),
                 array(
-                    'label' => __('From E-mail Address', 'fdsus'),
+                    'label' => esc_html__('From E-mail Address', 'fdsus'),
                     'name'  => 'dls_sus_status_email_from',
                     'type'  => 'text',
-                    'note'  => __('If blank, defaults to WordPress email on file under Settings > General', 'fdsus'),
+                    'note'  => esc_html__('If blank, defaults to WordPress email on file under Settings > General', 'fdsus'),
                     'pro'   => true
                 ),
                 array(
-                    'label' => __('Send to main admin emails', 'fdsus'),
+                    'label' => esc_html__('Send to main admin emails', 'fdsus'),
                     'name'  => 'dls_sus_status_to_admin',
                     'type'  => 'checkbox',
-                    'note'  => __('E-mail address specified under Settings > General', 'fdsus'),
+                    'note'  => esc_html__('E-mail address specified under Settings > General', 'fdsus'),
                     'pro'   => true
                 ),
                 array(
-                    'label' => __('Send to "Sheet BCC" recipients', 'fdsus'),
+                    'label' => esc_html__('Send to "Sheet BCC" recipients', 'fdsus'),
                     'name'  => 'dls_sus_status_to_sheet_bcc',
                     'type'  => 'checkbox',
-                    'note'  => __('These addresses will be added as a recipient only for sheets on which they are assigned.', 'fdsus'),
+                    'note'  => esc_html__('These addresses will be added as a recipient only for sheets on which they are assigned.', 'fdsus'),
                     'pro'   => true
                 ),
             )
@@ -517,7 +525,7 @@ class Settings
 
         $options['advanced'] = array(
             'id'      => 'advanced',
-            'title'   => __('Advanced', 'fdsus'),
+            'title'   => esc_html__('Advanced', 'fdsus'),
             'order'   => 80,
             'options' => array(
                 array('Sheet URL Slug', 'dls_sus_sheet_slug', 'text', 'Will be used in permalinks for your frontend archive page as well as single sheets pages. Default is <code>sheet</code>  Ex: https://example.com/<code>sheet</code>/my-signup-sheet/'),
@@ -529,7 +537,7 @@ class Settings
 
         $options['text_overrides'] = array(
             'id'      => 'text_overrides',
-            'title'   => __('Text Overrides', 'fdsus'),
+            'title'   => esc_html__('Text Overrides', 'fdsus'),
             'order'   => 90,
             'options' => array()
         );
@@ -589,7 +597,7 @@ class Settings
     {
         $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
         if (!current_user_can('manage_options') && !current_user_can($caps['read_post']))  {
-            wp_die( __( 'You do not have sufficient permissions to access this page.', 'fdsus' ) );
+            wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fdsus' ) );
         }
 
         if (!empty($_GET['migrate']) && $_GET['migrate'] == 'rerun-2.1') {
@@ -601,7 +609,7 @@ class Settings
             $update = new DbUpdate();
             $update->scheduleAsyncUpdate();
 
-            echo '<div class="dlsntc-notice dlsntc-info notice notice-info"><p class="dlssus-migrate-status">' . __('Sign-up Sheets database upgrade has been triggered.', 'fdsus') . '</p></div>';
+            echo '<div class="dlsntc-notice dlsntc-info notice notice-info"><p class="dlssus-migrate-status">' . esc_html__('Sign-up Sheets database upgrade has been triggered.', 'fdsus') . '</p></div>';
         }
 
         $this->maybeProcessSave();
@@ -653,7 +661,7 @@ class Settings
                 if (!isset($o['name'])) {
                     $o['name'] = isset($o[1]) ? $o[1] : null;
                 }
-                
+
                 $optionName = $o['name'];
                 $optionValue = (isset($_POST[$optionName])) ? stripslashes_deep($_POST[$optionName]) : null;
 

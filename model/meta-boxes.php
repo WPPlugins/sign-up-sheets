@@ -40,8 +40,8 @@ class MetaBoxes extends Base
                 'fields'    => array(
                     array(
                         'label' => __('Date', 'fdsus'),
-                        'key' => Id::PREFIX . '_date',
-                        'type' => 'datepicker',
+                        'key'   => 'dlssus_date',
+                        'type'  => 'datepicker',
                         'order' => 10,
                     ),
                 ),

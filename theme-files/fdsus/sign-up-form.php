@@ -16,16 +16,16 @@
 $sheet = $args['sheet'];
 ?>
 
-<h3><?php _e( 'Sign-up below', 'fdsus'); ?></h3>
+<h3><?php esc_html_e( 'Sign-up below', 'fdsus'); ?></h3>
 <p>
-    <?php _e( 'You are signing up for...', 'fdsus'); ?>
+    <?php esc_html_e( 'You are signing up for...', 'fdsus'); ?>
     <em class="dls-sus-task-title"><?php echo wp_kses_post($args['signup_titles_str']); ?></em>
 </p>
 
 <form id="fdsus-signup-form" name="dls-sus-signup-form" method="post" action="<?php echo esc_url(fdsus_current_url()); ?>" class="dls-sus-signup-form">
     <p>
         <label for="signup_firstname" class="signup_firstname">
-            <?php _e('First Name', 'fdsus'); ?>
+            <?php esc_html_e('First Name', 'fdsus'); ?>
             <span class="dls-sus-required-icon">*</span>
         </label>
         <input type="text" id="signup_firstname" class="signup_firstname" name="signup_firstname"
@@ -36,7 +36,7 @@ $sheet = $args['sheet'];
 
     <p>
         <label for="signup_lastname" class="signup_lastname">
-            <?php _e('Last Name', 'fdsus'); ?>
+            <?php esc_html_e('Last Name', 'fdsus'); ?>
             <span class="dls-sus-required-icon">*</span>
         </label>
         <input type="text" id="signup_lastname" class="signup_lastname" name="signup_lastname"
@@ -46,7 +46,7 @@ $sheet = $args['sheet'];
 
     <p>
         <label for="signup_email" class="signup_email">
-            <?php _e('E-mail', 'fdsus'); ?>
+            <?php esc_html_e('E-mail', 'fdsus'); ?>
             <span class="dls-sus-required-icon">*</span>
         </label>
         <input type="email" id="signup_email" class="signup_email" name="signup_email"
@@ -61,7 +61,7 @@ $sheet = $args['sheet'];
     <?php if ($sheet->showPhone()): ?>
         <p>
             <label for="signup_phone" class="signup_phone">
-                <?php _e('Phone', 'fdsus'); ?>
+                <?php esc_html_e('Phone', 'fdsus'); ?>
                 <?php if ($sheet->isPhoneRequired()): ?>
                     <span class="dls-sus-required-icon">*</span>
                 <?php endif; ?>
@@ -76,7 +76,7 @@ $sheet = $args['sheet'];
     <?php if ($sheet->showAddress()): ?>
         <p>
             <label for="signup_address" class="signup_address">
-                <?php _e('Address', 'fdsus'); ?>
+                <?php esc_html_e('Address', 'fdsus'); ?>
                 <?php if ($sheet->isAddressRequired()): ?>
                     <span class="dls-sus-required-icon">*</span>
                 <?php endif; ?>
@@ -88,7 +88,7 @@ $sheet = $args['sheet'];
         </p>
         <p class="dls-sus-city">
             <label for="signup_city" class="signup_city">
-                <?php _e('City', 'fdsus'); ?>
+                <?php esc_html_e('City', 'fdsus'); ?>
                 <?php if ($sheet->isAddressRequired()): ?>
                     <span class="dls-sus-required-icon">*</span>
                 <?php endif; ?>
@@ -100,7 +100,7 @@ $sheet = $args['sheet'];
         </p>
         <p class="dls-sus-state">
             <label for="signup_state" class="signup_state">
-                <?php _e('State', 'fdsus'); ?>
+                <?php esc_html_e('State', 'fdsus'); ?>
                 <?php if ($sheet->isAddressRequired()): ?>
                     <span class="dls-sus-required-icon">*</span>
                 <?php endif; ?>
@@ -117,7 +117,7 @@ $sheet = $args['sheet'];
         </p>
         <p class="dls-sus-zip">
             <label for="signup_zip" class="signup_zip">
-                <?php _e('Zip', 'fdsus'); ?>
+                <?php esc_html_e('Zip', 'fdsus'); ?>
                 <?php if ($sheet->isAddressRequired()): ?>
                     <span class="dls-sus-required-icon">*</span>
                 <?php endif; ?>
@@ -140,12 +140,12 @@ $sheet = $args['sheet'];
             ?>
             <p>
                 <label for="spam_check" class="spam_check">
-                    <?php _e('Answer the following: 7 + 1 = __', 'fdsus'); ?>
+                    <?php esc_html_e('Answer the following: 7 + 1 = __', 'fdsus'); ?>
                     <span class="dls-sus-required-icon">*</span>
                 </label>
                 <input type="text" id="spam_check" class="spam_check" name="spam_check" size="4"
                        required aria-required="true"
-                       value="<?php echo((isset($_POST['spam_check'])) ? esc_attr($_POST['spam_check']) : ''); ?>"/>
+                       value="<?php esc_attr_e(isset($_POST['spam_check']) ? $_POST['spam_check'] : ''); ?>"/>
             </p>
             <?php
         }
@@ -158,15 +158,15 @@ $sheet = $args['sheet'];
         <?php if (!fdsus_is_honeypot_disabled()): ?>
             <input type="hidden" name="website" id="dlssus-website" value="" />
         <?php endif; ?>
-        <input type="hidden" name="dlssus_submitted" value="<?php echo $args['task_id']; ?>" />
+        <input type="hidden" name="dlssus_submitted" value="<?php esc_attr_e($args['task_id']); ?>" />
         <input type="submit" name="Submit" <?php echo fdsus_signup_form_button_attributes(); ?>
-               value="<?php _e('Sign me up!', 'fdsus' ); ?>"/>
-        <?php _e('or', 'fdsus'); ?>
+               value="<?php esc_html_e('Sign me up!', 'fdsus' ); ?>"/>
+        <?php esc_html_e('or', 'fdsus'); ?>
         <a href="<?php echo esc_url(fdsus_back_to_sheet_url($args['task_id'])); ?>" class="dls-sus-backlink-from-task">
-            <?php _e('&laquo; go back to the Sign-Up Sheet', 'fdsus'); ?>
+            <?php esc_html_e('&laquo; go back to the Sign-Up Sheet', 'fdsus'); ?>
         </a>
     </p>
 
-    <p><span class="dls-sus-required-icon">*</span>= <?php _e('required', 'fdsus'); ?></p>
-<?php wp_nonce_field('dlssus_signup_submit', 'signup_nonce') ?>
+    <p><span class="dls-sus-required-icon">*</span>= <?php esc_html_e('required', 'fdsus'); ?></p>
+<?php wp_nonce_field('fdsus_signup_submit', 'signup_nonce') ?>
 </form><!-- .dls-sus-signup-form -->

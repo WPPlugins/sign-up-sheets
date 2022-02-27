@@ -114,7 +114,7 @@ class Session
      */
     protected function _get_cookie()
     {
-        if (!isset($_COOKIE[$this->cookie_name])) {
+        if (!isset($_COOKIE[$this->cookie_name]) && !defined('FD_UNIT_TEST')) {
             $this->_set_session_id();
             setcookie($this->cookie_name, self::$session_id, time() + $this->cookie_expiration, '/');
             $_COOKIE[$this->cookie_name] = self::$session_id;

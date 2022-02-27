@@ -405,12 +405,13 @@ class SheetBase extends Base
      * Get number of total spots on a specific sheet
      *
      * @return int
+     *
+     * @todo fix inner join on header which requires "dlssus_task_row_type" to be set, but it shouldn't be required
      */
     public function getTotalSpots()
     {
-        $results = $this->wpdb->get_results(
-            $this->wpdb->prepare(
-                "
+        $sql = $this->wpdb->prepare(
+            "
             SELECT
                 SUM(m.meta_value) AS total
             FROM {$this->wpdb->posts} p
@@ -418,10 +419,11 @@ class SheetBase extends Base
             INNER JOIN {$this->wpdb->postmeta} header ON header.post_id = p.ID AND header.meta_key = 'dlssus_task_row_type' AND header.meta_value <> 'header'
             WHERE p.post_parent = %d
                 AND p.post_type = 'dlssus_task'
-                AND p.post_status = 'publish'
-        ", $this->ID
-            )
+                AND p.post_status = 'publish'",
+            $this->ID
         );
+
+        $results = $this->wpdb->get_results($sql);
 
         return (int)$results[0]->total;
     }

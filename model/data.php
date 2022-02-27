@@ -8,14 +8,12 @@
 namespace FDSUS\Model;
 
 use FDSUS\Id;
-use FDSUS\Lib\PluginLicense;
 use FDSUS\Model\Sheet as SheetModel;
 use FDSUS\Model\Task as TaskModel;
 use FDSUS\Model\Signup as SignupModel;
 use WP_Error;
 use wpdb;
 use WP_Post;
-use WP_Query;
 use WP_Roles;
 
 class Data extends Base
@@ -23,7 +21,6 @@ class Data extends Base
     public $err;
 
     public $prefix = 'dlssus';
-    public $license;
     public $post_info = array(
         'task' => array(
             'post_type' => 'dlssus_task',
@@ -42,16 +39,6 @@ class Data extends Base
     public function __construct()
     {
         parent::__construct();
-
-        $this->license = new PluginLicense('Sign-up Sheets Pro – WordPress Plugin',
-           Id::PREFIX,
-            Id::VERSION,
-           'https://' . (Id::IS_LOCAL ? 'local' : 'www') . '.fetchdesigns.com/downloads/sign-up-sheets-wordpress-plugin/',
-            plugin_dir_path(dirname(__FILE__)).'sign-up-sheets.php',
-            $this->getSettingsUrl(),
-            'sign-up-sheets-pro',
-            'https://' . (Id::IS_LOCAL ? 'local' : 'www') . '.fetchdesigns.com/sign-up-sheets-wordpress-plugin/'
-        );
 
         $this->sheetSortMetaKey = (intval(get_option('dls_sus_sheet_order')) === 0) ? $this->prefix . '_end_date' : 'ID';
     }
@@ -224,7 +211,7 @@ class Data extends Base
      *
      * @return array signups
      *
-     * @todo move all instances of this to version in SignupModel
+     * @todo move all instances of this to version in SignupCollection model
      */
     public function get_signups($task_id)
     {
