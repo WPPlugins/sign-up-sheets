@@ -81,7 +81,7 @@ class Admin
         $migrate = new Migrate();
         $status = $migrate->getStatus();
         if (!in_array($status['state'], array('running', 'rerun'))) return;
-        Notice::add('info', __('Sign-up sheets database upgrade is processing.', 'fdsus'), false, Id::PREFIX . '-migrate-status');
+        Notice::add('info', esc_html__('Sign-up sheets database upgrade is processing.', 'fdsus'), false, Id::PREFIX . '-migrate-status');
     }
 
     /**
@@ -94,10 +94,10 @@ class Admin
     {
         unset($columns['date']);
         return array_merge($columns, array(
-            'task_date' => __('Sheet Date', 'fdsus'),
-            'total_tasks' => __('# of Tasks', 'fdsus'),
-            'total_spots' => __('Total Spots', 'fdsus'),
-            'filled_spots' => __('Filled Spots', 'fdsus'))
+            'task_date' => esc_html__('Sheet Date', 'fdsus'),
+            'total_tasks' => esc_html__('# of Tasks', 'fdsus'),
+            'total_spots' => esc_html__('Total Spots', 'fdsus'),
+            'filled_spots' => esc_html__('Filled Spots', 'fdsus'))
         );
     }
 
@@ -153,16 +153,16 @@ class Admin
 
         $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
         if (!current_user_can($caps['read_post'])) {
-            wp_die(__('You do not have sufficient permissions to access this page.', 'fdsus'));
+            wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'fdsus'));
         }
 
         if (empty($_GET['sheet_id'])) {
-            wp_die(__('No sheet ID found.', 'fdsus'));
+            wp_die(esc_html__('No sheet ID found.', 'fdsus'));
         }
 
         $sheetId = null;
         if (isset($_GET['sheet_id']) && !is_numeric($_GET['sheet_id'])) {
-            wp_die(__('Invalid sheet ID.', 'fdsus'));
+            wp_die(esc_html__('Invalid sheet ID.', 'fdsus'));
         } else {
             if (isset($_GET['sheet_id'])) {
                 $sheetId = (int)$_GET['sheet_id'];
@@ -184,13 +184,6 @@ class Admin
      */
     public function head()
     {
-        wp_enqueue_style(
-            Id::PREFIX . '-icon-font',
-            plugins_url('css/icon-font/styles.css', dirname(__FILE__)),
-            array(),
-            Id::VERSION
-        );
-
         // Dequeue meta library scripts for now
         if (wp_script_is('dlsmb-main', $list = 'enqueued')) {
             wp_dequeue_script('dlsmb-main');
@@ -201,17 +194,22 @@ class Admin
 
         global $post_type;
         $page = isset($_GET['page']) ? $_GET['page'] : '';
-        if ('dlssus_sheet' == $post_type || strpos($page, 'dlssus') === 0) {
-            // Add back scripts
-            wp_enqueue_script('metabox-main-js', plugins_url('lib/dls/meta-boxes/assets/admin.js', dirname(__FILE__)));
-            wp_enqueue_style('metabox-main-style', plugins_url('lib/dls/meta-boxes/assets/style.css', dirname(__FILE__)));
+        $currentScreen = get_current_screen();
+        $isSusPage = 'dlssus_sheet' == $post_type || strpos($page, 'dlssus') === 0;
 
+        if ($isSusPage || $currentScreen->id === 'dashboard') {
             wp_enqueue_style(
                 Id::PREFIX . '-admin',
                 plugins_url('css/admin.css', dirname(__FILE__)),
-                array( Id::PREFIX . '-icon-font' ),
+                array(),
                 Id::VERSION
             );
+        }
+
+        if ($isSusPage) {
+            // Add back scripts
+            wp_enqueue_script('metabox-main-js', plugins_url('lib/dls/meta-boxes/assets/admin.js', dirname(__FILE__)));
+            wp_enqueue_style('metabox-main-style', plugins_url('lib/dls/meta-boxes/assets/style.css', dirname(__FILE__)));
 
             wp_enqueue_script(
                 Id::PREFIX . '-admin',
@@ -291,7 +289,7 @@ class Admin
         if ($post->post_type == SheetModel::POST_TYPE) {
 
             $id = array(Id::PREFIX . '-id' => sprintf(
-                '<span class="' . Id::PREFIX . '-id-value">' . __('ID', 'fdsus') . ': %s</span>',
+                '<span class="' . Id::PREFIX . '-id-value">' . esc_html__('ID', 'fdsus') . ': %s</span>',
                 $post->ID
             ));
             $actions = $id + $actions;
@@ -308,7 +306,7 @@ class Admin
                             ), 'edit.php'
                         )
                     ),
-                    __('Manage Sign-ups', 'fdsus')
+                    esc_html__('Manage Sign-ups', 'fdsus')
                 );
 
                 $actions[Id::PREFIX . '-copy'] = sprintf(
@@ -323,7 +321,7 @@ class Admin
                             ), 'edit.php'
                         )
                     ),
-                    __('Copy', 'fdsus')
+                    esc_html__('Copy', 'fdsus')
                 );
             }
         }
@@ -371,15 +369,14 @@ class Admin
         ?>
         <footer class="fdsus-footer" aria-label="Sign-up Sheet">
             <p>
-                <?php _e('Made by', 'fdsus'); ?> Fetch Designs
+                <?php esc_html_e('Made by', 'fdsus'); ?> Fetch Designs
                 <span class="fdsus-footer-getpro"></span>
                 <?php if (!Id::isPro()): ?>
-                    <a href="https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/"
-                       target="_blank"><?php _e('Get Pro', 'fdsus'); ?></a>
+                    <a href="https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/"><?php esc_html_e('Get Pro', 'fdsus'); ?></a>
                     &nbsp;&nbsp;|&nbsp;&nbsp;
                 <?php endif; ?>
-                <a href="<?php echo esc_url($supportUrl); ?>" target="_blank">
-                    <span><?php _e('Need help? Get Support &raquo;', 'fdsus'); ?></span>
+                <a href="<?php echo esc_url($supportUrl); ?>">
+                    <span><?php esc_html_e('Need help? Get Support &raquo;', 'fdsus'); ?></span>
                 </a>
             </p>
             <hr>
@@ -399,7 +396,7 @@ class Admin
         $this->data->getSettingsUrl();
         $settingsLink = sprintf( '<a href="%s">%s</a>',
             admin_url('edit.php?post_type=dlssus_sheet&page=dlssus-settings'),
-            __('Settings', 'fdsus')
+            esc_html__('Settings', 'fdsus')
         );
         array_unshift($links, $settingsLink);
 

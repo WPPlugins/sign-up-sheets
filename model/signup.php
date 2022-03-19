@@ -125,8 +125,8 @@ class Signup extends SignupParent
             throw new Exception(
                 sprintf(
                     /* translators: %1$s is replaced with task title and %2$s is replaced with optional detailed errors if enabled */
-                    __('Error adding signup for <em>%1$s</em>.  All spots are filled. %2$s', 'fdsus'),
-                    wp_kses_post($task->post_title),
+                    esc_html__('Error adding signup for %1$s.  All spots are filled. %2$s', 'fdsus'),
+                    '<em>' . wp_kses_post($task->post_title) . '</em>',
                     Settings::isDetailedErrors()
                         ? ' Current Signups: ' . count($signups) . ', Total Spots:' . $task->dlssus_qty : null
                 )
@@ -158,21 +158,21 @@ class Signup extends SignupParent
             && empty($fields['double_signup'])
             && $task->isEmailOnTask($fields['signup_email'])
         ) {
-            $msg = __('You have already signed up for this task.  Do you want to sign up again?', 'fdsus') . '
+            $msg = esc_html__('You have already signed up for this task.  Do you want to sign up again?', 'fdsus') . '
                 <form method="post" action="' . $this->getCurrentUrl(true) . '">';
 
             foreach ($fields as $key => $value) {
                 if (is_array($value)) {
                     foreach ($value as $v) {
                         $msg .= sprintf(
-                                __('<input type="hidden" name="%s[]" value="%s" />'),
+                                '<input type="hidden" name="%s[]" value="%s" />',
                                 esc_attr($key),
                                 esc_attr($v)
                             ) . PHP_EOL;
                     }
                 } else {
                     $msg .= sprintf(
-                            __('<input type="hidden" name="%s" value="%s" />'),
+                            '<input type="hidden" name="%s" value="%s" />',
                             esc_attr($key),
                             esc_attr($value)
                         ) . PHP_EOL;
@@ -183,8 +183,8 @@ class Signup extends SignupParent
             $msg .= '
                     <input type="hidden" name="double_signup" value="1" />
                     <input type="hidden" name="mode" value="submitted" />
-                    <input type="submit" name="Submit" class="button-primary dls-sus-double-signup-confirm-button" value="' . __('Yes, sign me up', 'fdsus') . '" />
-                    <a href="' . fdsus_back_to_sheet_url($task->ID) . '">' . __('No, thanks', 'fdsus') . '</a>
+                    <input type="submit" name="Submit" class="button-primary dls-sus-double-signup-confirm-button" value="' . esc_html__('Yes, sign me up', 'fdsus') . '" />
+                    <a href="' . fdsus_back_to_sheet_url($task->ID) . '">' . esc_html__('No, thanks', 'fdsus') . '</a>
                 </form>
             ';
 
@@ -209,7 +209,7 @@ class Signup extends SignupParent
             throw new Exception(
                 sprintf(
                     /* translators: %s is replaced with the sign-up email */
-                    __('Error adding the sign-up for "%s"', 'fdsus'), esc_attr($cleanFields['email']))
+                    esc_html__('Error adding the sign-up for "%s"', 'fdsus'), esc_attr($cleanFields['email']))
                 . (($this->detailed_errors === true) ? '.. ' . print_r($signupId->get_error_message(), true) : '')
             );
         }
@@ -256,7 +256,7 @@ class Signup extends SignupParent
                 $v = implode(',', maybe_unserialize($v));
             }
             if (update_post_meta($signupId, $k, $v) === false) {
-                throw new Exception(__('Error adding additional fields to signup.', 'fdsus'));
+                throw new Exception(esc_html__('Error adding additional fields to signup.', 'fdsus'));
             }
         }
 

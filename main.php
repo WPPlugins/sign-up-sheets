@@ -65,6 +65,7 @@ if (!class_exists('\FDSUS\Main')):
             new \FDSUS\Controller\MailCustomization();
             if (is_admin() || defined('FD_UNIT_TEST')) { // TODO keep?  or move all non-admin specific things like save actions into proper controller
                 new \FDSUS\Controller\Admin();
+                new \FDSUS\Controller\Admin\Dashboard();
                 new \FDSUS\Controller\Admin\Settings();
                 new \FDSUS\Controller\Admin\Help();
                 new \FDSUS\Controller\Admin\ManageSignups();
@@ -271,8 +272,11 @@ if (!class_exists('\FDSUS\Main')):
             $versionPro = $plugins[Id::PRO_PLUGIN_BASENAME]['Version']
             ?>
             <div id="<?php echo Id::PREFIX; ?>'-dup-plugin" class="error">
-                <p><?php echo sprintf(__('The <strong>Sign-up Sheets Pro</strong> plugin version (%s) does not match the version number of the main <strong>Sign-up Sheets</strong> plugin (%s).  Please update so both version numbers match to prevent possible conflicts.'),
-                        esc_html($versionPro), esc_html($versionFree)); ?></p>
+                <p><?php echo sprintf(
+                    /* translators: %1$s is replaced with the pro plugin version number, %2$s is replaced with the free plugin version number */
+                    esc_html__('The Sign-up Sheets Pro plugin version (%1$s) does not match the version number of the main Sign-up Sheets plugin (%2$s).  Please update so both version numbers match to prevent possible conflicts.'),
+                    esc_html($versionPro), esc_html($versionFree)
+                    ); ?></p>
             </div>
         <?php
         }

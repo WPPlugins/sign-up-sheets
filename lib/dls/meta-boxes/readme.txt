@@ -1,6 +1,6 @@
 === Meta Boxes Library ===
 Author: DLS Software Studios <www.dlssoftwarestudios.com>
-Version: 1.0.0.3
+Version: 1.0.0.4
 
 
 == Installation ==
@@ -15,6 +15,8 @@ It is recommended that you update the main class name from `DLS_Meta_Boxes` to s
 = 1.0.0.4 =
 * Added 'order' field with sorting
 * Added classed on TD and TH of repeater fields to improve selectors
+* Fixed contrast of sort icon on tasks in edit sheet grid
+* Updated translations to include escape for improved security
 
 = 1.0.0.3 =
 * Fixed performance issue by removing check for external jQuery UI file

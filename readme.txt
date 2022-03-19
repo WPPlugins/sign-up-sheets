@@ -3,7 +3,7 @@ Contributors: fetchdesigns
 Tags: sign up, signup, volunteer, timeslot, PTO, PTA, church, photographer, Non-profit, club, sign-up, signup sheet, sign up sheet
 Requires at least: 5.5
 Tested up to: 5.9
-Stable tag: 2.2.1
+Stable tag: 2.2.2
 License: GPLv2 or later
 
 An online sign-up sheet manager where your users can sign up for tasks
@@ -97,15 +97,20 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 
 == Screenshots ==
 
-1. Front-end Current Sign-up Sheets Listing
-2. Front-end Sign-up Sheet
-3. Front-end Sign-up Form
-4. Admin Sign-up Sheets Listing
-5. Admin Edit Sign-up Sheet
-6. Admin Manage Sign-up Sheet
+1. Admin Sign-up Sheets Listing
+2. Admin Sign-up Sheet Details
+3. Admin Edit Sign-up Sheet
+4. Frontend Example
 
 
 == Upgrade Notice ==
+
+= 2.2.2 =
+* Added support for LightSpeed Cache
+* Added admin dashboard "At a Glance" item for Sign-up Sheets
+* Updated translations to include escape for improved security
+* Updated color of sort icon when editing tasks on Edit Sheet page to improve accessibility
+* Removed unused "H" icon on edit sheet task list in admin
 
 = 2.2.1 =
 * Added Sign-up Sheets Gutenberg Block
@@ -143,21 +148,15 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 * Updated required field error messaging to list field names that are missing to make it more clear
 * Updated to require a minimum of WordPress 5.5+
 
-= 1.0.14 =
-* Fixed sanitization security issue
-* Updated more text to allow for translations
-* Fixed slashes being added before quotes on add/edit sheet form when an error message is thrown
-* Fixed error handling of get_sheet and get_task to clean up debug log
-* Moved POT file from /i18n/ to more standardized /languages/ directory
-
-= 1.0.13 =
-* Added support for adding translations
-* Updated JS in admin when adding/removing tasks to work with latest version of jQuery (required to support WP 5.5)
-* Fixed sheet date from displaying 1970 date when editing the sheet after it throws an error
-* Fixed PHP notices
-
 
 == Changelog ==
+
+= 2.2.2 =
+* Added support for LightSpeed Cache
+* Added admin dashboard "At a Glance" item for Sign-up Sheets
+* Updated translations to include escape for improved security
+* Updated color of sort icon when editing tasks on Edit Sheet page to improve accessibility
+* Removed unused "H" icon on edit sheet task list in admin
 
 = 2.2.1 =
 * Added Sign-up Sheets Gutenberg Block

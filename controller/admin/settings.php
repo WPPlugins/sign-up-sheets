@@ -5,6 +5,7 @@
 
 namespace FDSUS\Controller\Admin;
 
+use FDSUS\Lib\Dls\Notice;
 use WP_Roles;
 use FDSUS\Controller\Migrate;
 use FDSUS\Controller\Admin\MetaBox as AdminMetaBoxController;
@@ -16,14 +17,22 @@ use FDSUS\Model\SheetCollection as SheetCollectionModel;
 use FDSUS\Model\DbUpdate;
 use Datetime;
 use DateTimeZone;
+use WP_Screen;
+use Exception;
 
 class Settings
 {
     private $data;
+    private $menuSlug;
+    private $currentScreen;
 
     public function __construct()
     {
         $this->data = new Data();
+        $this->menuSlug = Id::PREFIX . '-settings';
+        $this->currentScreen = SheetModel::POST_TYPE . '_page_' . $this->menuSlug;
+        add_action('current_screen', array(&$this, 'migrateNotice'));
+        add_action('admin_init', array(&$this, 'maybeProcessSave'));
         add_action('admin_menu', array(&$this, 'menu'));
 
         if (
@@ -46,7 +55,7 @@ class Settings
             esc_html__('Sign-up Sheets Settings', 'fdsus'),
             esc_html__('Settings', 'fdsus'),
             'manage_options',
-            Id::PREFIX . '-settings',
+            $this->menuSlug,
             array(&$this, 'page')
         );
     }
@@ -315,7 +324,7 @@ class Settings
                     'name'  => 'dls_sus_email_subject',
                     'type'  => 'text',
                     /* translators: %s is replaced with the default subject */
-                    'note'  => sprintf(__('If blank, defaults to... "%s"', 'fdsus'), SettingsModel::$defaultMailSubjects['signup']),
+                    'note'  => esc_html(sprintf(__('If blank, defaults to... "%s"', 'fdsus'), SettingsModel::$defaultMailSubjects['signup'])),
                     'order' => 10
                 ),
                 array(
@@ -400,10 +409,7 @@ class Settings
                 $reminderCheckUtcTimestamp = $reminderCheckUtcTimestamp + (get_option('gmt_offset', 0) * 60 * 60);
             }
             $reminderCheckDate = new DateTime(date('Y-m-d H:i:s', $reminderCheckUtcTimestamp), new DateTimeZone('UTC'));
-            $timezoneString = get_option('timezone_string');
-            if (!empty($timezoneString)) {
-                $reminderCheckDate->setTimezone(new DateTimeZone($timezoneString));
-            }
+            $reminderCheckDate->setTimezone(new DateTimeZone(wp_timezone_string()));
             $displayReminderCheckTime = $reminderCheckDate->format('M j, Y g:i a');
         }
 
@@ -416,15 +422,17 @@ class Settings
                     'label' => esc_html__('Enable Reminders', 'fdsus'),
                     'name'  => 'dls_sus_reminder_email',
                     'type'  => 'checkbox',
-                    'note'  => sprintf(
+                    'note'  =>
                         /* translators: %s is replaced with the timestamp of the next reminder cron scheduled */
-                        __(
-                            'Next scheduled reminder check: %s<br />'
-                            . '* Your site will check hourly to see if there are reminders that need to be sent using the <a href="https://developer.wordpress.org/plugins/cron/">WordPress Cron</a>.<br />'
-                            . '* If you just enabled/disabled this, you may need to refresh this page to see the updated "Next scheduled reminder"',
-                            'fdsus'
-                        ), $displayReminderCheckTime
-                    ),
+                        sprintf(esc_html__('Next scheduled reminder check: %s', 'fdsus'), $displayReminderCheckTime)
+                        . '<ul>'
+                            . '<li>'
+                                . esc_html__('Your site will check hourly to see if there are reminders that need to be sent using the', 'fdsus')
+                                . ' <a href="https://developer.wordpress.org/plugins/cron/">' . esc_html__('WordPress Cron', 'fdsus') . '</a>'
+                            . '</li><li>'
+                                . esc_html__('If you just enabled/disabled this, you may need to refresh this page to see the updated "Next scheduled reminder"', 'fdsus')
+                            . '</li>'
+                        . '</ul>',
                     'pro' => true
                 ),
                 array(
@@ -438,7 +446,7 @@ class Settings
                     'label' => esc_html__('Subject', 'fdsus'),
                     'name'  => 'dls_sus_reminder_email_subject',
                     'type'  => 'text',
-                    'note'  => 'If blank, defaults to... "' . SettingsModel::$defaultMailSubjects['reminder'] . '"',
+                    'note'  => 'If blank, defaults to... "' . esc_html(SettingsModel::$defaultMailSubjects['reminder']) . '"',
                     'pro' => true
                 ),
                 array(
@@ -496,7 +504,7 @@ class Settings
                     'label' => esc_html__('Subject', 'fdsus'),
                     'name'  => 'dls_sus_status_email_subject',
                     'type'  => 'text',
-                    'note'  => 'If blank, defaults to... "' . SettingsModel::$defaultMailSubjects['status'] . '"',
+                    'note'  => 'If blank, defaults to... "' . esc_html(SettingsModel::$defaultMailSubjects['status']) . '"',
                     'pro'   => true
                 ),
                 array(
@@ -596,30 +604,20 @@ class Settings
     public function page()
     {
         $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
-        if (!current_user_can('manage_options') && !current_user_can($caps['read_post']))  {
-            wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'fdsus' ) );
+        if (!current_user_can('manage_options') && !current_user_can($caps['read_post'])) {
+            wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'fdsus'));
         }
-
-        if (!empty($_GET['migrate']) && $_GET['migrate'] == 'rerun-2.1') {
-            $migrate = new Migrate();
-            update_option($migrate->statusKey, array('state' => 'rerun'));
-            delete_transient(Id::PREFIX . '_migration_running');
-
-            delete_transient(Id::PREFIX . '_migration_timeout_rerun_count');
-            $update = new DbUpdate();
-            $update->scheduleAsyncUpdate();
-
-            echo '<div class="dlsntc-notice dlsntc-info notice notice-info"><p class="dlssus-migrate-status">' . esc_html__('Sign-up Sheets database upgrade has been triggered.', 'fdsus') . '</p></div>';
-        }
-
-        $this->maybeProcessSave();
 
         $hidden_field_name = 'submit_hidden';
         ?>
         <div class="wrap dls_sus metabox-holder">
             <div id="icon-dls-sus" class="icon32"><br /></div>
-            <h2><?php _e('Sign-up Sheets', 'fdsus'); ?> <?php if (Id::isPro()): ?><sup class="dls-sus-pro">Pro</sup><?php endif; ?> <?php _e('Settings', 'fdsus'); ?></h2>
-            <p style="text-align: right;"><a href="#" class="dls-sus-expand-all-postbox"><?php _e('+ Expand All', 'fdsus'); ?></a></p>
+            <h2>
+                <?php esc_html_e('Sign-up Sheets', 'fdsus'); ?>
+                <?php if (Id::isPro()): ?><sup class="dls-sus-pro">Pro</sup><?php endif; ?>
+                <?php esc_html_e('Settings', 'fdsus'); ?>
+            </h2>
+            <p style="text-align: right;"><a href="#" class="dls-sus-expand-all-postbox"><?php esc_html_e('+ Expand All', 'fdsus'); ?></a></p>
             <form name="dls-sus-form" class="dls-sus-settings" method="post" action="">
 
                 <?php
@@ -642,12 +640,46 @@ class Settings
     }
 
     /**
+     * Maybe display migrate notice
+     *
+     * @param WP_Screen $currentScreen Current WP_Screen object.
+     *
+     * @return void
+     */
+    public function migrateNotice($currentScreen)
+    {
+        if ($currentScreen->id !== $this->currentScreen) {
+            return;
+        }
+
+        if (!empty($_GET['migrate']) && $_GET['migrate'] == 'rerun-2.1') {
+            $migrate = new Migrate();
+            update_option($migrate->statusKey, array('state' => 'rerun'));
+            delete_transient(Id::PREFIX . '_migration_running');
+
+            delete_transient(Id::PREFIX . '_migration_timeout_rerun_count');
+            $update = new DbUpdate();
+            $update->scheduleAsyncUpdate();
+
+            Notice::add(
+                'info', esc_html__('Sign-up Sheets database upgrade has been triggered.', 'fdsus'), false,
+                'dlssus-migrate-status'
+            );
+        }
+    }
+
+    /**
      * Maybe process save
      *
-     * @throws \Exception
+     * @throws Exception
      */
     public function maybeProcessSave()
     {
+        $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
+        if (!current_user_can('manage_options') && !current_user_can($caps['read_post'])) {
+            wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'fdsus'));
+        }
+
         $hidden_field_name = 'submit_hidden';
         if (!isset($_POST[$hidden_field_name]) || $_POST[$hidden_field_name] !== 'Y') {
             return;
@@ -690,8 +722,8 @@ class Settings
                 $numberSaved++;
 
                 // Set flag to flush rewrite on next page load
-                if ( $optionName === 'dls_sus_sheet_slug' && $updated ) {
-                    set_transient( Id::PREFIX . '_flush_rewrite_rules', true );
+                if ($optionName === 'dls_sus_sheet_slug' && $updated) {
+                    set_transient(Id::PREFIX . '_flush_rewrite_rules', true);
                 }
 
                 /**
@@ -706,7 +738,7 @@ class Settings
                 do_action('fdsus_settings_page_after_save', $optionName, $optionValue, $numberSaved);
 
                 if ($numberSaved === 1) {
-                    echo '<div class="updated"><p><strong>'.__('Settings saved.', 'fdsus').'</strong></p></div>';
+                    Notice::add('success', esc_html__('Settings saved.', 'fdsus'));
                 }
             }
         }

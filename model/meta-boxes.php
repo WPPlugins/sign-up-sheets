@@ -23,9 +23,9 @@ class MetaBoxes extends Base
     public function get()
     {
         $trueFalse = array(
-            ''      => __('Global', 'fdsus'),
-            'true'  => __('True', 'fdsus'),
-            'false' => __('False', 'fdsus'),
+            ''      => esc_html__('Global', 'fdsus'),
+            'true'  => esc_html__('True', 'fdsus'),
+            'false' => esc_html__('False', 'fdsus'),
         );
 
         $metaBoxes = array(
@@ -33,13 +33,13 @@ class MetaBoxes extends Base
             // General
             'general' => array(
                 'id'        => SheetModel::POST_TYPE . '-general-meta',
-                'title'     => __('General', 'fdsus'),
+                'title'     => esc_html__('General', 'fdsus'),
                 'post_type' => SheetModel::POST_TYPE,
                 'context'   => 'normal',
                 'priority'  => 'high',
                 'fields'    => array(
                     array(
-                        'label' => __('Date', 'fdsus'),
+                        'label' => esc_html__('Date', 'fdsus'),
                         'key'   => 'dlssus_date',
                         'type'  => 'datepicker',
                         'order' => 10,
@@ -50,7 +50,7 @@ class MetaBoxes extends Base
             // Tasks
             'tasks' => array(
                 'id'        => SheetModel::POST_TYPE . '-tasks-meta',
-                'title'     => __('Tasks', 'fdsus'),
+                'title'     => esc_html__('Tasks', 'fdsus'),
                 'post_type' => SheetModel::POST_TYPE,
                 'context'   => 'normal',
                 'priority'  => 'high',
@@ -61,13 +61,13 @@ class MetaBoxes extends Base
                         'type' => 'repeater',
                         'fields' => array(
                             array(
-                                'label' => __('What', 'fdsus'),
+                                'label' => esc_html__('What', 'fdsus'),
                                 'key'   => 'title',
                                 'type'  => 'text',
                                 'order' => 10
                             ),
                             array(
-                                'label' => __('# of Spots', 'fdsus'),
+                                'label' => esc_html__('# of Spots', 'fdsus'),
                                 'key'   => 'qty',
                                 'type'  => 'text',
                                 'order' => 20
@@ -98,83 +98,83 @@ class MetaBoxes extends Base
                 'priority'  => 'low',
                 'fields'    => array(
                     array(
-                        'label'   => __('Set Phone as Optional', 'fdsus'),
+                        'label'   => esc_html__('Set Phone as Optional', 'fdsus'),
                         'key'     => Id::PREFIX . '_optional_phone',
                         'type'    => 'select',
                         'options' => $trueFalse,
                         'order'   => 10,
                     ),
                     array(
-                        'label'   => __('Set Address as Optional', 'fdsus'),
+                        'label'   => esc_html__('Set Address as Optional', 'fdsus'),
                         'key'     => Id::PREFIX . '_optional_address',
                         'type'    => 'select',
                         'options' => $trueFalse,
                         'order'   => 20,
                     ),
                     array(
-                        'label'   => __('Hide Phone Field', 'fdsus'),
+                        'label'   => esc_html__('Hide Phone Field', 'fdsus'),
                         'key'     => Id::PREFIX . '_hide_phone',
                         'type'    => 'select',
                         'options' => $trueFalse,
                         'order'   => 30,
                     ),
                     array(
-                        'label'   => __('Hide Address Fields', 'fdsus'),
+                        'label'   => esc_html__('Hide Address Fields', 'fdsus'),
                         'key'     => Id::PREFIX . '_hide_address',
                         'type'    => 'select',
                         'options' => $trueFalse,
                         'order'   => 40,
                     ),
                     array(
-                        'label'  => __('Sheet Specific BCC', 'fdsus'),
+                        'label'  => esc_html__('Sheet Specific BCC', 'fdsus'),
                         'key'    => Id::PREFIX . '_sheet_bcc',
                         'type'   => 'text',
-                        'append' => ' <em>' . __('Comma-separated list of emails to be copied on confirmations/removals', 'fdsus') . '</em>',
+                        'append' => ' <em>' . esc_html__('Comma-separated list of emails to be copied on confirmations/removals', 'fdsus') . '</em>',
                         'order'  => 50,
                         'pro'    => true
                     ),
                     array(
-                        'label'  => __('Reminder Schedule', 'fdsus'),
+                        'label'  => esc_html__('Reminder Schedule', 'fdsus'),
                         'key'    => Id::PREFIX . '_sheet_reminder_days',
                         'type'   => 'text',
                         'append' => ' <br><em>'
-                            . __('Number of days before the date on the sign-up sheet that the email should be sent.  Use whole numbers, for example, to remind one day before use...', 'fdsus')
+                            . esc_html__('Number of days before the date on the sign-up sheet that the email should be sent.  Use whole numbers, for example, to remind one day before use...', 'fdsus')
                             . ' <code>1</code> '
-                            . __('(If this is blank Global setting is used. Global setting in Settings > Sign-up Sheets.)', 'fdsus')
+                            . esc_html__('(If this is blank Global setting is used. Global setting in Settings > Sign-up Sheets.)', 'fdsus')
                             . '</em>',
                         'order'  => 60,
                         'pro'    => true
                     ),
                     array(
-                        'label'   => __('Compact Sign-ups', 'fdsus'),
+                        'label'   => esc_html__('Compact Sign-ups', 'fdsus'),
                         'key'     => Id::PREFIX . '_compact_signups',
                         'type'    => 'select',
-                        'options' => array('' => __('Global', 'fdsus'), 'true' => __('True', 'fdsus'), 'false' => __('False', 'fdsus')),
-                        'append'  => ' <em>' . __('Show sign-up spots on one line with just # of open spots and a link to sign-up if open.', 'fdsus') . '</em>',
+                        'options' => $trueFalse,
+                        'append'  => ' <em>' . esc_html__('Show sign-up spots on one line with just # of open spots and a link to sign-up if open.', 'fdsus') . '</em>',
                         'order'   => 70,
                         'pro'     => true
                     ),
                     array(
-                        'label'   => __('Enable Task Checkboxes', 'fdsus'),
+                        'label'   => esc_html__('Enable Task Checkboxes', 'fdsus'),
                         'key'     => Id::PREFIX . '_use_task_checkboxes',
                         'type'    => 'select',
-                        'options' => array('' => __('Global', 'fdsus'), 'true' => __('True', 'fdsus'), 'false' => __('False', 'fdsus')),
+                        'options' => $trueFalse,
                         'order'   => 80,
                         'pro'     => true
                     ),
                     array(
-                        'label'   => __('Enable task sign-up limit', 'fdsus'),
+                        'label'   => esc_html__('Enable task sign-up limit', 'fdsus'),
                         'key'     => Id::PREFIX . '_task_signup_limit',
                         'type'    => 'select',
-                        'options' => array('' => __('Global', 'fdsus'), 'true' => __('True', 'fdsus'), 'false' => __('False', 'fdsus')),
+                        'options' => $trueFalse,
                         'order'   => 90,
                         'pro'     => true
                     ),
                     array(
-                        'label'   => __('Enable contiguous task sign-up limit', 'fdsus'),
+                        'label'   => esc_html__('Enable contiguous task sign-up limit', 'fdsus'),
                         'key'     => Id::PREFIX . '_contiguous_task_signup_limit',
                         'type'    => 'select',
-                        'options' => array('' => __('Global', 'fdsus'), 'true' => __('True', 'fdsus'), 'false' => __('False', 'fdsus')),
+                        'options' => $trueFalse,
                         'order'   => 100,
                         'pro'     => true
                     ),
@@ -182,15 +182,15 @@ class MetaBoxes extends Base
                         'label'  => 'Confirmation Email Message',
                         'key'    => Id::PREFIX . '_sheet_email_conf_message',
                         'type'   => 'textarea',
-                        'append' => ' <br><em>' . __('Global setting in Settings > Sign-up Sheets', 'fdsus') . '</em>',
+                        'append' => ' <br><em>' . esc_html__('Global setting in Settings > Sign-up Sheets', 'fdsus') . '</em>',
                         'order'  => 110,
                         'pro'    => true
                     ),
                     array(
-                        'label'  => __('Reminder Email Message', 'fdsus'),
+                        'label'  => esc_html__('Reminder Email Message', 'fdsus'),
                         'key'    => Id::PREFIX . '_sheet_email_message',
                         'type'   => 'textarea',
-                        'append' => ' <br><em>' . __('Global setting in Settings > Sign-up Sheets', 'fdsus') . '</em>',
+                        'append' => ' <br><em>' . esc_html__('Global setting in Settings > Sign-up Sheets', 'fdsus') . '</em>',
                         'order'  => 120,
                         'pro'    => true
                     ),

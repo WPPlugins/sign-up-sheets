@@ -30,7 +30,7 @@ class MetaBoxes
      * @var array $meta_box
      */
     public $prefix = 'dlsmb';
-    public $version = '1.0.0.3';
+    public $version = '1.0.0.4';
     private $meta_box;
     public static $addTimeDateJqueryDone = false;
 
@@ -258,7 +258,7 @@ class MetaBoxes
                     <a href="#<?php echo $taxonomy; ?>-all" tabindex="3"><?php echo $tax->labels->all_items; ?></a>
                 </li>
                 <li class="hide-if-no-js">
-                    <a href="#<?php echo $taxonomy; ?>-pop" tabindex="3"><?php _e('Most Used'); ?></a>
+                    <a href="#<?php echo $taxonomy; ?>-pop" tabindex="3"><?php esc_html_e('Most Used'); ?></a>
                 </li>
             </ul>
 
@@ -721,8 +721,8 @@ class MetaBoxes
 
             case 'checkbox':
                 $checked = ($value === 'true') ? ' checked="checked"' : null;
-                $boxLabel = (empty($field['box_label_override'])) ? __('True', 'fdsus') : $field['box_label_override'];
-                echo '<input type="checkbox" name="' . $field_name . '" value="true" class="dlsmb-field-element" id="' . $id . '"' . $checked . '> <label for="' . $id . '" class="dlsmb-checkbox">' . __($boxLabel, 'fdsus') . '</label><br />';
+                $boxLabel = empty($field['box_label_override']) ? esc_html__('True', 'fdsus') : $field['box_label_override'];
+                echo '<input type="checkbox" name="' . $field_name . '" value="true" class="dlsmb-field-element" id="' . $id . '"' . $checked . '> <label for="' . $id . '" class="dlsmb-checkbox">' . $boxLabel . '</label><br />';
                 break;
 
             case 'checkboxes':
@@ -772,8 +772,8 @@ class MetaBoxes
                         <div class="dlsmb-preview-image">
                             <div class="dlsmb-image-hover">
                                 <ul>
-                                    <li class="dlsmb-image-hover-icon dlsmb-image-hover-edit"><a href="#" title="' . __('Edit', 'fdsus') . '"></a></li>
-                                    <li class="dlsmb-image-hover-icon dlsmb-image-hover-remove"><a href="#" title="' . __('Remove', 'fdsus') . '"></a></li>
+                                    <li class="dlsmb-image-hover-icon dlsmb-image-hover-edit"><a href="#" title="' . esc_html__('Edit', 'fdsus') . '"></a></li>
+                                    <li class="dlsmb-image-hover-icon dlsmb-image-hover-remove"><a href="#" title="' . esc_html__('Remove', 'fdsus') . '"></a></li>
                                 </ul>
                             </div>
                             ' . $image_output . '
@@ -923,7 +923,7 @@ class MetaBoxes
                 $value['long'] = isset($value['long']) ? $value['long'] : '';
                 if (empty($field['map_api_key'])) {
                     $error_class = 'map-not-loaded';
-                    $msg = '<p>' .__('Map not loaded. Check your api key.', 'fdsus') . '</p>';
+                    $msg = '<p>' .esc_html__('Map not loaded. Check your api key.', 'fdsus') . '</p>';
                 } else {
                     $error_class = '';
                     $msg = '';
@@ -960,11 +960,11 @@ class MetaBoxes
     {
         $actions = array(
             'add' => array(
-                'title' => __('Add Row', 'fdsus'),
+                'title' => esc_html__('Add Row', 'fdsus'),
                 'icon' => 'dashicons dashicons-plus-alt',
             ),
             'remove' => array(
-                'title' => __('Delete Row', 'fdsus'),
+                'title' => esc_html__('Delete Row', 'fdsus'),
                 'icon' => 'dashicons dashicons-trash',
             ),
         );

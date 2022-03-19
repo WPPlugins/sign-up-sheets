@@ -34,8 +34,8 @@ class ManageSignups
 
         add_submenu_page(
             null,
-            __('Manage Sign-ups', 'fdsus'),
-            __('Manage Sign-ups', 'fdsus'),
+            esc_html__('Manage Sign-ups', 'fdsus'),
+            esc_html__('Manage Sign-ups', 'fdsus'),
             $caps['read_post'],
             Id::PREFIX . '-manage',
             array(&$this, 'page')
@@ -49,55 +49,55 @@ class ManageSignups
     {
         $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
         if (!current_user_can($caps['read_post'])) {
-            wp_die(__('You do not have sufficient permissions to access this page.', 'fdsus'));
+            wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'fdsus'));
         }
 
         if (empty($_GET['sheet_id'])) {
-            wp_die(__('No sheet ID found.', 'fdsus'));
+            wp_die(esc_html__('No sheet ID found.', 'fdsus'));
         }
 
         $sheet_id = null;
         if (isset($_GET['sheet_id']) && !is_numeric($_GET['sheet_id'])) {
-            wp_die(__('Invalid sheet ID.', 'fdsus'));
+            wp_die(esc_html__('Invalid sheet ID.', 'fdsus'));
         } elseif (isset($_GET['sheet_id'])) {
             $sheet_id = (int)$_GET['sheet_id'];
         }
 
         $signup_id = null;
         if (isset($_GET['signup_id']) && !is_numeric($_GET['signup_id'])) {
-            wp_die(__('Invalid signup ID.', 'fdsus'));
+            wp_die(esc_html__('Invalid signup ID.', 'fdsus'));
         } elseif (isset($_GET['signup_id'])) {
             $signup_id = (int)$_GET['signup_id'];
         }
 
         $sheet = new SheetModel($sheet_id);
         if (!is_object($sheet)) {
-            wp_die(__('No sign-up sheet found.', 'fdsus'));
+            wp_die(esc_html__('No sign-up sheet found.', 'fdsus'));
         }
         ?>
 
         <div class="wrap dls_sus">
             <h1>
-                <?php _e('Manage Sign-ups', 'fdsus'); ?>
+                <?php esc_html_e('Manage Sign-ups', 'fdsus'); ?>
                 <span class="fdsus-manage-h1-suffix">
-                    <a href="<?php esc_attr_e(get_permalink($sheet->get_data())); ?>" class="add-new-h2 page-title-action"><?php _e('View Sheet', 'fdsus'); ?></a>
-                    <a href="<?php esc_attr_e(get_edit_post_link($sheet->get_data())); ?>" class="add-new-h2 page-title-action"><?php _e('Edit Sheet', 'fdsus'); ?></a>
+                    <a href="<?php esc_attr_e(get_permalink($sheet->get_data())); ?>" class="add-new-h2 page-title-action"><?php esc_html_e('View Sheet', 'fdsus'); ?></a>
+                    <a href="<?php esc_attr_e(get_edit_post_link($sheet->get_data())); ?>" class="add-new-h2 page-title-action"><?php esc_html_e('Edit Sheet', 'fdsus'); ?></a>
                     <?php do_action('fdsus_manage_signup_h1_suffix', $sheet); ?>
                 </span>
             </h1>
 
             <h3><?php echo wp_kses_post($sheet->post_title); ?></h3>
             <p>
-                <?php _e('Date', 'fdsus'); ?>:
-                <?php echo(empty($sheet->{Id::PREFIX . '_date'})
-                    ? __('N/A', 'fdsus')
-                    : date(get_option('date_format'), strtotime($sheet->{Id::PREFIX . '_date'}))
+                <?php esc_html_e('Date', 'fdsus'); ?>:
+                <?php echo(empty($sheet->dlssus_date)
+                    ? esc_html__('N/A', 'fdsus')
+                    : date(get_option('date_format'), strtotime($sheet->dlssus_date))
                 ); ?>
             </p>
 
             <div class="dls-sus-sheet-details"><?php echo nl2br(wp_kses_post($sheet->post_content)); ?></div>
 
-            <h4><?php _e('Sign-ups', 'fdsus'); ?></h4>
+            <h4><?php esc_html_e('Sign-ups', 'fdsus'); ?></h4>
 
             <?php
             // Tasks
@@ -145,7 +145,7 @@ class ManageSignups
                 )
             ) {
                 Notice::add(
-                    'error', __('Manage sign-up sheet nonce not valid', 'fdsus'), false,
+                    'error', esc_html__('Manage sign-up sheet nonce not valid', 'fdsus'), false,
                     Id::PREFIX . '-manage-signup-nonce-invalid'
                 );
                 return;
@@ -154,16 +154,16 @@ class ManageSignups
 
         $sheet = new SheetModel($sheetId);
         if (!$sheet->isValid()) {
-            Notice::add('error', __('Invalid Sheet', 'fdsus'), false, Id::PREFIX . '-sheet-invalid');
+            Notice::add('error', esc_html__('Invalid Sheet', 'fdsus'), false, Id::PREFIX . '-sheet-invalid');
             return;
         }
 
         $result = $sheet->deleteSignups($idsToClear);
         if ($result) {
-            Notice::add('success', __('Spot(s) cleared.', 'fdsus'), false, Id::PREFIX . '-clear-success');
+            Notice::add('success', esc_html__('Spot(s) cleared.', 'fdsus'), false, Id::PREFIX . '-clear-success');
         } else {
             /* translators: %d is replaced with the sheet ID */
-            Notice::add('success', sprintf(__('Error clearing a spot (Sheet ID #%d)', 'fdsus'), $_GET['sheet_id']), false, Id::PREFIX . '-clear-error');
+            Notice::add('success', sprintf(esc_html__('Error clearing a spot (Sheet ID #%d)', 'fdsus'), $_GET['sheet_id']), false, Id::PREFIX . '-clear-error');
         }
     }
 
@@ -185,7 +185,7 @@ class ManageSignups
                     ), 'edit.php'
                 )
             ),
-            __('Manage Sign-ups', 'fdsus')
+            esc_html__('Manage Sign-ups', 'fdsus')
         );
     }
 

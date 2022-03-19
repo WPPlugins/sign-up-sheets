@@ -16,7 +16,7 @@
 
 <div class="dls-sus-sheet">
 
-    <h3><?php _e('Sign up below...', 'fdsus'); ?></h3>
+    <h3><?php esc_attr_e('Sign up below...', 'fdsus'); ?></h3>
 
     <?php dlssus_the_tasks_table(); ?>
 

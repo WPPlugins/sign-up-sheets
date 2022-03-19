@@ -15,7 +15,7 @@ use FDSUS\Lib\Exception;
 
 class Mail
 {
-    
+
     private $data;
     public $plain_blogname;
 
@@ -130,7 +130,7 @@ class Mail
             global $phpmailer;
             if (!isset($ts_mail_errors)) $ts_mail_errors = array();
             if (isset($phpmailer)) $ts_mail_errors[] = $phpmailer->ErrorInfo;
-            throw new Exception(__('Error sending email.', 'fdsus')
+            throw new Exception(esc_html__('Error sending email.', 'fdsus')
                 . (Settings::isDetailedErrors() ? '.. '.implode(' --- ', $ts_mail_errors) : ''));
         }
 
@@ -173,8 +173,8 @@ class Mail
         $signupDate = apply_filters('fdsus_mail_dynamic_content_signup_date', $signupDate, $args);
 
         // Build initial signup details
-        $signupDetails = (!empty($signupDate) ? __('Date', 'fdsus') . ': ' . date(get_option('date_format'), strtotime($signupDate)) . PHP_EOL : null)
-            . __('Event', 'fdsus') . ': ' . wp_kses_post($args['sheet']->post_title) . PHP_EOL
+        $signupDetails = (!empty($signupDate) ? esc_html__('Date', 'fdsus') . ': ' . date(get_option('date_format'), strtotime($signupDate)) . PHP_EOL : null)
+            . esc_html__('Event', 'fdsus') . ': ' . wp_kses_post($args['sheet']->post_title) . PHP_EOL
             . esc_html(Settings::$text['task_title_label']['value'])
             . ': ' . wp_kses_post($args['task']->post_title);
 

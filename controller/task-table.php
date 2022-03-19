@@ -178,18 +178,18 @@ class TaskTable extends Base
          */
         $this->table = apply_filters('fdsus_tasktable-table-header_data_after_task_title', $this->table, $this->sheet, $this->config);
 
-        $this->table->addHeaderCell('name', __('Name', 'fdsus'));
+        $this->table->addHeaderCell('name', esc_html__('Name', 'fdsus'));
 
         if ($this->config['displayAll']) {
-            $this->table->addHeaderCell('email', __('E-mail', 'fdsus'));
+            $this->table->addHeaderCell('email', esc_html__('E-mail', 'fdsus'));
             if ($this->sheet->showPhone()) {
-                $this->table->addHeaderCell('phone', __('Phone', 'fdsus'));
+                $this->table->addHeaderCell('phone', esc_html__('Phone', 'fdsus'));
             }
             if ($this->sheet->showAddress()) {
-                $this->table->addHeaderCell('address', __('Address', 'fdsus'));
-                $this->table->addHeaderCell('city', __('City', 'fdsus'));
-                $this->table->addHeaderCell('state', __('State', 'fdsus'));
-                $this->table->addHeaderCell('zip', __('Zip', 'fdsus'));
+                $this->table->addHeaderCell('address', esc_html__('Address', 'fdsus'));
+                $this->table->addHeaderCell('city', esc_html__('City', 'fdsus'));
+                $this->table->addHeaderCell('state', esc_html__('State', 'fdsus'));
+                $this->table->addHeaderCell('zip', esc_html__('Zip', 'fdsus'));
             }
         }
 
@@ -210,7 +210,7 @@ class TaskTable extends Base
                 $this->table->addHeaderCell(
                     'clear-checkbox',
                     '<input type="checkbox" value="" id="select-all-clear">
-                        <input name="multi_submit" type="submit" value="' . __('Clear Selected', 'fdsus') . '" onclick="return confirm(\'' . __('This will permanently remove all selected sign-ups for this sheet.', 'fdsus') . '\');">',
+                        <input name="multi_submit" type="submit" value="' . esc_html__('Clear Selected', 'fdsus') . '" onclick="return confirm(\'' . esc_html__('This will permanently remove all selected sign-ups for this sheet.', 'fdsus') . '\');">',
                     'fdsus-col-clear'
                 );
             }
@@ -393,8 +393,8 @@ class TaskTable extends Base
                                 '<span class="delete"><input type="checkbox" name="clear[]" value="%d" class="clear-checkbox"><a href="%s" %s>%s</a></span>',
                                 $signup->ID,
                                 esc_attr($clear_url),
-                                'onclick="return confirm(\'' . __('This will permanently remove this sign-up.', 'fdsus') . '\');"',
-                                __('Clear Spot', 'fdsus')
+                                'onclick="return confirm(\'' . esc_html__('This will permanently remove this sign-up.', 'fdsus') . '\');"',
+                                esc_html__('Clear Spot', 'fdsus')
                             );
                             $this->table->addRowCell($rowKey, 'clear-checkbox', $cellValue, 'fdsus-col-clear');
                         }
@@ -415,14 +415,14 @@ class TaskTable extends Base
                     $signupLink = sprintf(
                         '<a href="%s">%s</a>',
                         add_query_arg(array('task_id' => $task->ID), remove_query_arg(array('action', 'status', 'tasks', 'signups', 'remove_spot_task_id', '_susnonce'))),
-                        __('Sign up &raquo;', 'fdsus')
+                        esc_html__('Sign up &raquo;', 'fdsus')
                     );
                 } else {
-                    $signupLink = __('(empty)', 'fdsus');
+                    $signupLink = esc_html__('(empty)', 'fdsus');
                 }
 
                 if ($this->sheet->isExpired() || $task->isExpired()) {
-                    $signupLink .= __(' - sign-ups closed', 'fdsus');
+                    $signupLink .= esc_html__(' - sign-ups closed', 'fdsus');
                 }
 
                 /**
@@ -494,7 +494,7 @@ class TaskTable extends Base
     public function output()
     {
         if (empty($this->tasks)) : ?>
-            <p><?php _e('No tasks were found.', 'fdsus'); ?></p>
+            <p><?php esc_html_e('No tasks were found.', 'fdsus'); ?></p>
             <?php
             return;
         endif;
@@ -518,7 +518,7 @@ class TaskTable extends Base
         // Build Table
         ?>
         <form action="<?php echo $formUrl; ?>" method="post" id="sus_form">
-            <table class="dls-sus-tasks <?php echo is_admin() ? 'wp-list-table widefat' : null; ?>" cellspacing="0">
+            <table class="dls-sus-tasks <?php echo is_admin() ? 'wp-list-table widefat' : null; ?>">
                 <thead><?php echo $header; ?></thead>
                 <tfoot><?php echo $header; ?></tfoot>
                 <tbody><?php echo $body; ?></tbody>

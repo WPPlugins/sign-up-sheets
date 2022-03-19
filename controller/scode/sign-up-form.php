@@ -80,6 +80,8 @@ class SignUpForm extends Base
                     if (class_exists('WPO_Page_Cache')) {
                         \WPO_Page_Cache::delete_single_post_cache($sheetId);
                     }
+                    // LiteSpeed Cache
+                    do_action('litespeed_purge_post', $sheetId);
                 }
             }
         }
@@ -113,19 +115,19 @@ class SignUpForm extends Base
         $task_id = current($task_ids);
 
         if (empty($task_id)) {
-            echo '<p>'.__('Task not found.', 'fdsus').'</p>';
+            echo '<p>' . esc_html__('Task not found.', 'fdsus') . '</p>';
             return ob_get_clean();
         }
 
         $task = new TaskModel($task_id);
         if (empty($task) || empty($task->post_parent)) {
-            echo '<p>'.__('No Sign-up Form Found.', 'fdsus').'</p>';
+            echo '<p>' . esc_html__('No Sign-up Form Found.', 'fdsus') . '</p>';
             return ob_get_clean();
         }
 
         $sheet = $task->getSheet();
         if (empty($sheet)) {
-            echo '<p>'.__('No Sign-up Sheet Found.', 'fdsus').'</p>';
+            echo '<p>' . esc_html__('No Sign-up Sheet Found.', 'fdsus') . '</p>';
             return ob_get_clean();
         }
 
@@ -147,7 +149,7 @@ class SignUpForm extends Base
                     $task = new TaskModel($t);
                     $date_display = null;
                     if ($date = $task->getDate()) {
-                        $date_display = ' ' . __('on', 'fdsus')
+                        $date_display = ' ' . esc_html__('on', 'fdsus')
                             . sprintf(' <em class="dls-sus-task-date">%s</em>',
                                 date(get_option('date_format'), strtotime($date))
                             );
@@ -163,7 +165,7 @@ class SignUpForm extends Base
                 $task = new TaskModel($s);
                 $date_display = null;
                 if ($date = $task->getDate()) {
-                    $date_display = ' ' . __('on', 'fdsus')
+                    $date_display = ' ' . esc_html__('on', 'fdsus')
                         . sprintf(
                             ' <em class="dls-sus-task-date">%s</em>',
                             date(get_option('date_format'), strtotime($date))
@@ -173,7 +175,7 @@ class SignUpForm extends Base
             }
         } else {
             if ($date = $task->getDate()) {
-                $date_display = ' ' . __('on', 'fdsus')
+                $date_display = ' ' . esc_html__('on', 'fdsus')
                     . sprintf(
                         ' <em class="dls-sus-task-date">%s</em>',
                         date(get_option('date_format'), strtotime($date))
@@ -260,7 +262,7 @@ class SignUpForm extends Base
         if (!isset($_POST['signup_nonce'])
             || !wp_verify_nonce($_POST['signup_nonce'], 'fdsus_signup_submit')
         ) {
-            Notice::add('error', __('Sign-up nonce not valid', 'fdsus'), false, Id::PREFIX . '-signup-nonce-invalid');
+            Notice::add('error', esc_html__('Sign-up nonce not valid', 'fdsus'), false, Id::PREFIX . '-signup-nonce-invalid');
             return false;
         }
         $task = new TaskModel($task_id);
@@ -299,23 +301,23 @@ class SignUpForm extends Base
         // Error Handling
         $missingFieldNames = array();
         if (empty($_POST['signup_firstname'])) {
-            $missingFieldNames[] = __('First Name', 'fdsus');
+            $missingFieldNames[] = esc_html__('First Name', 'fdsus');
         }
         if (empty($_POST['signup_lastname'])) {
-            $missingFieldNames[] = __('Last Name', 'fdsus');
+            $missingFieldNames[] = esc_html__('Last Name', 'fdsus');
         }
         if (empty($_POST['signup_email'])) {
-            $missingFieldNames[] = __('E-mail', 'fdsus');
+            $missingFieldNames[] = esc_html__('E-mail', 'fdsus');
         }
         if ($sheet->isPhoneRequired() && $sheet->showPhone() && empty($_POST['signup_phone'])) {
-            $missingFieldNames[] = __('Phone', 'fdsus');
+            $missingFieldNames[] = esc_html__('Phone', 'fdsus');
         }
         if ($sheet->isAddressRequired() && $sheet->showAddress()
             && (empty($_POST['signup_address'])
                 || empty($_POST['signup_city'])
                 || empty($_POST['signup_state'])
                 || empty($_POST['signup_zip']))) {
-            $missingFieldNames[] = __('Address', 'fdsus');
+            $missingFieldNames[] = esc_html__('Address', 'fdsus');
         }
 
         /**
@@ -330,13 +332,13 @@ class SignUpForm extends Base
         $missingFieldNames = apply_filters('fdsus_sign_up_form_errors_required_fields', $missingFieldNames, $sheet);
 
         if (!Settings::isAllCaptchaDisabled() && !Settings::isRecaptchaEnabled() && empty($_POST['spam_check'])) {
-            $missingFieldNames[] = __('Math Question', 'fdsus');
+            $missingFieldNames[] = esc_html__('Math Question', 'fdsus');
         }
 
         if ($missingFieldNames) {
             $err[] = sprintf(
                 /* translators: %s is replaced with a comma separated list of all missing required fields */
-                __('Please complete the following required fields: %s', 'fdsus'),
+                esc_html__('Please complete the following required fields: %s', 'fdsus'),
                 implode(', ', $missingFieldNames)
             );
         } elseif (!Settings::isAllCaptchaDisabled() && Settings::isRecaptchaEnabled()
@@ -348,24 +350,24 @@ class SignUpForm extends Base
                 ->verify($_POST["g-recaptcha-response"], $_SERVER['REMOTE_ADDR']);
             if (!$resp->isSuccess()) {
                 $errors = $resp->getErrorCodes();
-                $err[] = __('Please check that the reCAPTCHA field is valid.', 'fdsus');
+                $err[] = esc_html__('Please check that the reCAPTCHA field is valid.', 'fdsus');
             }
-            //$missingFieldNames[] = __('Math Question', 'fdsus');
+            //$missingFieldNames[] = esc_html__('Math Question', 'fdsus');
         } elseif (Settings::isEmailValidationEnabled() && (!filter_var($_POST['signup_email'], FILTER_VALIDATE_EMAIL))) {
-            $err[] = __('Please check that your email address is properly formatted', 'fdsus');
+            $err[] = esc_html__('Please check that your email address is properly formatted', 'fdsus');
         } elseif (Settings::isEmailValidationEnabled() && !checkdnsrr(substr($_POST['signup_email'], strpos($_POST['signup_email'], '@') + 1), 'MX')) {
-            $err[] = __('Whoops, it looks like your email domain may not be valid.', 'fdsus');
+            $err[] = esc_html__('Whoops, it looks like your email domain may not be valid.', 'fdsus');
         } elseif (!Settings::isRecaptchaEnabled()
             && (empty($_POST['spam_check']) || (!empty($_POST['spam_check']) && trim($_POST['spam_check']) != '8'))
             && !Settings::isAllCaptchaDisabled()
         ) {
             $err[] = sprintf(
                 /* translators: %s is replaced with the users response to the simple captcha */
-                __('Oh dear, 7 + 1 does not equal %s. Please try again.', 'fdsus'),
+                esc_html__('Oh dear, 7 + 1 does not equal %s. Please try again.', 'fdsus'),
                 esc_attr($_POST['spam_check'])
             );
         } elseif ($this->data->is_honeypot_enabled() && !empty($_POST['website'])) {
-            $err[] = __('Sorry, your submission has been blocked.', 'fdsus');
+            $err[] = esc_html__('Sorry, your submission has been blocked.', 'fdsus');
         }
 
         if (!$err) {
@@ -373,7 +375,7 @@ class SignUpForm extends Base
             try {
 
                 if (isset($_POST['signupbox_multi_str'])) {
-                    $taskIds = explode(",", $_POST['signupbox_multi_str']);
+                    $taskIds = explode(',', $_POST['signupbox_multi_str']);
                 } else {
                     $taskIds = array($_GET['task_id']);
                 }

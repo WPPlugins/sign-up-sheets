@@ -246,7 +246,7 @@ class SheetBase extends Base
         $postsAdded = array();
         $sheetArray = $this->objectToArray($this->get_data());
         $this->cleanBeforeCopy($sheetArray);
-        $sheetArray['post_title'] .= __(' (Copy)', 'fdsus');
+        $sheetArray['post_title'] .= esc_html__(' (Copy)', 'fdsus');
 
         // Copy sheet
         $newSheetId = wp_insert_post($sheetArray, true);

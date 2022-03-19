@@ -63,13 +63,8 @@ class EditSheet
         }
 
         $actions['copy'] = array(
-            'title' => __('Copy Row', 'fdsus'),
+            'title' => esc_html__('Copy Row', 'fdsus'),
             'icon'  => 'dashicons dashicons-admin-page',
-        );
-
-        $actions['add-header'] = array(
-            'title' => __('Add Header Row', 'fdsus'),
-            'icon'  => 'dashicons dashicons-heading',
         );
 
         return $actions;

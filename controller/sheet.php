@@ -151,7 +151,7 @@ class Sheet extends PostTypeBase
                             $this->addAdminNotice(
                                 sprintf(
                                     /* translators: %1$s is replaced with task name, %2$d is replaced with the current number of signups on that task, %3$s is replaced with "person" or "people" depending on the number of signups  */
-                                    __('The number of spots for task "%1$s" cannot be set below %2$d because it currently has %2$d %3$s signed up. Please clear some spots first before updating this task.', 'fdsus'),
+                                    esc_html__('The number of spots for task "%1$s" cannot be set below %2$d because it currently has %2$d %3$s signed up. Please clear some spots first before updating this task.', 'fdsus'),
                                     esc_html($data['title']),
                                     $signupCount,
                                     (($signupCount > 1) ? 'people' : 'person')
@@ -177,8 +177,8 @@ class Sheet extends PostTypeBase
                         if (!empty($err)) {
                             $this->addAdminNotice(
                                 sprintf(
-                                /* translators: %1$s is replaced with task name, %2$d is replaced with the current number of signups on that task, %3$s is replaced with "person" or "people" depending on the number of signups  */
-                                __('The task "%1$s" cannot be removed because it has %2$d %3$s signed up.  Please clear all spots first before removing this task.', 'fdsus'),
+                                    /* translators: %1$s is replaced with task name, %2$d is replaced with the current number of signups on that task, %3$s is replaced with "person" or "people" depending on the number of signups  */
+                                    esc_html__('The task "%1$s" cannot be removed because it has %2$d %3$s signed up.  Please clear all spots first before removing this task.', 'fdsus'),
                                     $task->post_title,
                                     $signupCount,
                                     ($signupCount > 1) ? 'people' : 'person'
@@ -339,7 +339,7 @@ class Sheet extends PostTypeBase
             fdsus_the_signup_form_response();
             if (dlssus_has_sheet_date() && empty($_GET['task_id'])): ?>
                 <p class="dls-sus-sheet-date">
-                    <?php _e('Date'); ?>:
+                    <?php esc_html_e('Date'); ?>:
                     <?php echo dlssus_field('date'); ?>
                 </p>
             <?php endif;
@@ -396,9 +396,9 @@ class Sheet extends PostTypeBase
                 $this->addBodyClasses('dlssus_signup-success');
 
                 $successMsg = sprintf(
-                /* translators: %s is replaced with the task title */
-                    __('You have been signed up for <em>%s</em>!', 'fdsus'),
-                    wp_kses_post($task->post_title)
+                    /* translators: %s is replaced with the task title */
+                    esc_html__('You have been signed up for %s!', 'fdsus'),
+                    '<em>' . wp_kses_post($task->post_title) . '</em>'
                 );
 
                 /**

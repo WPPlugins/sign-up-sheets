@@ -13,7 +13,7 @@
  * // Add the metabox to the system for later output (use add() multiple times for more than one)
  * $metabox->add(array(
  *      'id' => 'sheet',
- *      'title' => __('Sign-up Sheet', 'fdsus'),
+ *      'title' => esc_html__('Sign-up Sheet', 'fdsus'),
  *      'order' => 10,
  *      'options' => array(
  *          'label'    => 'Display Label',

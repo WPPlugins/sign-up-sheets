@@ -72,10 +72,10 @@ class Migrate extends MigrateParent
         if ($status['state'] == 'complete' && (empty($_GET['retry']) || $_GET['retry'] != 'true')) {
             $output = sprintf(
                 /* translators: %1$s is replaced with the URL to retry */
-                __('Migration has already been completed. <a href="%1$s" class="button">Run Migration Again</a>', 'fdsus'),
+                esc_html__('Migration has already been completed. <a href="%1$s" class="button">Run Migration Again</a>', 'fdsus'),
                 add_query_arg('retry', 'true', $this->data->getCurrentUrl())
             );
-            wp_die(__($output, 'fdsus'));
+            wp_die($output);
         }
 
         defined('SAVEQUERIES') or define('SAVEQUERIES', false);
@@ -593,7 +593,7 @@ class Migrate extends MigrateParent
                 'type' => 'text',
                 'group' => 'settings',
                 'options' => null,
-                'note' => __('(comma-separated list of emails to be copied on sign-up confirmations/removals for this sheet)', 'fdsus'),
+                'note' => esc_html__('(comma-separated list of emails to be copied on sign-up confirmations/removals for this sheet)', 'fdsus'),
             ),
             array(
                 'name' => 'Set Phone as Optional',
@@ -601,7 +601,7 @@ class Migrate extends MigrateParent
                 'type' => 'dropdown',
                 'group' => 'settings',
                 'options' => $true_false,
-                'note' => __('(Global setting in Settings > Sign-up Sheets)', 'fdsus'),
+                'note' => esc_html__('(Global setting in Settings > Sign-up Sheets)', 'fdsus'),
             ),
             array(
                 'name' => 'Set Address as Optional',
@@ -609,7 +609,7 @@ class Migrate extends MigrateParent
                 'type' => 'dropdown',
                 'group' => 'settings',
                 'options' => $true_false,
-                'note' => __('(Global setting in Settings > Sign-up Sheets)', 'fdsus'),
+                'note' => esc_html__('(Global setting in Settings > Sign-up Sheets)', 'fdsus'),
             ),
             array(
                 'name' => 'Hide Phone Field',
@@ -617,7 +617,7 @@ class Migrate extends MigrateParent
                 'type' => 'dropdown',
                 'group' => 'settings',
                 'options' => $true_false,
-                'note' => __('(Global setting in Settings > Sign-up Sheets)', 'fdsus'),
+                'note' => esc_html__('(Global setting in Settings > Sign-up Sheets)', 'fdsus'),
             ),
             array(
                 'name' => 'Hide Address Fields',
@@ -625,7 +625,7 @@ class Migrate extends MigrateParent
                 'type' => 'dropdown',
                 'group' => 'settings',
                 'options' => $true_false,
-                'note' => __('(Global setting in Settings > Sign-up Sheets)', 'fdsus'),
+                'note' => esc_html__('(Global setting in Settings > Sign-up Sheets)', 'fdsus'),
             ),
             array(
                 'name' => 'Compact Sign-ups',
@@ -633,7 +633,7 @@ class Migrate extends MigrateParent
                 'type' => 'dropdown',
                 'group' => 'settings',
                 'options' => $true_false,
-                'note' => __('(Show sign-up spots on one line with just # of open spots and a link to sign-up if open. Global setting in Settings > Sign-up Sheets.)', 'fdsus'),
+                'note' => esc_html__('(Show sign-up spots on one line with just # of open spots and a link to sign-up if open. Global setting in Settings > Sign-up Sheets.)', 'fdsus'),
             ),
             array(
                 'name' => 'Use task dates instead',
@@ -649,7 +649,7 @@ class Migrate extends MigrateParent
                 'type' => 'dropdown',
                 'group' => 'settings',
                 'options' => $true_false,
-                'note' => __('(Global setting in Settings > Sign-up Sheets)', 'fdsus'),
+                'note' => esc_html__('(Global setting in Settings > Sign-up Sheets)', 'fdsus'),
             ),
             array(
                 'name' => 'Enable task sign-up limit',
@@ -657,7 +657,7 @@ class Migrate extends MigrateParent
                 'type' => 'dropdown',
                 'group' => 'settings',
                 'options' => $true_false,
-                'note' => __('(Global setting in Settings > Sign-up Sheets)', 'fdsus'),
+                'note' => esc_html__('(Global setting in Settings > Sign-up Sheets)', 'fdsus'),
             ),
             array(
                 'name' => 'Enable contiguous task sign-up limit',
@@ -665,14 +665,14 @@ class Migrate extends MigrateParent
                 'type' => 'dropdown',
                 'group' => 'settings',
                 'options' => $true_false,
-                'note' => __('(Global setting in Settings > Sign-up Sheets)', 'fdsus'),
+                'note' => esc_html__('(Global setting in Settings > Sign-up Sheets)', 'fdsus'),
             ),
             array(
                 'name' => 'Reminder Schedule',
                 'slug' => 'sheet_reminder_days',
                 'type' => 'text',
                 'group' => 'settings',
-                'note' => '<br><em>' . __('Number of days before the date on the sign-up sheet that the email should be sent.  Use whole numbers, for example, to remind one day before use...', 'fdsus') . ' <code>1</code> ' . __('(If this is blank Global setting is used. Global setting in Settings > Sign-up Sheets.)', 'fdsus') . '</em>',
+                'note' => '<br><em>' . esc_html__('Number of days before the date on the sign-up sheet that the email should be sent.  Use whole numbers, for example, to remind one day before use...', 'fdsus') . ' <code>1</code> ' . esc_html__('(If this is blank Global setting is used. Global setting in Settings > Sign-up Sheets.)', 'fdsus') . '</em>',
                 'options' => null,
             ),
             array(
@@ -680,7 +680,7 @@ class Migrate extends MigrateParent
                 'slug' => 'sheet_email_message',
                 'type' => 'textarea',
                 'group' => 'settings',
-                'note' => '<br><em>' . __('Global setting in Settings > Sign-up Sheets', 'fdsus') . '</em>',
+                'note' => '<br><em>' . esc_html__('Global setting in Settings > Sign-up Sheets', 'fdsus') . '</em>',
                 'options' => null,
             ),
             array(
@@ -688,7 +688,7 @@ class Migrate extends MigrateParent
                 'slug' => 'sheet_email_conf_message',
                 'type' => 'textarea',
                 'group' => 'settings',
-                'note' => '<br><em>' . __('Global setting in Settings > Sign-up Sheets', 'fdsus') . '</em>',
+                'note' => '<br><em>' . esc_html__('Global setting in Settings > Sign-up Sheets', 'fdsus') . '</em>',
                 'options' => null,
             ),
         );
@@ -811,9 +811,9 @@ class Migrate extends MigrateParent
             FROM (
                 -- Get non-orphaned old items
                 SELECT id, title, 'sheet' AS post_type FROM {$wpdb->prefix}dls_sus_sheets sheet -- 58
-                UNION SELECT id, title, 'task' AS post_type 
+                UNION SELECT id, title, 'task' AS post_type
                     FROM (SELECT * FROM {$wpdb->prefix}dls_sus_tasks WHERE sheet_id IN (SELECT ID FROM {$wpdb->prefix}dls_sus_sheets)) task -- 203
-                UNION SELECT id, email AS title, 'signup' AS post_type 
+                UNION SELECT id, email AS title, 'signup' AS post_type
                     FROM (SELECT * FROM {$wpdb->prefix}dls_sus_signups WHERE task_id IN (SELECT ID FROM {$wpdb->prefix}dls_sus_tasks)) signup -- 480
             ) olditem
             LEFT JOIN newitem ON newitem.oldid = olditem.id AND newitem.post_type = CONCAT('dlssus_', olditem.post_type)
@@ -851,7 +851,7 @@ class Migrate extends MigrateParent
             $update->scheduleAsyncUpdate();
         }
 
-        return new WP_Error(Id::PREFIX . '_migrate_timeout', __('Sign-up Sheets migration timed out.', 'fdsus'));
+        return new WP_Error(Id::PREFIX . '_migrate_timeout', esc_html__('Sign-up Sheets migration timed out.', 'fdsus'));
     }
 
     /**
@@ -887,7 +887,7 @@ class Migrate extends MigrateParent
     {
         $sql = $this->wpdb->prepare(
             "SELECT MAX(`posts`.`ID`) AS `new_id`, `v2_0_meta`.`meta_value` AS `old_id` FROM {$this->wpdb->posts} `posts`
-            INNER JOIN {$this->wpdb->postmeta} `v2_0_meta` ON ( `posts`.`ID` = `v2_0_meta`.`post_id` AND `v2_0_meta`.`meta_key` = 'dlssus_id_v2_0') 
+            INNER JOIN {$this->wpdb->postmeta} `v2_0_meta` ON ( `posts`.`ID` = `v2_0_meta`.`post_id` AND `v2_0_meta`.`meta_key` = 'dlssus_id_v2_0')
             WHERE `posts`.`post_type` = %s
             GROUP BY v2_0_meta.meta_value",
             $postType

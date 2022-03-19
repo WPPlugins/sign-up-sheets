@@ -19,7 +19,7 @@ class Help
     {
         $this->data = new Data();
         add_action('admin_menu', array(&$this, 'menu'));
-        
+
         if (
             isset($_POST['mode'])
             && $_POST['mode'] == 'submitted'
@@ -40,8 +40,8 @@ class Help
         add_submenu_page(
             'edit.php?post_type='
             . SheetModel::POST_TYPE,
-            __('Sign-up Sheets Help', 'fdsus'),
-            __('Help', 'fdsus'),
+            esc_html__('Sign-up Sheets Help', 'fdsus'),
+            esc_html__('Help', 'fdsus'),
             $caps['read_post'],
             Id::PREFIX . '-help',
             array(&$this, 'page')
@@ -55,7 +55,7 @@ class Help
     {
         $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
         if (!current_user_can($caps['read_post'])) {
-            wp_die(__('You do not have sufficient permissions to access this page.'));
+            wp_die(esc_html__('You do not have sufficient permissions to access this page.'));
         }
 
         $mail_result = $this->processEmailTest();
@@ -63,7 +63,7 @@ class Help
         echo '
             <div class="wrap dls_sus">
                 <div id="icon-dls-sus" class="icon32"><br /></div>
-                <h2>' . __('Sign-up Sheets', 'fdsus') . (Id::isPro() ? ' <sup class="dls-sus-pro">Pro</sup>' : '') . ' ' . __('Help', 'fdsus') . '</h2>
+                <h2>' . esc_html__('Sign-up Sheets', 'fdsus') . (Id::isPro() ? ' <sup class="dls-sus-pro">Pro</sup>' : '') . ' ' . esc_html__('Help', 'fdsus') . '</h2>
         ';
 
         if (is_wp_error($mail_result)) {
@@ -146,7 +146,7 @@ class Help
             <h3>System Information</h3>
             <p>Details about your system are compiled below.  We may request this information to help us troubleshoot your support request.</p>
             <textarea readonly="readonly" class="dls-sus-system-info" rows="25" onclick="this.focus(); this.select();">### Begin System Information ###
-    
+
     -- General Settings
     Site URL:               ' . site_url() . '
     Home URL:               ' . home_url() . '
@@ -157,32 +157,32 @@ class Help
     Date Format:            ' . get_option('date_format') . '
     Time Format:            ' . get_option('time_format') . '
     Time Zone String:       ' . get_option('timezone_string') . '
-    
+
     -- Theme Information
     Name:                   ' . $theme->name . '
     Version:                ' . $theme->version . '
     Author:                 ' . $theme->display('Author', false) . '
     Author URI:             ' . $theme->display('AuthorURI') . '
     Parent:                 ' . $theme->parent_theme . '
-    
+
     -- System and User Information
     PHP Version:            ' . phpversion() . '
     User Agent String:      ' . $_SERVER['HTTP_USER_AGENT'] . '
     Software:               ' . $_SERVER['SERVER_SOFTWARE'] . '
     Max Execution Time:     ' . ini_get('max_execution_time') . ' seconds
-    
+
     -- Active WordPress Plugins
     ' . $plugins_display . '
-    
+
     -- Sign-up Sheets Settings
     ' . $sus_options_display['oneline'] . '
-    
+
     -- Sign-up Sheets Additional Settings
     ' . $sus_options_display['multiline'] . '
-    
+
     -- 2.0-2.1 Migration
     ' . $migrationDisplay . '
-    
+
     ### End System Information ###</textarea>
         ';
 
@@ -259,7 +259,7 @@ class Help
             }
             return new WP_Error(
                 Id::PREFIX . 'test_email_error',
-                __('Error sending email.', 'fdsus')
+                esc_html__('Error sending email.', 'fdsus')
                 . '.. ' . implode(' --- ', $ts_mail_errors)
             );
         }

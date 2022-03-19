@@ -143,7 +143,7 @@ class TaskBase extends Base
                 'add_task_err',
                 sprintf(
                     /* translators: %s is replaced with the task title */
-                    __('Error adding the task "%s"', 'fdsus'),
+                    esc_html__('Error adding the task "%s"', 'fdsus'),
                     $cleanFields['title']
                 )
                 . (Settings::isDetailedErrors() ? '.. ' . print_r($taskId->get_error_message(), true) : '')
@@ -178,7 +178,7 @@ class TaskBase extends Base
         $i = 0;
         foreach ($meta as $k => $v) {
             if (update_post_meta($taskId, $k, maybe_unserialize($v)) === false) {
-                return new WP_Error('add_task_additional_err', __('Error adding additional fields to task.', 'fdsus'));
+                return new WP_Error('add_task_additional_err', esc_html__('Error adding additional fields to task.', 'fdsus'));
             }
             $i++;
         }
@@ -227,7 +227,7 @@ class TaskBase extends Base
             return new WP_Error('update_task_err',
                 sprintf(
                     /* translators: %s is replaced with the task title */
-                    __('Error updating the task "%s"', 'fdsus'),
+                    esc_html__('Error updating the task "%s"', 'fdsus'),
                     $cleanFields['title']
                 ) . (Settings::isDetailedErrors() ? '.. ' . print_r($task_id->get_error_message(), true) : '')
             );
@@ -271,7 +271,7 @@ class TaskBase extends Base
         }
         $result = wp_delete_post($id, true);
         if ($result === false) {
-            return new WP_Error('task_delete_err', __('Error deleting task.', 'fdsus'));
+            return new WP_Error('task_delete_err', esc_html__('Error deleting task.', 'fdsus'));
         }
 
         return $result;

@@ -33,10 +33,10 @@ class Settings extends SettingsParent
     private function __construct()
     {
         self::$defaultMailSubjects = array(
-            'signup'   => __('Thank you for signing up!', 'fdsus'),
-            'remove'   => __('Sign-up has been removed', 'fdsus'),
-            'reminder' => __('Sign-up Reminder', 'fdsus'),
-            'status'   => __('Sign-up Status Report', 'fdsus'),
+            'signup'   => esc_html__('Thank you for signing up!', 'fdsus'),
+            'remove'   => esc_html__('Sign-up has been removed', 'fdsus'),
+            'reminder' => esc_html__('Sign-up Reminder', 'fdsus'),
+            'status'   => esc_html__('Sign-up Status Report', 'fdsus'),
         );
 
         self::$defaultMailMessages['signup'] = 'This message was sent to confirm that you signed up for...'
@@ -72,8 +72,8 @@ class Settings extends SettingsParent
     {
         self::$text = array(
             'task_title_label' => array(
-                'label'   => __('Task Title Label', 'fdsus'),
-                'default' => __('What', 'fdsus'),
+                'label'   => esc_html__('Task Title Label', 'fdsus'),
+                'default' => esc_html__('What', 'fdsus'),
             ),
         );
 

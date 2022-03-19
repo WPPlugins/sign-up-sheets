@@ -53,7 +53,7 @@ class Export
                     ), 'edit.php'
                 )
             ),
-            __('Export All as CSV', 'fdsus')
+            esc_html__('Export All as CSV', 'fdsus')
         );
         return $views;
     }
@@ -77,7 +77,7 @@ class Export
                     ), 'edit.php'
                 )
             ),
-            __('Export as CSV', 'fdsus')
+            esc_html__('Export as CSV', 'fdsus')
         );
     }
 
@@ -100,7 +100,7 @@ class Export
                     ), 'edit.php'
                 )
             ),
-            __('Export Sheet as CSV', 'fdsus')
+            esc_html__('Export Sheet as CSV', 'fdsus')
         );
     }
 
@@ -124,11 +124,11 @@ class Export
 
         $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
         if (!current_user_can('manage_options') && !current_user_can($caps['read_post'])) {
-            wp_die(__('You do not have sufficient permissions to export.', 'fdsus'));
+            wp_die(esc_html__('You do not have sufficient permissions to export.', 'fdsus'));
         }
 
         if (isset($_GET['sheet_id']) && !is_numeric($_GET['sheet_id'])) {
-            wp_die(__('Invalid sheet ID.', 'fdsus'));
+            wp_die(esc_html__('Invalid sheet ID.', 'fdsus'));
         }
 
         // Process Export
@@ -270,9 +270,9 @@ class Export
         header("Expires: 0");
 
         $headersArray = array();
-        $headersArray[] = __('Sheet ID', 'fdsus');
-        $headersArray[] = __('Sheet Title', 'fdsus');
-        $headersArray[] = __('Sheet Date', 'fdsus');
+        $headersArray[] = esc_html__('Sheet ID', 'fdsus');
+        $headersArray[] = esc_html__('Sheet Title', 'fdsus');
+        $headersArray[] = esc_html__('Sheet Date', 'fdsus');
 
         /**
          * Filter for headers after sheet headers
@@ -285,8 +285,8 @@ class Export
          */
         $headersArray = apply_filters('fdsus_export_headers_after_sheet', $headersArray, $sheets);
 
-        $headersArray[] = __('Task ID', 'fdsus');
-        $headersArray[] = __('Task Title', 'fdsus');
+        $headersArray[] = esc_html__('Task ID', 'fdsus');
+        $headersArray[] = esc_html__('Task Title', 'fdsus');
 
         /**
          * Filter for headers after task title
@@ -299,15 +299,15 @@ class Export
          */
         $headersArray = apply_filters('fdsus_export_headers_after_task', $headersArray, $sheets);
 
-        $headersArray[] = __('Sign-up ID', 'fdsus');
-        $headersArray[] = __('Sign-up First Name', 'fdsus');
-        $headersArray[] = __('Sign-up Last Name', 'fdsus');
-        $headersArray[] = __('Sign-up Phone', 'fdsus');
-        $headersArray[] = __('Sign-up Email', 'fdsus');
-        $headersArray[] = __('Address', 'fdsus');
-        $headersArray[] = __('City', 'fdsus');
-        $headersArray[] = __('State', 'fdsus');
-        $headersArray[] = __('Zip', 'fdsus');
+        $headersArray[] = esc_html__('Sign-up ID', 'fdsus');
+        $headersArray[] = esc_html__('Sign-up First Name', 'fdsus');
+        $headersArray[] = esc_html__('Sign-up Last Name', 'fdsus');
+        $headersArray[] = esc_html__('Sign-up Phone', 'fdsus');
+        $headersArray[] = esc_html__('Sign-up Email', 'fdsus');
+        $headersArray[] = esc_html__('Address', 'fdsus');
+        $headersArray[] = esc_html__('City', 'fdsus');
+        $headersArray[] = esc_html__('State', 'fdsus');
+        $headersArray[] = esc_html__('Zip', 'fdsus');
 
         /**
          * Filter for headers after core signup info
@@ -415,10 +415,10 @@ class Export
         global $wpdb;
 
         // Exclude sheets that have no tasks
-        $where .= "AND {$wpdb->posts}.ID IN 
-            (SELECT DISTINCT {$wpdb->posts}.post_parent FROM {$wpdb->posts}  
-                WHERE {$wpdb->posts}.post_parent > 0 
-                AND {$wpdb->posts}.post_type = '" . TaskModel::POST_TYPE ."' 
+        $where .= "AND {$wpdb->posts}.ID IN
+            (SELECT DISTINCT {$wpdb->posts}.post_parent FROM {$wpdb->posts}
+                WHERE {$wpdb->posts}.post_parent > 0
+                AND {$wpdb->posts}.post_type = '" . TaskModel::POST_TYPE ."'
                 AND {$wpdb->posts}.post_status = 'publish'
             )";
 

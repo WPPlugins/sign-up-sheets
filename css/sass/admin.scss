@@ -1,3 +1,4 @@
+@import "../font/fdsus/style";
 @import "admin/sheet-grid";
 @import "admin/sheet-edit";
 @import "admin/manage";
@@ -158,8 +159,8 @@
     vertical-align: middle;
 
     &::before {
-        font-family: "dls-sign-up-sheets";
-        content: "b";
+        font-family: $icomoon-font-family;
+        content: $fdsus-icon-sus;
         vertical-align: middle;
         margin: 0 .5em;
         font-size: 1.4em;
@@ -174,4 +175,9 @@
 .post-type-dlssus_task #wpbody-content,
 .post-type-dlssus_signup #wpbody-content {
     padding-bottom: 7rem;
+}
+
+#dashboard_right_now li.dlssus_sheet-count a:before {
+    content: $fdsus-icon-sus;
+    font-family: $icomoon-font-family;
 }
