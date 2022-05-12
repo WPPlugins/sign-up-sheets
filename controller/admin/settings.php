@@ -22,15 +22,28 @@ use Exception;
 
 class Settings
 {
+    /** @var Data  */
     private $data;
+
+    /** @var string  */
     private $menuSlug;
+
+    /** @var string */
     private $currentScreen;
+
+    /** @var string */
+    private $hiddenFieldName;
+
+    /** @var string */
+    private $hiddenFieldValue;
 
     public function __construct()
     {
         $this->data = new Data();
         $this->menuSlug = Id::PREFIX . '-settings';
         $this->currentScreen = SheetModel::POST_TYPE . '_page_' . $this->menuSlug;
+        $this->hiddenFieldName = Id::PREFIX . '_submit_screen';
+        $this->hiddenFieldValue = $this->currentScreen;
         add_action('current_screen', array(&$this, 'migrateNotice'));
         add_action('admin_init', array(&$this, 'maybeProcessSave'));
         add_action('admin_menu', array(&$this, 'menu'));
@@ -244,6 +257,12 @@ class Settings
                     'name' => 'dls_sus_optional_address',
                     'type' => 'checkbox',
                     'order' => 20
+                ),
+                array(
+                    'label' => esc_html__('Hide Email Field', 'fdsus'),
+                    'name'  => 'dls_sus_hide_email',
+                    'type'  => 'checkbox',
+                    'order' => 30
                 ),
                 array(
                     'label' => esc_html__('Hide Phone Field', 'fdsus'),
@@ -607,8 +626,6 @@ class Settings
         if (!current_user_can('manage_options') && !current_user_can($caps['read_post'])) {
             wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'fdsus'));
         }
-
-        $hidden_field_name = 'submit_hidden';
         ?>
         <div class="wrap dls_sus metabox-holder">
             <div id="icon-dls-sus" class="icon32"><br /></div>
@@ -630,7 +647,7 @@ class Settings
                 ?>
                 <hr />
                 <p class="submit">
-                    <input type="hidden" name="<?php esc_attr_e($hidden_field_name); ?>" value="Y">
+                    <input type="hidden" name="<?php esc_attr_e($this->hiddenFieldName); ?>" value="<?php esc_attr_e($this->hiddenFieldValue) ?>">
                     <input type="submit" name="Submit" class="button-primary" value="<?php esc_attr_e(__('Save Changes', 'fdsus')); ?>" />
                 </p>
 
@@ -675,14 +692,13 @@ class Settings
      */
     public function maybeProcessSave()
     {
+        if (!isset($_POST[$this->hiddenFieldName]) || $_POST[$this->hiddenFieldName] !== $this->hiddenFieldValue) {
+            return;
+        }
+
         $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
         if (!current_user_can('manage_options') && !current_user_can($caps['read_post'])) {
             wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'fdsus'));
-        }
-
-        $hidden_field_name = 'submit_hidden';
-        if (!isset($_POST[$hidden_field_name]) || $_POST[$hidden_field_name] !== 'Y') {
-            return;
         }
 
         $numberSaved = 0;

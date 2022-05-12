@@ -24,7 +24,9 @@ use WP_Query;
  * @property string dlssus_date
  * @property string dlssus_start_date
  * @property string dlssus_end_date
+ * @property string dlssus_hide_email
  * @property string dlssus_hide_phone
+ * @property string dlssus_hide_address
  * @property string dlssus_use_task_checkboxes
  * @property bool   dlssus_is_active
  * @property int    dlssus_task_count
@@ -376,14 +378,27 @@ class SheetBase extends Base
     }
 
     /**
+     * Should the email be displayed on the sheet?
+     *
+     * @return bool
+     */
+    public function showEmail()
+    {
+        return (!empty($this->dlssus_hide_email)
+            && $this->dlssus_hide_email !== 'true')
+        || (empty($this->dlssus_hide_email)
+            && get_option('dls_sus_hide_email') !== 'true');
+    }
+
+    /**
      * Should the phone be displayed on the sheet?
      *
      * @return bool
      */
     public function showPhone()
     {
-        return (isset($this->dlssus_hide_phone)
-            && $this->dlssus_hide_phone === 'false')
+        return (!empty($this->dlssus_hide_phone)
+            && $this->dlssus_hide_phone !== 'true')
         || (empty($this->dlssus_hide_phone)
             && get_option('dls_sus_hide_phone') !== 'true');
     }
@@ -395,8 +410,8 @@ class SheetBase extends Base
      */
     public function showAddress()
     {
-        return (isset($this->dlssus_hide_address)
-            && $this->dlssus_hide_address === 'false')
+        return (!empty($this->dlssus_hide_address)
+            && $this->dlssus_hide_address !== 'true')
         || (empty($this->dlssus_hide_address)
             && get_option('dls_sus_hide_address') !== 'true');
     }
@@ -503,6 +518,9 @@ class SheetBase extends Base
      */
     public function __get($name)
     {
+        if ($name === 'dlssus_hide_email') {
+            $test = 'blah';
+        }
         if (is_object($this->_data) && property_exists($this->_data, $name)) {
             // Clean Int
             if (in_array($name, array('ID', 'post_parent'))) {
@@ -532,7 +550,15 @@ class SheetBase extends Base
      */
     public function __isset($name)
     {
-        return isset($this->_data->$name);
+        if ($name === 'dlssus_hide_email') {
+            $test = 'blah';
+        }
+
+        if (!property_exists($this->_data, $name)) {
+            return false;
+        }
+
+        return !is_null($this->_data->$name);
     }
 
 }

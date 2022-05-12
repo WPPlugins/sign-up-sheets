@@ -35,7 +35,7 @@ class SignUpForm extends Base
 
         add_shortcode('sign_up_form', array(&$this, 'shortcode'));
 
-        add_action('init', array(&$this, 'maybe_process_signup_form'), 9);
+        add_action('init', array(&$this, 'maybeProcessSignupForm'), 9);
         add_action('fdsus_after_add_signup', array(&$this, 'afterAddSignup'), 9, 1);
     }
 
@@ -253,7 +253,7 @@ class SignUpForm extends Base
      *
      * @return bool
      */
-    public function maybe_process_signup_form()
+    public function maybeProcessSignupForm()
     {
         $task_id = isset($_POST[Id::PREFIX . '_submitted']) ? absint($_POST[Id::PREFIX . '_submitted']) : 0;
         if (empty($task_id) || wp_doing_ajax()) {
@@ -269,7 +269,7 @@ class SignUpForm extends Base
         $sheet = new SheetModel($task->post_parent);
 
         if ($sheet->isValid() && $sheet->dlssus_is_active && $task->isValid() && $task->dlssus_is_active) {
-            $this->_process_signup_form($task, $sheet);
+            $this->_processSignupForm($task, $sheet);
         }
 
         return true;
@@ -283,7 +283,7 @@ class SignUpForm extends Base
      *
      * @return bool
      */
-    private function _process_signup_form($task, $sheet)
+    private function _processSignupForm($task, $sheet)
     {
         if (wp_doing_ajax()) {
             return false;
@@ -306,7 +306,7 @@ class SignUpForm extends Base
         if (empty($_POST['signup_lastname'])) {
             $missingFieldNames[] = esc_html__('Last Name', 'fdsus');
         }
-        if (empty($_POST['signup_email'])) {
+        if ($sheet->showEmail() && empty($_POST['signup_email'])) {
             $missingFieldNames[] = esc_html__('E-mail', 'fdsus');
         }
         if ($sheet->isPhoneRequired() && $sheet->showPhone() && empty($_POST['signup_phone'])) {
@@ -389,6 +389,8 @@ class SignUpForm extends Base
                      * @param int    $taskId
                      *
                      * @return string
+                     *
+                     * @api
                      * @since 2.2
                      */
                     $errorMsg = apply_filters('fdsus_error_before_add_signup', $errorMsg, $taskId);
@@ -404,6 +406,7 @@ class SignUpForm extends Base
                          *
                          * @param int $signupId
                          *
+                         * @api
                          * @since 2.2
                          */
                         do_action('fdsus_after_add_signup', $signupId);
@@ -413,7 +416,9 @@ class SignUpForm extends Base
                     $successTaskIds[] = (int)$taskId;
                     $successSignupIds[] = (int)$signupId;
 
-                    $this->mail->send($_POST['signup_email'], $sheet, $task, $signupId, 'signup');
+                    if (!empty($_POST['signup_email'])) {
+                        $this->mail->send($_POST['signup_email'], $sheet, $task, $signupId, 'signup');
+                    }
                 }
             } catch (Exception $e) {
                 $err[] = $e->getMessage();

@@ -5,6 +5,7 @@ namespace FDSUS\Model;
 use FDSUS\Id;
 use FDSUS\Model\Task as TaskModel;
 use wpdb;
+use WP_Post;
 
 class Base
 {
@@ -17,7 +18,12 @@ class Base
     /** @var array  */
     public $tables = array();
 
-    public function __construct()
+    /**
+     * Constructor
+     *
+     * @param int|WP_Post $signup id or post object
+     */
+    public function __construct($signup = 0)
     {
         global $wpdb;
         $this->wpdb = $wpdb;

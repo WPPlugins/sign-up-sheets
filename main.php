@@ -60,6 +60,7 @@ if (!class_exists('\FDSUS\Main')):
             new \FDSUS\Controller\Sheet();
             new \FDSUS\Controller\Task();
             new \FDSUS\Controller\Signup();
+            new \FDSUS\Controller\Privacy();
             new \FDSUS\Controller\Ajax();
             new \FDSUS\Controller\Block(__DIR__);
             new \FDSUS\Controller\MailCustomization();

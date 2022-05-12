@@ -112,6 +112,13 @@ class MetaBoxes extends Base
                         'order'   => 20,
                     ),
                     array(
+                        'label'   => esc_html__('Hide Email Field', 'fdsus'),
+                        'key'     => Id::PREFIX . '_hide_email',
+                        'type'    => 'select',
+                        'options' => $trueFalse,
+                        'order'   => 30,
+                    ),
+                    array(
                         'label'   => esc_html__('Hide Phone Field', 'fdsus'),
                         'key'     => Id::PREFIX . '_hide_phone',
                         'type'    => 'select',

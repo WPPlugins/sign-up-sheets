@@ -8,7 +8,7 @@
  * @subpackage  Sign_Up_Sheets
  * @see         https://www.fetchdesigns.com/sign-up-sheets-pro-overriding-templates-in-your-theme/
  * @since       2.2 (plugin version)
- * @version     1.0.0 (template file version)
+ * @version     1.0.1 (template file version)
  */
 
 /** @var array $args */
@@ -44,18 +44,20 @@ $sheet = $args['sheet'];
                value="<?php esc_attr_e($args['initial']['lastname']); ?>"/>
     </p>
 
-    <p>
-        <label for="signup_email" class="signup_email">
-            <?php esc_html_e('E-mail', 'fdsus'); ?>
-            <span class="dls-sus-required-icon">*</span>
-        </label>
-        <input type="email" id="signup_email" class="signup_email" name="signup_email"
-               maxlength="100" required aria-required="true" autocomplete="email"
-               value="<?php esc_attr_e($args['initial']['email']); ?>"/>
-    </p>
+    <?php if ($sheet->showEmail()): ?>
+        <p>
+            <label for="signup_email" class="signup_email">
+                <?php esc_html_e('E-mail', 'fdsus'); ?>
+                <span class="dls-sus-required-icon">*</span>
+            </label>
+            <input type="email" id="signup_email" class="signup_email" name="signup_email"
+                   maxlength="100" required aria-required="true" autocomplete="email"
+                   value="<?php esc_attr_e($args['initial']['email']); ?>"/>
+        </p>
 
-    <?php if (get_option('dls_sus_deactivate_email_validation') !== 'true') : ?>
-        <div id="dls-sus-mailcheck-suggestion"></div>
+        <?php if (get_option('dls_sus_deactivate_email_validation') !== 'true') : ?>
+            <div id="dls-sus-mailcheck-suggestion"></div>
+        <?php endif; ?>
     <?php endif; ?>
 
     <?php if ($sheet->showPhone()): ?>

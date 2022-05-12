@@ -86,6 +86,8 @@ class States
          * @param string $sql
          *
          * @return string
+         *
+         * @api
          * @since 2.2
          */
         return apply_filters('fdsus_states', $states);

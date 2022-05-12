@@ -21,6 +21,9 @@ class SignupCollection extends SignupCollectionParent
     /** @var SignupModel[] */
     public $posts = array();
 
+    /** @var WP_Query */
+    protected $query;
+
     /**
      * Constructor
      *
@@ -45,8 +48,8 @@ class SignupCollection extends SignupCollectionParent
      */
     private function init($args)
     {
-        $query = new WP_Query;
-        $this->posts = $query->query($args);
+        $this->query = new WP_Query;
+        $this->posts = $this->query->query($args);
         $this->convertToCustomObjects();
     }
 
@@ -74,20 +77,64 @@ class SignupCollection extends SignupCollectionParent
      */
     public function getByTask($taskId = 0, $args = array())
     {
-        if (!empty($taskId)) {
-            $defaults = array(
-                'posts_per_page'   => -1,
-                'post_type'        => SignupModel::POST_TYPE,
-                'post_parent'      => $taskId,
-                'post_status'      => 'publish',
-                'suppress_filters' => true,
-                'orderby'          => 'date, ID',
-                'order'            => 'ASC',
-            );
-            $args = wp_parse_args($args, $defaults);
-            $this->init($args);
+        if (empty($taskId)) {
+            return $this->posts;
         }
 
+        $defaults = array(
+            'posts_per_page'   => -1,
+            'post_type'        => SignupModel::POST_TYPE,
+            'post_parent'      => $taskId,
+            'post_status'      => 'publish',
+            'suppress_filters' => true,
+            'orderby'          => 'date, ID',
+            'order'            => 'ASC',
+        );
+        $args = wp_parse_args($args, $defaults);
+        $this->init($args);
+
         return $this->posts;
+    }
+
+    /**
+     * Get by task id
+     *
+     * @param string $email
+     * @param array  $args for get_posts()
+     *
+     * @return SignupModel[]
+     */
+    public function getByEmail($email = '', $args = array())
+    {
+        if (empty($email)) {
+            return $this->posts;
+        }
+
+        $defaults = array(
+            'posts_per_page'   => -1,
+            'post_type'        => SignupModel::POST_TYPE,
+            'post_status'      => 'publish',
+            'suppress_filters' => true,
+            'orderby'          => 'date, ID',
+            'order'            => 'ASC',
+            'meta_query' => array(
+                array(
+                    'key'     => 'dlssus_email',
+                    'value'   => $email
+                ),
+            ),
+        );
+        $args = wp_parse_args($args, $defaults);
+        $this->init($args);
+
+        return $this->posts;
+    }
+
+    /**
+     * @return int
+     */
+    public function getMaxNumPages()
+    {
+        return $this->query->max_num_pages;
     }
 }

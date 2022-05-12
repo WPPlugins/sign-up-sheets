@@ -156,6 +156,7 @@ class Signup extends SignupParent
         // Check if already signed up for task by email address
         if (!$bypassChecks
             && empty($fields['double_signup'])
+            && $sheet->showEmail()
             && $task->isEmailOnTask($fields['signup_email'])
         ) {
             $msg = esc_html__('You have already signed up for this task.  Do you want to sign up again?', 'fdsus') . '
@@ -199,7 +200,7 @@ class Signup extends SignupParent
 
         // Add main signup
         $my_post = array(
-            'post_title'  => $cleanFields['email'],
+            'post_title'  => $sheet->showEmail() ? $cleanFields['email'] : '',
             'post_type'   => self::POST_TYPE,
             'post_status' => 'publish',
             'post_parent' => $taskId,

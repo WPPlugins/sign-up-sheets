@@ -171,6 +171,9 @@ class Migrate extends MigrateParent
                 if (!empty($sheet->fields['optional_address'])) {
                     update_post_meta($newSheetId, Id::PREFIX . '_optional_address', $sheet->fields['optional_address']);
                 }
+                if (!empty($sheet->fields['hide_email'])) {
+                    update_post_meta($newSheetId, Id::PREFIX . '_hide_email', $sheet->fields['hide_email']);
+                }
                 if (!empty($sheet->fields['hide_phone'])) {
                     update_post_meta($newSheetId, Id::PREFIX . '_hide_phone', $sheet->fields['hide_phone']);
                 }
