@@ -277,6 +277,13 @@ class Settings
                     'order' => 40
                 ),
                 array(
+                    'label' => esc_html__('Disable User Auto-populate', 'fdsus'),
+                    'name'  => 'dls_sus_disable_user_autopopulate',
+                    'type'  => 'checkbox',
+                    'note'  => esc_html__('By default, for users that are logged in, their name and email auto-populates on sign-up form when available. This option disables that behavior.', 'fdsus'),
+                    'order' => 45
+                ),
+                array(
                     'label' => esc_html__('Disable Mail Check Validation', 'fdsus'),
                     'name'  => 'dls_sus_deactivate_email_validation',
                     'type'  => 'checkbox',

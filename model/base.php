@@ -18,6 +18,9 @@ class Base
     /** @var array  */
     public $tables = array();
 
+    /** @var WP_Post[] */
+    public $posts = array();
+
     /**
      * Constructor
      *

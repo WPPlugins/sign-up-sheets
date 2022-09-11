@@ -3,8 +3,7 @@ Contributors: fetchdesigns
 Tags: sign up, signup, volunteer, timeslot, PTO, PTA, church, photographer, Non-profit, club, sign-up, signup sheet, sign up sheet
 Requires at least: 5.5
 Tested up to: 6.0
-Stable tag: 2.2.3
-Requires PHP: 5.6
+Stable tag: 2.2.4
 License: GPLv2 or later
 
 An online sign-up sheet manager where your users can sign up for tasks
@@ -12,44 +11,47 @@ An online sign-up sheet manager where your users can sign up for tasks
 
 == Description ==
 
-Quickly and easily setup sign-up sheets on your WordPress site.  Use it for volunteer and timeslot sign-ups, personnel and resource coordination, and more.
+This plugin lets you quickly and easily setup sign-up sheets on your WordPress site.  Use it for volunteer and timeslot sign-ups, personnel and resource coordination, and much more.
 
-=== Features ===
+The free version of Sign-Up Sheets includes the following features:
 
 * Unlimited number of sign-up sheets and sign-up spot
 * Administrator can clear sign-up spots as needed
 * Ability to copy a sheet or a task
 * Confirmation emails on sign-up
 * reCAPTCHA (optional) - NEW as of version 2.2
-* Support for [GDPR and data privacy](https://www.fetchdesigns.com/doc/gdpr-sign-up-sheets-wordpress-plugin/)
-* Export sign-ups to a CSV
-* Support for popular page caching plugins like **W3 Total Cache**, **WP Super Cache**, **WP-Optimize** and **LiteSpeed Cache**.  If you run into issues with another caching plugin, please [report it on the support forum](https://wordpress.org/support/plugin/sign-up-sheets/)
-* And more... [full list of Sign-up Sheets features](https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/)
+* Export sign-up information for a single sheet or all sheets to a CSV
+* And much more... [full list of Sign-up Sheets features](https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/)
 
-=== Pro Features ===
+The Pro version of Sign-Up Sheets includes the following features:
 
-* Create [Custom Fields](https://www.fetchdesigns.com/doc/custom-fields/) on tasks and sign-ups
-* Automatically send **reminder emails** before an event (optional)
-* Customize the confirmation and reminder emails per sheet
-* Assign [categories](https://www.fetchdesigns.com/doc/sheet-categories/) to sheets and filter by category with the [`[sign_up_sheet]` shortcode](https://www.fetchdesigns.com/doc/sign-up-sheet-shortcode/)
+* Ability to create Custom Task fields and Custom Sign-up form fields
+* Automatically sends reminder emails before an event (optional)
+* Allows customization of the confirmation and reminder emails per sheet
+* Assign categories to sheets and filter by category with the [sign_up_sheet] shortcode
 * Spot Locking - Locks and holds a spot for 3 minutes when a user accesses the sign-up form (optional)
 * Compact View to condense tasks with a large number of spots into a single line (optional)
 * Enable sign-up limits per task
-* And more... [full list of Sign-up Sheets features](https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/)
-
-[Upgrade to Pro](https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/)
+* And much more... [full list of Sign-up Sheets features](https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/)
 
 Sign-up Sheets is currently being used by organizations and businesses for non-profit and church volunteer opportunities, schools and PTO/PTA volunteering, club sign-ups, photographer and meeting room timeslot sign-ups, and more.
 
 
 == Installation ==
 
-1. Visit Plugins > Add New
-2. Search for “Sign-up Sheets” by Fetch Designs
-3. Install and Activate "Sign-up Sheets" from your Plugins page
-4. Click on the new menu item “Sign-up Sheets” and create your first sheet
-4. Create a new blank page and add the "Sign-up Sheets" Gutenberg block or the [`[sign_up_sheet]` shortcode](https://www.fetchdesigns.com/doc/sign-up-sheet-shortcode/)
-5. Read the [Sign-up Sheets Documentation](https://www.fetchdesigns.com/docs/) to get started
+1. Download the plugin
+2. From your WordPress Admin panel, click the Plugins Menu
+3. Deactivate and delete any previous versions of Sign-up Sheets including the free version.
+4. Within the Plugins menu, click the "Add New" button
+5. Click the "Upload Plugin" button from the menu at the top
+6. Select the Sign-up Sheets zip file you downloaded and click the "Install Now" button
+7. After installation is complete, click "Activate Plugin"
+
+Manual Install - FTP
+1. Download the plugin and extract the files
+2. Copy the `sign-up-sheets` directory and all its files to your `/wp-content/plugins/` directory
+3. Activate the plugin through the 'Plugins' menu in WordPress
+4. Create a new blank page and add the shortcode [sign_up_sheet]
 
 
 == Frequently Asked Questions ==
@@ -64,15 +66,14 @@ Please read our [GDPR and Sign-up Sheet](https://www.fetchdesigns.com/doc/gdpr-s
 No, you will not lose any information and will retain all of your current sign-up sheets and sign-ups.
 
 = Can I change the "from" address on the confirmation email? =
-Yes, in `Sign-up Sheets > Settings` you can specify any email you want.  It defaults to the email address set in `Settings > General`.
+Yes, in `Settings > Sign-up Sheets` you can specify any email you want.  It defaults to the email address set in `Settings > General`.
 
 = How can I suggest an idea for the plugin? =
-Send an email through our [contact form](https://www.fetchdesigns.com/contact/).  We appreciate any and all feedback, but can't guarantee it will make it into the next version.  If you are in need a modification immediately, we are available for hire.  Please contact us at the link above and we can provide a quote.
+Send us an email through our website at https://www.fetchdesigns.com/contact/  We appreciate any and all feedback, but can't guarantee it will make it into the next version.  If you are in need a modification immediately, we are available for hire.  Please contact us at the link above and we can provide a quote.
 
-= What is the difference between "Custom Task Fields" and "Custom Sign-up Fields (Pro version only) =
+= What is the difference between "Custom Task Fields" and "Custom Sign-up Fields (pro version only) =
 **Custom Task Fields:** (on the Sign-up Sheet) are fields that appear when you create or edit a sheet in the admin on each task that you create. They are for display purposes only on the front-end of the Sign-up Sheet.
 **Custom Sign-up Fields:** (on the Sign-up Form) are fields that users fill out on the front-end on the form they use to sign-up for an open spot
-Learn more about [Sign-up Sheets Custom Fields](https://www.fetchdesigns.com/doc/custom-fields/)
 
 = How do I display sheets from only 1 specific category (Pro version only) =
 To filter by category, you can include the category id # in the shortcode to determine which category will display on that page.   As an example, the following shortcode would show all sheets associated with category #5... `[sign_up_sheet category_id="5"]`
@@ -81,9 +82,7 @@ To filter by category, you can include the category id # in the shortcode to det
 When you have the "reminder" setting turned on in `Settings > Sign-up Sheets`, a WordPress event will be triggered to check for reminders needing to be sent out.  This happens when someone visits your site, but no more than once per hour.  You can set how many days prior to the event you would like reminders to go out.
 
 = How do I change the sheet list heading? =
-The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can add the option `list_title` to your shortcode (example: `[sign_up_sheet list_title=""]`).
-
-If you are using the Pro version and filtering by a specific category, you can also have this default to the name of the category by adding the option `list_title_is_category` (example: `[sign_up_sheet category_id=4 list_title_is_category=true]`).
+The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can add the option `list_title` to your shortcode (example: `[sign_up_sheet list_title=""]`).  If you are using the Pro version and filtering by a specific category, you can also have this default to the name of the category by adding the option `list_title_is_category` (example: `[sign_up_sheet category_id=4 list_title_is_category=true]`).
 
 = What dynamic variables can I use in my confirmation email? (Pro version only) =
 {site_name}
@@ -105,6 +104,13 @@ If you are using the Pro version and filtering by a specific category, you can a
 
 
 == Upgrade Notice ==
+
+= 2.2.4 =
+* Added option to disable the logged-in user auto-populate of name and email on the sign-up form
+* Fixed conflict on the_title filter to prevent errors if other plugins/themes do not include the required ID argument
+* Fixed notices from appearing when submitting sign-up form when get_the_excerpt is used prior
+* Fixed missing right arrow in Safari after "View & sign-up" on sheet listing
+* Fixed sign-up form from failing if only mail sending errors out after sign-up is successful
 
 = 2.2.3 =
 * Added privacy improvements to integrate sign-ups with the WP Export and Erase Personal Data functionality
@@ -155,9 +161,15 @@ If you are using the Pro version and filtering by a specific category, you can a
 * Updated required field error messaging to list field names that are missing to make it more clear
 * Updated to require a minimum of WordPress 5.5+
 
-[Get full Sign-up Sheets changelog](https://wordpress.org/plugins/sign-up-sheets/#developers)
 
 == Changelog ==
+
+= 2.2.4 =
+* Added option to disable the logged-in user auto-populate of name and email on the sign-up form
+* Fixed conflict on the_title filter to prevent errors if other plugins/themes do not include the required ID argument
+* Fixed notices from appearing when submitting sign-up form when get_the_excerpt is used prior
+* Fixed missing right arrow in Safari after "View & sign-up" on sheet listing
+* Fixed sign-up form from failing if only mail sending errors out after sign-up is successful
 
 = 2.2.3 =
 * Added privacy improvements to integrate sign-ups with the WP Export and Erase Personal Data functionality

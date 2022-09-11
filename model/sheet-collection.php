@@ -78,12 +78,15 @@ class SheetCollection extends SheetCollectionParent
     }
 
     /**
-     * Convert standard WP_Post to Sheet objects
+     * Convert standard WP_Post to custom object
      */
     public function convertToCustomObjects()
     {
+        /**
+         * @var int     $key
+         * @var WP_Post $post
+         */
         foreach ($this->posts as $key => $post) {
-            /** @var WP_Post $post */
             $this->posts[$key] = new SheetModel($post);
         }
     }

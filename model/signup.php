@@ -44,9 +44,19 @@ class Signup extends SignupParent
     /** @var WP_Post */
     protected $_data;
 
+    /** @var TaskModel */
+    protected $task;
+
+    /** @var string  */
     private static $defaultBaseSlug = 'signup';
+
+    /** @var string */
     const POST_TYPE = 'dlssus_signup';
+
+    /** @var string */
     const NAME_PLURAL = 'Sign-ups';
+
+    /** @var string  */
     const NAME_SINGULAR = 'Sign-up';
 
     /**

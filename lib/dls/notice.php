@@ -7,6 +7,9 @@
  * Notice::add('error', 'My error message'); // add a notice
  *
  * == Changelog ==
+ * = 1.0.5 =
+ * * Added fix for preventing output while getting the excerpt
+ *
  * = 1.0.4 =
  * * Added fix for block themes like Twenty Twenty-Two which output the content before wp_head.  Instead of only setting enableOutput=true at the end of the head, it now disables at the beginning of wp_head and enables at the end to prevent plugins like Yoast (which output content in th head) from displaying the notice.
  *
@@ -14,7 +17,7 @@
  * * Added fix for Yoast the_content in the head issue and Gravity Forms admin page error
  * * Added inline SVG icons
  *
- * @version 1.0.4
+ * @version 1.0.5
  */
 
 namespace FDSUS\Lib\Dls;
@@ -27,7 +30,7 @@ class Notice
      * Default is 1 (recommended due to the_content() being called more than once with Yoast, etc)
      *
      * @var int
-     * @since 1.0.3
+     * @since 1.0.2
      */
     private static $outputLimit = 1;
 
@@ -36,9 +39,17 @@ class Notice
      * Created to prevent output until we are ready in case plugins like Yoast process the_content early
      *
      * @var bool
-     * @since 1.0.3
+     * @since 1.0.2
      */
     private static $enableOutput = true;
+
+    /**
+     * Enable/Disable output
+     *
+     * @var bool
+     * @since 1.0.5
+     */
+    private static $outputWasEnabledAtExcerptStart = false;
 
     private static $prefix = 'dlsntc';
     private static $instance = null;
@@ -64,6 +75,11 @@ class Notice
         // Prevent output in the head (plugins like Yoast may output content in the head)
         add_action('wp_head', array(__CLASS__, 'disableOutput'), 0, 0);
         add_action('wp_head', array(__CLASS__, 'enableOutput'), 99999, 0);
+
+        // Prevent output when getting the excerpt
+        add_action('get_the_excerpt', array(__CLASS__, 'maybeDisableOutputInExcerpt'), 0, 0);
+        add_action('get_the_excerpt', array(__CLASS__, 'maybeEnableOutputInExcerpt'), 99999, 0);
+
 
         if (is_admin()) {
             self::$enableOutput = true;
@@ -209,6 +225,30 @@ class Notice
     public static function enableOutput()
     {
         self::$enableOutput = true;
+    }
+
+    /**
+     * Maybe disable output when getting the excerpt
+     *
+     * @since 1.0.4
+     */
+    public static function maybeDisableOutputInExcerpt()
+    {
+        self::$outputWasEnabledAtExcerptStart = self::$enableOutput;
+        self::$enableOutput = false;
+    }
+
+    /**
+     * Maybe enable output when getting the excerpt
+     *
+     * @since 1.0.3
+     */
+    public static function maybeEnableOutputInExcerpt()
+    {
+        if (self::$outputWasEnabledAtExcerptStart) {
+            self::$enableOutput = true;
+            self::$outputWasEnabledAtExcerptStart = false;
+        }
     }
 
     /**

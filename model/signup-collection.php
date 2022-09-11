@@ -18,7 +18,7 @@ if (Id::isPro()) {
 
 class SignupCollection extends SignupCollectionParent
 {
-    /** @var SignupModel[] */
+    /** @var WP_POST[]|SignupModel[] */
     public $posts = array();
 
     /** @var WP_Query */
@@ -51,20 +51,6 @@ class SignupCollection extends SignupCollectionParent
         $this->query = new WP_Query;
         $this->posts = $this->query->query($args);
         $this->convertToCustomObjects();
-    }
-
-    /**
-     * Convert standard WP_Post to Signup objects
-     */
-    private function convertToCustomObjects()
-    {
-        /**
-         * @var int $key
-         * @var WP_Post $post
-         */
-        foreach ($this->posts as $key => $post) {
-            $this->posts[$key] = new SignupModel($post);
-        }
     }
 
     /**
@@ -136,5 +122,19 @@ class SignupCollection extends SignupCollectionParent
     public function getMaxNumPages()
     {
         return $this->query->max_num_pages;
+    }
+
+    /**
+     * Convert standard WP_Post to custom object
+     */
+    public function convertToCustomObjects()
+    {
+        /**
+         * @var int     $key
+         * @var WP_Post $post
+         */
+        foreach ($this->posts as $key => $post) {
+            $this->posts[$key] = new SignupModel($post);
+        }
     }
 }

@@ -7,6 +7,7 @@ namespace FDSUS\Model;
 
 use FDSUS\Model\Task as TaskModel;
 use WP_Query;
+use WP_Post;
 
 class TaskCollection extends Base
 {
@@ -77,10 +78,14 @@ class TaskCollection extends Base
     }
 
     /**
-     * Convert standard WP_Post to Task objects
+     * Convert standard WP_Post to custom objects
      */
     public function convertToCustomObjects()
     {
+        /**
+         * @var int     $key
+         * @var WP_Post $post
+         */
         foreach ($this->posts as $key => $post) {
             $this->posts[$key] = new TaskModel($post);
         }

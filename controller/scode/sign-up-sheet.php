@@ -121,7 +121,7 @@ class SignUpSheet extends Base
                 $this->locateTemplate('fdsus/sheet-none.php', true, false);
                 return ob_get_clean();
             }
-            $post = is_a($sheet, 'FDSUS\Model\Sheet') ? $sheet->get_data() : $sheet;
+            $post = is_a($sheet, 'FDSUS\Model\Sheet') ? $sheet->getData() : $sheet;
             setup_postdata($post);
 
             $this->locateTemplate('fdsus/sheet.php', true, false, $args);

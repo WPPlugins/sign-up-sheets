@@ -61,12 +61,12 @@ class PostTypeBase extends Base
     /**
      * Modify the title
      *
-     * @param $title
-     * @param $id
+     * @param string $title The post title.
+     * @param int    $id    The post ID - set as optional to prevent issues with plugins that don't include this normally required paramater
      *
      * @return string
      */
-    public function modifyTheTitle($title, $id)
+    public function modifyTheTitle($title, $id = 0)
     {
         if (get_post_type($id) !== $this->postType) {
             return $title;

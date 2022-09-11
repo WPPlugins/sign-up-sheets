@@ -214,16 +214,18 @@ class SignUpForm extends Base
         $initial = apply_filters('fdsus_initial_signup_form_values', $initial, $sheet, $task);
 
         // If not set, but logged in, pull from user
-        $currentUser = wp_get_current_user();
-        if (($currentUser instanceof WP_User)) {
-            if (empty($initial['firstname'])) {
-                $initial['firstname'] = $currentUser->user_firstname;
-            }
-            if (empty($initial['lastname'])) {
-                $initial['lastname'] = $currentUser->user_lastname;
-            }
-            if (empty($initial['email'])) {
-                $initial['email'] = $currentUser->user_email;
+        if (!Settings::isUserAutopopulateDisabled()) {
+            $currentUser = wp_get_current_user();
+            if (($currentUser instanceof WP_User)) {
+                if (empty($initial['firstname'])) {
+                    $initial['firstname'] = $currentUser->user_firstname;
+                }
+                if (empty($initial['lastname'])) {
+                    $initial['lastname'] = $currentUser->user_lastname;
+                }
+                if (empty($initial['email'])) {
+                    $initial['email'] = $currentUser->user_email;
+                }
             }
         }
 

@@ -119,6 +119,16 @@ class Settings extends SettingsParent
     }
 
     /**
+     * Is user auto-populate disabled?
+     *
+     * @return bool
+     */
+    public static function isUserAutopopulateDisabled()
+    {
+        return get_option('dls_sus_disable_user_autopopulate') === 'true';
+    }
+
+    /**
      * Is spam honeypot disabled?
      *
      * @return bool

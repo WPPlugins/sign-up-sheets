@@ -41,13 +41,28 @@ use WP_Query;
 class SheetBase extends Base
 {
 
+    /** @var \FDSUS\Model\Data  */
     public $data;
+
+    /** @var array|bool|WP_Post|null  */
     protected $_data;
+
+    /** @var array  */
     public $custom_fields = array();
+
+    /** @var array  */
     public $categories = array();
+
+    /** @var string  */
     private static $defaultBaseSlug = 'sheet';
+
+    /** @var string */
     const POST_TYPE = 'dlssus_sheet';
+
+    /** @var string  */
     const NAME_PLURAL = 'Sign-up Sheets';
+
+    /** @var string */
     const NAME_SINGULAR = 'Sign-up Sheet';
 
     /**
@@ -246,7 +261,7 @@ class SheetBase extends Base
     public function copy()
     {
         $postsAdded = array();
-        $sheetArray = $this->objectToArray($this->get_data());
+        $sheetArray = $this->objectToArray($this->getData());
         $this->cleanBeforeCopy($sheetArray);
         $sheetArray['post_title'] .= esc_html__(' (Copy)', 'fdsus');
 
@@ -335,11 +350,11 @@ class SheetBase extends Base
     }
 
     /**
-     * Get data
+     * Get WP_Post
      *
      * @return array|bool|int|WP_Post|null
      */
-    public function get_data()
+    public function getData()
     {
         return $this->_data;
     }

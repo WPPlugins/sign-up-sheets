@@ -6,23 +6,19 @@
 namespace FDSUS\Controller;
 
 use FDSUS\Id;
-use FDSUS\Model\Data;
 use FDSUS\Model\Settings;
 use FDSUS\Model\Sheet as SheetModel;
 use FDSUS\Model\Task as TaskModel;
 use FDSUS\Model\Signup as SignupModel;
-use FDSUS\Lib\Exception;
+use WP_Error;
 
 class Mail
 {
 
-    private $data;
     public $plain_blogname;
 
     public function __construct()
     {
-        $this->data = new Data();
-
         // The blogname option is escaped with esc_html on the way into the database in sanitize_option
         // we want to reverse this for the plain text arena of emails.
         $this->plain_blogname = wp_specialchars_decode(get_option('blogname'), ENT_QUOTES);
@@ -39,8 +35,7 @@ class Mail
      * @param string         $message
      * @param string         $subject
      *
-     * @return bool
-     * @throws Exception
+     * @return bool|WP_Error
      */
     public function send($to, $sheet, $task, $signup, $type = 'signup', $message = '', $subject = '')
     {
@@ -130,8 +125,11 @@ class Mail
             global $phpmailer;
             if (!isset($ts_mail_errors)) $ts_mail_errors = array();
             if (isset($phpmailer)) $ts_mail_errors[] = $phpmailer->ErrorInfo;
-            throw new Exception(esc_html__('Error sending email.', 'fdsus')
-                . (Settings::isDetailedErrors() ? '.. '.implode(' --- ', $ts_mail_errors) : ''));
+            return new WP_Error(
+                'fdsus_mail_send',
+                esc_html__('Error sending email.', 'fdsus')
+                . (Settings::isDetailedErrors() ? '.. ' . implode(' --- ', $ts_mail_errors) : '')
+            );
         }
 
         /**
