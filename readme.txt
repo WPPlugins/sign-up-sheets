@@ -2,8 +2,8 @@
 Contributors: fetchdesigns
 Tags: sign up, signup, volunteer, timeslot, PTO, PTA, church, photographer, Non-profit, club, sign-up, signup sheet, sign up sheet
 Requires at least: 5.5
-Tested up to: 6.0
-Stable tag: 2.2.4
+Tested up to: 6.1
+Stable tag: 2.2.5
 License: GPLv2 or later
 
 An online sign-up sheet manager where your users can sign up for tasks
@@ -34,7 +34,7 @@ The Pro version of Sign-Up Sheets includes the following features:
 * Enable sign-up limits per task
 * And much more... [full list of Sign-up Sheets features](https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/)
 
-Sign-up Sheets is currently being used by organizations and businesses for non-profit and church volunteer opportunities, schools and PTO/PTA volunteering, club sign-ups, photographer and meeting room timeslot sign-ups, and more.
+Sign-up Sheets is currently being used by organizations and businesses for non-profit and church volunteer opportunities, schools and PTO/PTA volunteering, club sign-ups, photographer and meeting room timeslot sign-ups, and more.  It's a great alternative to monthly paid services like SignUpGenius and allows you to control your own sign-ups right on your WordPress site.
 
 
 == Installation ==
@@ -105,6 +105,9 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 
 == Upgrade Notice ==
 
+= 2.2.5 =
+* Fixed issue preventing excerpts from displaying
+
 = 2.2.4 =
 * Added option to disable the logged-in user auto-populate of name and email on the sign-up form
 * Fixed conflict on the_title filter to prevent errors if other plugins/themes do not include the required ID argument
@@ -163,6 +166,9 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 
 
 == Changelog ==
+
+= 2.2.5 =
+* Fixed issue preventing excerpts from displaying
 
 = 2.2.4 =
 * Added option to disable the logged-in user auto-populate of name and email on the sign-up form

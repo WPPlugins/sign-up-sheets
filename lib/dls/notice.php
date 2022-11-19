@@ -7,6 +7,9 @@
  * Notice::add('error', 'My error message'); // add a notice
  *
  * == Changelog ==
+ * = 1.0.6 =
+ * * Fixed issue preventing excerpts from displaying
+ *
  * = 1.0.5 =
  * * Added fix for preventing output while getting the excerpt
  *
@@ -17,10 +20,12 @@
  * * Added fix for Yoast the_content in the head issue and Gravity Forms admin page error
  * * Added inline SVG icons
  *
- * @version 1.0.5
+ * @version 1.0.6
  */
 
 namespace FDSUS\Lib\Dls;
+
+use WP_Post;
 
 class Notice
 {
@@ -77,9 +82,8 @@ class Notice
         add_action('wp_head', array(__CLASS__, 'enableOutput'), 99999, 0);
 
         // Prevent output when getting the excerpt
-        add_action('get_the_excerpt', array(__CLASS__, 'maybeDisableOutputInExcerpt'), 0, 0);
-        add_action('get_the_excerpt', array(__CLASS__, 'maybeEnableOutputInExcerpt'), 99999, 0);
-
+        add_action('get_the_excerpt', array(__CLASS__, 'maybeDisableOutputInExcerpt'), 0, 2);
+        add_action('get_the_excerpt', array(__CLASS__, 'maybeEnableOutputInExcerpt'), 99999, 2);
 
         if (is_admin()) {
             self::$enableOutput = true;
@@ -230,25 +234,37 @@ class Notice
     /**
      * Maybe disable output when getting the excerpt
      *
+     * @param string  $postExcerpt The post excerpt.
+     * @param WP_Post $post        Post object.
+     *
+     * @return string
      * @since 1.0.4
      */
-    public static function maybeDisableOutputInExcerpt()
+    public static function maybeDisableOutputInExcerpt($postExcerpt, $post)
     {
         self::$outputWasEnabledAtExcerptStart = self::$enableOutput;
         self::$enableOutput = false;
+
+        return $postExcerpt;
     }
 
     /**
      * Maybe enable output when getting the excerpt
      *
+     * @param string  $postExcerpt The post excerpt.
+     * @param WP_Post $post         Post object.
+     *
+     * @return string
      * @since 1.0.3
      */
-    public static function maybeEnableOutputInExcerpt()
+    public static function maybeEnableOutputInExcerpt($postExcerpt, $post)
     {
         if (self::$outputWasEnabledAtExcerptStart) {
             self::$enableOutput = true;
             self::$outputWasEnabledAtExcerptStart = false;
         }
+
+        return $postExcerpt;
     }
 
     /**
