@@ -220,7 +220,7 @@ class Settings
                     'label'   => esc_html__('Custom Task Fields', 'fdsus'),
                     'name'    => 'dls_sus_custom_task_fields',
                     'type'    => 'repeater',
-                    'note'    => 'To add more fields, save this page and a new blank row will appear.<br />* Options are for checkbox, radio and dropdown fields.  Put multiple values on new lines.<br /><br /><strong>NOTE: Custom Task Fields are for display only on the frontend. To add custom fields that your users fill out, use the Custom Sign-up Fields in the "Sign-up Form" section below.</strong>',
+                    'note'    => 'To add more fields, save this page and a new blank row will appear.<br />* Options are for checkbox, radio and dropdown fields.  Put multiple values on new lines.<br /><br /><strong>NOTE: Custom Task Fields are for display only on the frontend. To add custom fields that your users fill out, use the Custom Sign-up Fields in the "Sign-up Form" section below.</strong>', // TODO translate
                     'options' => array(
                         array('label' => 'Name', 'name' => 'name', 'type' => 'text'),
                         array('label' => 'Slug', 'name' => 'slug', 'type' => 'text'),
@@ -302,7 +302,7 @@ class Settings
                     'label'   => esc_html__('Custom Sign-up Fields', 'fdsus'),
                     'name'    => 'dls_sus_custom_fields',
                     'type'    => 'repeater',
-                    'note'    => 'To add more fields, save this page and a new blank row will appear.<br />* Options are for checkbox, radio and dropdown fields.  Put multiple values on new lines.',
+                    'note'    => 'To add more fields, save this page and a new blank row will appear.<br />* Options are for checkbox, radio and dropdown fields.  Put multiple values on new lines.', // TODO translate
                     'options' => array(
                         array('label' => 'Name', 'name' => 'name', 'type' => 'text'),
                         array('label' => 'Slug', 'name' => 'slug', 'type' => 'text'),
@@ -472,7 +472,8 @@ class Settings
                     'label' => esc_html__('Subject', 'fdsus'),
                     'name'  => 'dls_sus_reminder_email_subject',
                     'type'  => 'text',
-                    'note'  => 'If blank, defaults to... "' . esc_html(SettingsModel::$defaultMailSubjects['reminder']) . '"',
+                    /* translators: %s is replaced with the default subject */
+                    'note' => esc_html(sprintf(__('If blank, defaults to... "%s"', 'fdsus'), SettingsModel::$defaultMailSubjects['reminder'])),
                     'pro' => true
                 ),
                 array(
@@ -530,7 +531,8 @@ class Settings
                     'label' => esc_html__('Subject', 'fdsus'),
                     'name'  => 'dls_sus_status_email_subject',
                     'type'  => 'text',
-                    'note'  => 'If blank, defaults to... "' . esc_html(SettingsModel::$defaultMailSubjects['status']) . '"',
+                    /* translators: %s is replaced with the default subject */
+                    'note'  => esc_html(sprintf(__('If blank, defaults to... "%s"', 'fdsus'), SettingsModel::$defaultMailSubjects['status'])),
                     'pro'   => true
                 ),
                 array(
@@ -654,8 +656,8 @@ class Settings
                 ?>
                 <hr />
                 <p class="submit">
-                    <input type="hidden" name="<?php esc_attr_e($this->hiddenFieldName); ?>" value="<?php esc_attr_e($this->hiddenFieldValue) ?>">
-                    <input type="submit" name="Submit" class="button-primary" value="<?php esc_attr_e(__('Save Changes', 'fdsus')); ?>" />
+                    <input type="hidden" name="<?php echo esc_attr($this->hiddenFieldName); ?>" value="<?php echo esc_attr($this->hiddenFieldValue) ?>">
+                    <input type="submit" name="Submit" class="button-primary" value="<?php esc_attr_e('Save Changes', 'fdsus'); ?>" />
                 </p>
 
             </form>

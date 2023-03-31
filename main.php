@@ -9,7 +9,6 @@ use FDSUS\Lib\Dls\Notice;
 use FDSUS\Model\Settings;
 use wpdb;
 use FDSUS\Id as Id;
-use FDSUS\Lib\Dls\Session;
 use FDSUS\Model\Data;
 use FDSUS\Model\Sheet as SheetModel;
 use FDSUS\Model\DbUpdate;
@@ -89,9 +88,6 @@ if (!class_exists('\FDSUS\Main')):
             add_action('wp_enqueue_scripts', array(&$this, 'add_css_and_js_to_frontend'));
             add_action('init', array(&$this, 'setDefaultOptions'), 0);
             add_action('init', array(&$this, 'flushIfNeeded'), 0);
-            add_action('init', array(&$this, 'start_session'));
-            add_action('wp_logout', array(&$this, 'end_session'));
-            add_action('wp_login', array(&$this, 'end_session'));
             add_action('admin_init', array(&$this, 'dupPluginVersionCheck'));
 
             add_filter('rewrite_rules_array', array(&$this, 'add_rewrite_rules'));
@@ -124,22 +120,6 @@ if (!class_exists('\FDSUS\Main')):
              * Action that runs during setDefaultOptions()
              */
             do_action('fdsus_set_default_options');
-        }
-
-        /**
-         *  Start session
-         */
-        function start_session()
-        {
-            Session::start();
-        }
-
-        /**
-         *  Cleanup session
-         */
-        function end_session()
-        {
-            Session::kill();
         }
 
         /**

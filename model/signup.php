@@ -53,12 +53,6 @@ class Signup extends SignupParent
     /** @var string */
     const POST_TYPE = 'dlssus_signup';
 
-    /** @var string */
-    const NAME_PLURAL = 'Sign-ups';
-
-    /** @var string  */
-    const NAME_SINGULAR = 'Sign-up';
-
     /**
      * Constructor
      *
@@ -91,6 +85,18 @@ class Signup extends SignupParent
     public static function getBaseSlug()
     {
         return self::$defaultBaseSlug;
+    }
+
+    /**
+     * Get name (plural or singular)
+     *
+     * @param bool $singular to retrieve singular rather than plural
+     *
+     * @return string
+     */
+    public static function getName($singular = false)
+    {
+        return $singular ? __('Sign-up', 'fdsus') : __('Sign-ups', 'fdsus');
     }
 
     /**

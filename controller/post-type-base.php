@@ -81,26 +81,28 @@ class PostTypeBase extends Base
      *
      * @param string $singular
      * @param string $plural
-     * @param string $domain for translations
      *
      * @return array
      */
-    protected function getPostTypeLabels($singular, $plural, $domain)
+    protected function getPostTypeLabels($singular, $plural)
     {
         return array(
-            'name'               => _x($plural, $domain),
-            'singular_name'      => _x($singular, $domain),
-            'all_items'          => _x('All ' . $plural, $domain),
-            'add_new'            => _x('Add New', $domain),
-            'add_new_item'       => _x('Add New ' . $singular, $domain),
-            'edit_item'          => _x('Edit ' . $singular, $domain),
-            'new_item'           => _x('New ' . $singular, $domain),
-            'view_item'          => _x('View ' . $singular, $domain),
-            'search_items'       => _x('Search ' . $plural, $domain),
-            'not_found'          => _x('No ' . $plural . ' found', $domain),
-            'not_found_in_trash' => _x('No ' . $plural . ' found in Trash', $domain),
-            'parent_item_colon'  => _x('Parent ' . $singular . ' Record:', $domain),
-            'menu_name'          => _x($plural, $domain),
+            'name'               => $plural,
+            'singular_name'      => $singular,
+            'all_items'          => __('All', 'fdsus') . ' '  . $plural,
+            'add_new'            => __('Add New', 'fdsus'),
+            'add_new_item'       => __('Add New', 'fdsus') . ' ' . $singular,
+            'edit_item'          => __('Edit', 'fdsus') . ' ' . $singular,
+            'new_item'           => __('New', 'fdsus') . ' ' . $singular,
+            'view_item'          => __('View', 'fdsus') . ' ' . $singular,
+            'search_items'       => __('Search', 'fdsus') . ' ' . $plural,
+            /* translators: %s is replaced with the plural post type name */
+            'not_found'          => sprintf(__('No %s found', 'fdsus'), $plural),
+            /* translators: %s is replaced with the plural post type name */
+            'not_found_in_trash' => sprintf(__('No %s found in Trash', 'fdsus'), $plural),
+            /* translators: %s is replaced with the singluar post type name */
+            'parent_item_colon'  => sprintf(__('Parent %s Record:', 'fdsus'), $singular),
+            'menu_name'          => $plural,
         );
     }
 

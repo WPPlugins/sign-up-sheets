@@ -29,15 +29,12 @@ class Dashboard
             if (!post_type_exists($type)) {
                 continue;
             }
-            $num_posts = wp_count_posts($type);
-            if ($num_posts) {
-                $published = intval($num_posts->publish);
+            $numPosts = wp_count_posts($type);
+            if ($numPosts) {
+                $published = intval($numPosts->publish);
                 $postType = get_post_type_object($type);
-                $text = _n(
-                    '%s ' . $postType->labels->singular_name, '%s ' . $postType->labels->name, $published,
-                    'your_textdomain'
-                );
-                $text = sprintf($text, number_format_i18n($published));
+                $label = $published === 1 ? $postType->labels->singular_name : $postType->labels->name;
+                $text = sprintf('%s %s', number_format_i18n($published), $label);
                 if (current_user_can($postType->cap->edit_posts)) {
                     $output = '<a href="edit.php?post_type=' . esc_attr($postType->name) . '">' . esc_html($text) . '</a>';
                 } else {

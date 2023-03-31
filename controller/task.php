@@ -5,7 +5,6 @@
 
 namespace FDSUS\Controller;
 
-use FDSUS\Id;
 use FDSUS\Model\Task as TaskModel;
 
 class Task extends PostTypeBase
@@ -25,9 +24,7 @@ class Task extends PostTypeBase
     public function addPostType()
     {
         $args = array(
-            'labels' => $this->getPostTypeLabels(
-                TaskModel::NAME_SINGULAR, TaskModel::NAME_PLURAL, Id::PREFIX
-            ),
+            'labels' => $this->getPostTypeLabels(TaskModel::getName(true), TaskModel::getName()),
             'hierarchical'        => false,
             'supports'            => array(
                 'title',

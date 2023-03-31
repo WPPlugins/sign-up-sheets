@@ -18,7 +18,7 @@
 
 <?php if ($args['show_backlink']): ?>
     <p class="dls-sus-backlink">
-        <a href="<?php esc_attr_e(remove_query_arg(array('sheet_id', 'task_id'), $_SERVER['REQUEST_URI'])); ?>">
+        <a href="<?php echo esc_attr(remove_query_arg(array('sheet_id', 'task_id'), $_SERVER['REQUEST_URI'])); ?>">
             <?php esc_attr_e('&laquo; View all', 'fdsus'); ?>
         </a>
     </p>

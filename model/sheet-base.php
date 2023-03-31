@@ -59,12 +59,6 @@ class SheetBase extends Base
     /** @var string */
     const POST_TYPE = 'dlssus_sheet';
 
-    /** @var string  */
-    const NAME_PLURAL = 'Sign-up Sheets';
-
-    /** @var string */
-    const NAME_SINGULAR = 'Sign-up Sheet';
-
     /**
      * Constructor
      *
@@ -194,6 +188,18 @@ class SheetBase extends Base
     public static function getBaseSlug()
     {
         return ($value = get_option('dls_sus_sheet_slug')) ? $value : self::$defaultBaseSlug;
+    }
+
+    /**
+     * Get name (plural or singular)
+     *
+     * @param bool $singular to retrieve singular rather than plural
+     *
+     * @return string
+     */
+    public static function getName($singular = false)
+    {
+        return $singular ? __('Sign-up Sheet', 'fdsus') : __('Sign-up Sheets', 'fdsus');
     }
 
     /**

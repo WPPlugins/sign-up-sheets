@@ -2,21 +2,22 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sign-up Sheets 2.2.5\n"
+"Project-Id-Version: Sign-up Sheets 2.2.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sign-up-sheets\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-09-24T01:14:07+00:00\n"
+"POT-Creation-Date: 2022-11-20T02:09:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: fdsus\n"
 
 #. Plugin Name of the plugin
 #: controller/admin/help.php:66
-#: controller/admin/settings.php:640
+#: controller/admin/settings.php:642
+#: model/sheet-base.php:202
 msgid "Sign-up Sheets"
 msgstr ""
 
@@ -59,8 +60,8 @@ msgstr ""
 
 #: controller/admin.php:156
 #: controller/admin/manage-signups.php:52
-#: controller/admin/settings.php:634
-#: controller/admin/settings.php:708
+#: controller/admin/settings.php:636
+#: controller/admin/settings.php:710
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
@@ -105,7 +106,7 @@ msgstr ""
 
 #: controller/admin.php:399
 #: controller/admin/settings.php:69
-#: controller/admin/settings.php:642
+#: controller/admin/settings.php:644
 msgid "Settings"
 msgstr ""
 
@@ -168,7 +169,7 @@ msgstr ""
 
 #: controller/admin/export.php:307
 #: controller/privacy.php:23
-#: controller/scode/sign-up-form.php:322
+#: controller/scode/sign-up-form.php:330
 #: controller/task-table.php:189
 #: theme-files/fdsus/sign-up-form.php:81
 msgid "Address"
@@ -227,6 +228,7 @@ msgstr ""
 
 #: controller/admin/manage-signups.php:91
 #: controller/mail.php:174
+#: controller/sheet.php:340
 #: model/meta-boxes.php:42
 #: theme-files/fdsus/sheet-list.php:35
 msgid "Date"
@@ -239,6 +241,7 @@ msgstr ""
 
 #: controller/admin/manage-signups.php:100
 #: controller/privacy.php:96
+#: model/signup.php:99
 msgid "Sign-ups"
 msgstr ""
 
@@ -264,10 +267,12 @@ msgid "Sign-up Sheets Settings"
 msgstr ""
 
 #: controller/admin/settings.php:108
+#: controller/post-type-base.php:92
 msgid "All"
 msgstr ""
 
 #: controller/admin/settings.php:133
+#: model/sheet-base.php:202
 msgid "Sign-up Sheet"
 msgstr ""
 
@@ -459,82 +464,84 @@ msgstr ""
 
 #: controller/admin/settings.php:349
 #: controller/admin/settings.php:472
-#: controller/admin/settings.php:530
+#: controller/admin/settings.php:531
 msgid "Subject"
 msgstr ""
 
 #. translators: %s is replaced with the default subject
 #: controller/admin/settings.php:353
+#: controller/admin/settings.php:476
+#: controller/admin/settings.php:535
 msgid "If blank, defaults to... \"%s\""
 msgstr ""
 
 #: controller/admin/settings.php:357
-#: controller/admin/settings.php:479
-#: controller/admin/settings.php:537
+#: controller/admin/settings.php:480
+#: controller/admin/settings.php:539
 msgid "From E-mail Address"
 msgstr ""
 
 #: controller/admin/settings.php:360
-#: controller/admin/settings.php:482
-#: controller/admin/settings.php:540
+#: controller/admin/settings.php:483
+#: controller/admin/settings.php:542
 msgid "If blank, defaults to WordPress email on file under Settings > General"
 msgstr ""
 
 #: controller/admin/settings.php:364
-#: controller/admin/settings.php:486
+#: controller/admin/settings.php:487
 msgid "BCC"
 msgstr ""
 
 #: controller/admin/settings.php:367
-#: controller/admin/settings.php:489
+#: controller/admin/settings.php:490
 msgid "Comma separate for multiple email addresses"
 msgstr ""
 
 #: controller/admin/settings.php:372
 #: controller/admin/settings.php:405
-#: controller/admin/settings.php:493
+#: controller/admin/settings.php:494
 msgid "Message"
 msgstr ""
 
 #: controller/admin/settings.php:384
 #: controller/admin/settings.php:416
-#: controller/admin/settings.php:504
+#: controller/admin/settings.php:505
 msgid "Variables that can be used in template..."
 msgstr ""
 
 #: controller/admin/settings.php:385
 #: controller/admin/settings.php:417
-#: controller/admin/settings.php:505
+#: controller/admin/settings.php:506
 msgid "Multi-line list of sign-up details such as date, sheet title, task title"
 msgstr ""
 
 #: controller/admin/settings.php:386
 #: controller/admin/settings.php:418
-#: controller/admin/settings.php:506
+#: controller/admin/settings.php:507
 msgid "First name of user that signed up"
 msgstr ""
 
 #: controller/admin/settings.php:387
 #: controller/admin/settings.php:419
-#: controller/admin/settings.php:507
+#: controller/admin/settings.php:508
 msgid "Last name of user that signed up"
 msgstr ""
 
 #: controller/admin/settings.php:388
 #: controller/admin/settings.php:420
-#: controller/admin/settings.php:508
+#: controller/admin/settings.php:509
 msgid "Email of user that signed up"
 msgstr ""
 
 #: controller/admin/settings.php:389
 #: controller/admin/settings.php:421
-#: controller/admin/settings.php:509
+#: controller/admin/settings.php:510
 msgid "Name of site as defined in Settings > General > Site Title"
 msgstr ""
 
 #: controller/admin/settings.php:390
 #: controller/admin/settings.php:422
-#: controller/admin/settings.php:510
+#: controller/admin/settings.php:511
 msgid "URL of site"
 msgstr ""
 
@@ -598,55 +605,55 @@ msgstr ""
 msgid "This field is required."
 msgstr ""
 
-#: controller/admin/settings.php:519
+#: controller/admin/settings.php:520
 msgid "Status E-mail"
 msgstr ""
 
-#: controller/admin/settings.php:523
+#: controller/admin/settings.php:524
 msgid "Enable Status E-mail"
 msgstr ""
 
-#: controller/admin/settings.php:526
+#: controller/admin/settings.php:527
 msgid "Shows all signups for a sheet.  Sent when a user adds or removes a signup from the frontend."
 msgstr ""
 
-#: controller/admin/settings.php:544
+#: controller/admin/settings.php:546
 msgid "Send to main admin emails"
 msgstr ""
 
-#: controller/admin/settings.php:547
+#: controller/admin/settings.php:549
 msgid "E-mail address specified under Settings > General"
 msgstr ""
 
-#: controller/admin/settings.php:551
+#: controller/admin/settings.php:553
 msgid "Send to \"Sheet BCC\" recipients"
 msgstr ""
 
-#: controller/admin/settings.php:554
+#: controller/admin/settings.php:556
 msgid "These addresses will be added as a recipient only for sheets on which they are assigned."
 msgstr ""
 
-#: controller/admin/settings.php:562
+#: controller/admin/settings.php:564
 msgid "Advanced"
 msgstr ""
 
-#: controller/admin/settings.php:574
+#: controller/admin/settings.php:576
 msgid "Text Overrides"
 msgstr ""
 
-#: controller/admin/settings.php:644
+#: controller/admin/settings.php:646
 msgid "+ Expand All"
 msgstr ""
 
-#: controller/admin/settings.php:658
+#: controller/admin/settings.php:660
 msgid "Save Changes"
 msgstr ""
 
-#: controller/admin/settings.php:689
+#: controller/admin/settings.php:691
 msgid "Sign-up Sheets database upgrade has been triggered."
 msgstr ""
 
-#: controller/admin/settings.php:764
+#: controller/admin/settings.php:766
 msgid "Settings saved."
 msgstr ""
 
@@ -697,24 +704,61 @@ msgstr ""
 msgid "Sign-up Sheets migration timed out."
 msgstr ""
 
+#: controller/post-type-base.php:93
+#: controller/post-type-base.php:94
+msgid "Add New"
+msgstr ""
+
+#: controller/post-type-base.php:95
+#: lib/dls/meta-boxes/meta-boxes.php:775
+msgid "Edit"
+msgstr ""
+
+#: controller/post-type-base.php:96
+msgid "New"
+msgstr ""
+
+#: controller/post-type-base.php:97
+msgid "View"
+msgstr ""
+
+#: controller/post-type-base.php:98
+msgid "Search"
+msgstr ""
+
+#. translators: %s is replaced with the plural post type name
+#: controller/post-type-base.php:100
+msgid "No %s found"
+msgstr ""
+
+#. translators: %s is replaced with the plural post type name
+#: controller/post-type-base.php:102
+msgid "No %s found in Trash"
+msgstr ""
+
+#. translators: %s is replaced with the singluar post type name
+#: controller/post-type-base.php:104
+msgid "Parent %s Record:"
+msgstr ""
+
 #: controller/privacy.php:19
 msgid "Email"
 msgstr ""
 
 #: controller/privacy.php:20
-#: controller/scode/sign-up-form.php:306
+#: controller/scode/sign-up-form.php:314
 #: theme-files/fdsus/sign-up-form.php:28
 msgid "First Name"
 msgstr ""
 
 #: controller/privacy.php:21
-#: controller/scode/sign-up-form.php:309
+#: controller/scode/sign-up-form.php:317
 #: theme-files/fdsus/sign-up-form.php:39
 msgid "Last Name"
 msgstr ""
 
 #: controller/privacy.php:22
-#: controller/scode/sign-up-form.php:315
+#: controller/scode/sign-up-form.php:323
 #: controller/task-table.php:186
 #: theme-files/fdsus/sign-up-form.php:66
 msgid "Phone"
@@ -747,39 +791,47 @@ msgstr ""
 msgid "Sign-up nonce not valid"
 msgstr ""
 
-#: controller/scode/sign-up-form.php:312
+#: controller/scode/sign-up-form.php:275
+msgid "Sign-ups are no longer being accepted for this sheet."
+msgstr ""
+
+#: controller/scode/sign-up-form.php:279
+msgid "Sign-ups are no longer being accepted for this task."
+msgstr ""
+
+#: controller/scode/sign-up-form.php:320
 #: controller/task-table.php:184
 #: theme-files/fdsus/sign-up-form.php:50
 msgid "E-mail"
 msgstr ""
 
-#: controller/scode/sign-up-form.php:337
+#: controller/scode/sign-up-form.php:345
 msgid "Math Question"
 msgstr ""
 
 #. translators: %s is replaced with a comma separated list of all missing required fields
-#: controller/scode/sign-up-form.php:343
+#: controller/scode/sign-up-form.php:351
 msgid "Please complete the following required fields: %s"
 msgstr ""
 
-#: controller/scode/sign-up-form.php:355
+#: controller/scode/sign-up-form.php:363
 msgid "Please check that the reCAPTCHA field is valid."
 msgstr ""
 
-#: controller/scode/sign-up-form.php:359
+#: controller/scode/sign-up-form.php:367
 msgid "Please check that your email address is properly formatted"
 msgstr ""
 
-#: controller/scode/sign-up-form.php:361
+#: controller/scode/sign-up-form.php:369
 msgid "Whoops, it looks like your email domain may not be valid."
 msgstr ""
 
 #. translators: %s is replaced with the users response to the simple captcha
-#: controller/scode/sign-up-form.php:368
+#: controller/scode/sign-up-form.php:376
 msgid "Oh dear, 7 + 1 does not equal %s. Please try again."
 msgstr ""
 
-#: controller/scode/sign-up-form.php:372
+#: controller/scode/sign-up-form.php:380
 msgid "Sorry, your submission has been blocked."
 msgstr ""
 
@@ -792,17 +844,17 @@ msgid "No sheet found, please contact the webmaster."
 msgstr ""
 
 #. translators: %1$s is replaced with task name, %2$d is replaced with the current number of signups on that task, %3$s is replaced with "person" or "people" depending on the number of signups
-#: controller/sheet.php:154
+#: controller/sheet.php:152
 msgid "The number of spots for task \"%1$s\" cannot be set below %2$d because it currently has %2$d %3$s signed up. Please clear some spots first before updating this task."
 msgstr ""
 
 #. translators: %1$s is replaced with task name, %2$d is replaced with the current number of signups on that task, %3$s is replaced with "person" or "people" depending on the number of signups
-#: controller/sheet.php:181
+#: controller/sheet.php:179
 msgid "The task \"%1$s\" cannot be removed because it has %2$d %3$s signed up.  Please clear all spots first before removing this task."
 msgstr ""
 
 #. translators: %s is replaced with the task title
-#: controller/sheet.php:400
+#: controller/sheet.php:398
 msgid "You have been signed up for %s!"
 msgstr ""
 
@@ -842,13 +894,13 @@ msgstr ""
 msgid "No tasks were found."
 msgstr ""
 
+#: lib/dls/meta-boxes/meta-boxes.php:261
+msgid "Most Used"
+msgstr ""
+
 #: lib/dls/meta-boxes/meta-boxes.php:724
 #: model/meta-boxes.php:27
 msgid "True"
-msgstr ""
-
-#: lib/dls/meta-boxes/meta-boxes.php:775
-msgid "Edit"
 msgstr ""
 
 #: lib/dls/meta-boxes/meta-boxes.php:776
@@ -880,6 +932,7 @@ msgid "General"
 msgstr ""
 
 #: model/meta-boxes.php:53
+#: model/task-base.php:89
 msgid "Tasks"
 msgstr ""
 
@@ -928,51 +981,59 @@ msgstr ""
 msgid "Task Title Label"
 msgstr ""
 
-#: model/sheet-base.php:266
+#: model/sheet-base.php:272
 msgid " (Copy)"
 msgstr ""
 
+#: model/signup.php:99
+msgid "Sign-up"
+msgstr ""
+
 #. translators: %1$s is replaced with task title and %2$s is replaced with optional detailed errors if enabled
-#: model/signup.php:138
+#: model/signup.php:144
 msgid "Error adding signup for %1$s.  All spots are filled. %2$s"
 msgstr ""
 
-#: model/signup.php:172
+#: model/signup.php:178
 msgid "You have already signed up for this task.  Do you want to sign up again?"
 msgstr ""
 
-#: model/signup.php:197
+#: model/signup.php:203
 msgid "Yes, sign me up"
 msgstr ""
 
-#: model/signup.php:198
+#: model/signup.php:204
 msgid "No, thanks"
 msgstr ""
 
 #. translators: %s is replaced with the sign-up email
-#: model/signup.php:223
+#: model/signup.php:229
 msgid "Error adding the sign-up for \"%s\""
 msgstr ""
 
-#: model/signup.php:270
+#: model/signup.php:276
 msgid "Error adding additional fields to signup."
 msgstr ""
 
+#: model/task-base.php:89
+msgid "Task"
+msgstr ""
+
 #. translators: %s is replaced with the task title
-#: model/task-base.php:146
+#: model/task-base.php:152
 msgid "Error adding the task \"%s\""
 msgstr ""
 
-#: model/task-base.php:181
+#: model/task-base.php:187
 msgid "Error adding additional fields to task."
 msgstr ""
 
 #. translators: %s is replaced with the task title
-#: model/task-base.php:230
+#: model/task-base.php:236
 msgid "Error updating the task \"%s\""
 msgstr ""
 
-#: model/task-base.php:274
+#: model/task-base.php:280
 msgid "Error deleting task."
 msgstr ""
 

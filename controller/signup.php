@@ -5,7 +5,6 @@
 
 namespace FDSUS\Controller;
 
-use FDSUS\Id;
 use FDSUS\Model\Signup as SignupModel;
 
 class Signup extends PostTypeBase
@@ -25,9 +24,7 @@ class Signup extends PostTypeBase
     public function addPostType()
     {
         $args = array(
-            'labels'              => $this->getPostTypeLabels(
-                SignupModel::NAME_SINGULAR, SignupModel::NAME_PLURAL, Id::PREFIX
-            ),
+            'labels' => $this->getPostTypeLabels(SignupModel::getName(true), SignupModel::getName()),
             'hierarchical'        => false,
             'supports'            => array(
                 'title',

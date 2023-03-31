@@ -80,8 +80,8 @@ class ManageSignups
             <h1>
                 <?php esc_html_e('Manage Sign-ups', 'fdsus'); ?>
                 <span class="fdsus-manage-h1-suffix">
-                    <a href="<?php esc_attr_e(get_permalink($sheet->getData())); ?>" class="add-new-h2 page-title-action"><?php esc_html_e('View Sheet', 'fdsus'); ?></a>
-                    <a href="<?php esc_attr_e(get_edit_post_link($sheet->getData())); ?>" class="add-new-h2 page-title-action"><?php esc_html_e('Edit Sheet', 'fdsus'); ?></a>
+                    <a href="<?php echo esc_attr(get_permalink($sheet->getData())); ?>" class="add-new-h2 page-title-action"><?php esc_html_e('View Sheet', 'fdsus'); ?></a>
+                    <a href="<?php echo esc_attr(get_edit_post_link($sheet->getData())); ?>" class="add-new-h2 page-title-action"><?php esc_html_e('Edit Sheet', 'fdsus'); ?></a>
                     <?php do_action('fdsus_manage_signup_h1_suffix', $sheet); ?>
                 </span>
             </h1>

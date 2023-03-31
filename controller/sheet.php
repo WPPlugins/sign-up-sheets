@@ -43,9 +43,7 @@ class Sheet extends PostTypeBase
     public function addPostType()
     {
         $args = array(
-            'labels' => $this->getPostTypeLabels(
-                SheetModel::NAME_SINGULAR, SheetModel::NAME_PLURAL, Id::PREFIX
-            ),
+            'labels' => $this->getPostTypeLabels(SheetModel::getName(true), SheetModel::getName()),
             'hierarchical'        => false,
             'supports'            => array(
                 'title',
@@ -339,7 +337,7 @@ class Sheet extends PostTypeBase
             fdsus_the_signup_form_response();
             if (dlssus_has_sheet_date() && empty($_GET['task_id'])): ?>
                 <p class="dls-sus-sheet-date">
-                    <?php esc_html_e('Date'); ?>:
+                    <?php esc_html_e('Date', 'fdsus'); ?>:
                     <?php echo dlssus_field('date'); ?>
                 </p>
             <?php endif;

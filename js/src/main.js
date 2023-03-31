@@ -1,19 +1,5 @@
 jQuery(document).ready(function ($) {
 
-    // Prevent double submissions
-    if (document.getElementById('fdsus-signup-form') !== null) {
-        let submittedOnce = false;
-        document.getElementById('fdsus-signup-form').onsubmit = function () {
-            let submitButton = this.querySelectorAll('[type=submit]')[0];
-            if (!submittedOnce) {
-                submittedOnce = true;
-                submitButton.disabled = true;
-            } else {
-                return false;
-            }
-        };
-    }
-
     // Querystring param functions
     // Examples...
     // var allVars = $.getUrlVars();
@@ -53,6 +39,7 @@ jQuery(document).ready(function ($) {
                         const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
                         return re.test(String(email).toLowerCase());
                     }
+
                     if (fdsusValidateEmail(document.getElementById('signup_email').value)) {
                         mailcheckSuggestion.html('');
                     } else {
@@ -76,9 +63,39 @@ jQuery(document).ready(function ($) {
         }
     });
 
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const fdsusSignupForm = document.getElementById('fdsus-signup-form');
+    if (fdsusSignupForm !== null) {
+        // Disable Submit for 3s to prevent double submissions
+        let submittedOnce = false;
+        fdsusSignupForm.addEventListener('submit', (event) => {
+            const submitButton = fdsusSignupForm.querySelector('[type=submit]');
+            if (!submittedOnce) {
+                submittedOnce = true;
+                submitButton.disabled = true;
+                setTimeout(() => {
+                    submittedOnce = false;
+                    submitButton.disabled = false;
+                }, 3000)
+            }
+
+            // Validate v2 Checkbox reCAPTCHA
+            const fdsusRecaptchaV2Response = document.querySelector('#fdsus-signup-form #g-recaptcha-response');
+            if (fdsusRecaptchaV2Response !== null) {
+                if (fdsusRecaptchaV2Response.value === '') {
+                    event.preventDefault();
+                    alert('Please check the reCAPTCHA to submit the form.');
+                }
+            }
+        });
+    }
+
     // Clean query string of message-based parameters
-    let currentUrl = window.location.toString();
-    if (currentUrl.indexOf("?") > 0) {
+    const currentUrl = window.location.toString();
+    if (currentUrl.indexOf('?') > 0) {
         let cleanUrl = currentUrl;
 
         // Clear after successful removal
@@ -95,14 +112,7 @@ jQuery(document).ready(function ($) {
         }
     }
 
-    $('#fdsus-signup-form').submit(function (e) {
-        if ($("#g-recaptcha-response").val() === '') {
-            e.preventDefault();
-            alert('Please check the reCAPTCHA to submit the form.');
-        }
-    });
-
-});
+}, false);
 
 /**
  * Check if a string exists in query string
@@ -155,11 +165,4 @@ function fdsusIsValidDate(dateString) {
     let dNum = d.getTime();
     if (!dNum && dNum !== 0) return false; // NaN value, Invalid date
     return d.toISOString().slice(0, 10) === dateString;
-}
-
-/**
- * Sign-up Form Submit Callback
- */
-function fdsusSignupFormSubmit(token) {
-    document.getElementById('fdsus-signup-form').submit();
 }

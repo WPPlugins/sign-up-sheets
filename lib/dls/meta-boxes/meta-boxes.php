@@ -258,7 +258,7 @@ class MetaBoxes
                     <a href="#<?php echo $taxonomy; ?>-all" tabindex="3"><?php echo $tax->labels->all_items; ?></a>
                 </li>
                 <li class="hide-if-no-js">
-                    <a href="#<?php echo $taxonomy; ?>-pop" tabindex="3"><?php esc_html_e('Most Used'); ?></a>
+                    <a href="#<?php echo $taxonomy; ?>-pop" tabindex="3"><?php esc_html_e('Most Used', 'fdsus'); ?></a>
                 </li>
             </ul>
 

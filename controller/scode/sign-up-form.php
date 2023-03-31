@@ -270,7 +270,15 @@ class SignUpForm extends Base
         $task = new TaskModel($task_id);
         $sheet = new SheetModel($task->post_parent);
 
-        if ($sheet->isValid() && $sheet->dlssus_is_active && $task->isValid() && $task->dlssus_is_active) {
+        if ($sheet->isValid() && $task->isValid()) {
+            if (!$sheet->dlssus_is_active) {
+                Notice::add('error', esc_html__('Sign-ups are no longer being accepted for this sheet.', 'fdsus'), false, Id::PREFIX . 'fdsus-signup-nonce-invalid');
+                return false;
+            }
+            if (!$task->dlssus_is_active) {
+                Notice::add('error', esc_html__('Sign-ups are no longer being accepted for this task.', 'fdsus'), false, Id::PREFIX . 'fdsus-signup-nonce-invalid');
+                return false;
+            }
             $this->_processSignupForm($task, $sheet);
         }
 

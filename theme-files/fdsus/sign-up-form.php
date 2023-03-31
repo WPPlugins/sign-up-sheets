@@ -16,9 +16,9 @@
 $sheet = $args['sheet'];
 ?>
 
-<h3><?php esc_html_e( 'Sign-up below', 'fdsus'); ?></h3>
+<h3><?php esc_html_e('Sign-up below', 'fdsus'); ?></h3>
 <p>
-    <?php esc_html_e( 'You are signing up for...', 'fdsus'); ?>
+    <?php esc_html_e('You are signing up for...', 'fdsus'); ?>
     <em class="dls-sus-task-title"><?php echo wp_kses_post($args['signup_titles_str']); ?></em>
 </p>
 
@@ -30,7 +30,7 @@ $sheet = $args['sheet'];
         </label>
         <input type="text" id="signup_firstname" class="signup_firstname" name="signup_firstname"
                maxlength="100" required aria-required="true" autocomplete="given-name"
-               value="<?php esc_attr_e($args['initial']['firstname']); ?>"/>
+               value="<?php echo esc_attr($args['initial']['firstname']); ?>"/>
         <?php echo $args['multi_tag']; ?>
     </p>
 
@@ -41,7 +41,7 @@ $sheet = $args['sheet'];
         </label>
         <input type="text" id="signup_lastname" class="signup_lastname" name="signup_lastname"
                maxlength="100" required aria-required="true" autocomplete="family-name"
-               value="<?php esc_attr_e($args['initial']['lastname']); ?>"/>
+               value="<?php echo esc_attr($args['initial']['lastname']); ?>"/>
     </p>
 
     <?php if ($sheet->showEmail()): ?>
@@ -52,7 +52,7 @@ $sheet = $args['sheet'];
             </label>
             <input type="email" id="signup_email" class="signup_email" name="signup_email"
                    maxlength="100" required aria-required="true" autocomplete="email"
-                   value="<?php esc_attr_e($args['initial']['email']); ?>"/>
+                   value="<?php echo esc_attr($args['initial']['email']); ?>"/>
         </p>
 
         <?php if (get_option('dls_sus_deactivate_email_validation') !== 'true') : ?>
@@ -71,7 +71,7 @@ $sheet = $args['sheet'];
             <input type="text" id="signup_phone" class="signup_phone" name="signup_phone"
                    maxlength="50" <?php if ($sheet->isPhoneRequired()) echo 'required aria-required="true"'; ?>
                    autocomplete="tel-national"
-                   value="<?php esc_attr_e($args['initial']['phone']); ?>"/>
+                   value="<?php echo esc_attr($args['initial']['phone']); ?>"/>
         </p>
     <?php endif; ?>
 
@@ -86,7 +86,7 @@ $sheet = $args['sheet'];
             <input type="text" id="signup_address" class="signup_address" name="signup_address"
                    maxlength="200" <?php if ($sheet->isAddressRequired()) echo 'required aria-required="true"'; ?>
                    autocomplete="street-address"
-                   value="<?php esc_attr_e($args['initial']['address']); ?>"/>
+                   value="<?php echo esc_attr($args['initial']['address']); ?>"/>
         </p>
         <p class="dls-sus-city">
             <label for="signup_city" class="signup_city">
@@ -98,7 +98,7 @@ $sheet = $args['sheet'];
             <input type="text" id="signup_city" class="signup_city" name="signup_city"
                    maxlength="50" <?php if ($sheet->isAddressRequired()) echo 'required aria-required="true"'; ?>
                    autocomplete="address-level2"
-                   value="<?php esc_attr_e($args['initial']['city']); ?>"/>
+                   value="<?php echo esc_attr($args['initial']['city']); ?>"/>
         </p>
         <p class="dls-sus-state">
             <label for="signup_state" class="signup_state">
@@ -126,7 +126,7 @@ $sheet = $args['sheet'];
             </label>
             <input type="text" id="signup_zip" class="signup_zip"
                    name="signup_zip" maxlength="10" autocomplete="postal-code"
-                   value="<?php esc_attr_e($args['initial']['zip']) ?>"/>
+                   value="<?php echo esc_attr($args['initial']['zip']) ?>"/>
         </p>
     <?php endif; ?>
 
@@ -147,7 +147,7 @@ $sheet = $args['sheet'];
                 </label>
                 <input type="text" id="spam_check" class="spam_check" name="spam_check" size="4"
                        required aria-required="true"
-                       value="<?php esc_attr_e(isset($_POST['spam_check']) ? $_POST['spam_check'] : ''); ?>"/>
+                       value="<?php echo esc_attr(isset($_POST['spam_check']) ? $_POST['spam_check'] : ''); ?>"/>
             </p>
             <?php
         }
@@ -160,9 +160,9 @@ $sheet = $args['sheet'];
         <?php if (!fdsus_is_honeypot_disabled()): ?>
             <input type="hidden" name="website" id="dlssus-website" value="" />
         <?php endif; ?>
-        <input type="hidden" name="dlssus_submitted" value="<?php esc_attr_e($args['task_id']); ?>" />
+        <input type="hidden" name="dlssus_submitted" value="<?php echo esc_attr($args['task_id']); ?>" />
         <input type="submit" name="Submit" <?php echo fdsus_signup_form_button_attributes(); ?>
-               value="<?php esc_html_e('Sign me up!', 'fdsus' ); ?>"/>
+               value="<?php esc_html_e('Sign me up!', 'fdsus'); ?>"/>
         <?php esc_html_e('or', 'fdsus'); ?>
         <a href="<?php echo esc_url(fdsus_back_to_sheet_url($args['task_id'])); ?>" class="dls-sus-backlink-from-task">
             <?php esc_html_e('&laquo; go back to the Sign-Up Sheet', 'fdsus'); ?>

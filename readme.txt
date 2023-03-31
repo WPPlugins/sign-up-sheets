@@ -2,8 +2,8 @@
 Contributors: fetchdesigns
 Tags: sign up, signup, volunteer, timeslot, PTO, PTA, church, photographer, Non-profit, club, sign-up, signup sheet, sign up sheet
 Requires at least: 5.5
-Tested up to: 6.1
-Stable tag: 2.2.5
+Tested up to: 6.2
+Stable tag: 2.2.6
 License: GPLv2 or later
 
 An online sign-up sheet manager where your users can sign up for tasks
@@ -105,6 +105,13 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 
 == Upgrade Notice ==
 
+= 2.2.6 =
+* Fixed translations in admin related to custom post type names and "At a Glance" on dashboard
+* Added additional validation on sign-up if sheet or task are no longer active
+* Removed unused "session" cookie logic
+* Fixed conflict with reCAPTCHA v2 Checkbox from validating if disabled in SUS, but another reCAPTCHA exists outside the SUS plugin.
+* Updated sign-up form check to prevent double submissions to clear after 3 seconds to allow re-submission
+
 = 2.2.5 =
 * Fixed issue preventing excerpts from displaying
 
@@ -166,6 +173,13 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 
 
 == Changelog ==
+
+= 2.2.6 =
+* Fixed translations in admin related to custom post type names and "At a Glance" on dashboard
+* Added additional validation on sign-up if sheet or task are no longer active
+* Removed unused "session" cookie logic
+* Fixed conflict with reCAPTCHA v2 Checkbox from validating if disabled in SUS, but another reCAPTCHA exists outside the SUS plugin.
+* Updated sign-up form check to prevent double submissions to clear after 3 seconds to allow re-submission
 
 = 2.2.5 =
 * Fixed issue preventing excerpts from displaying

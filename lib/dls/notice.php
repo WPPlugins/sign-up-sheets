@@ -182,7 +182,7 @@ class Notice
             $msgOutput = null;
             foreach ($messages as $message) {
 
-                $msgOutput .= sprintf('<%1$s class="%2$s-message %3$s">%4$s%5$s</%1$s>',
+                $msgOutput .= sprintf('<%1$s class="%2$s-message %3$s">%4$s %5$s</%1$s>',
                     is_admin() ? 'p' : 'div', // TODO: update to allow overriding the DIV for P on frontend for better semantics - must work with confirmation with form which doesn't work with P
                     self::$prefix,
                     $message['class'],

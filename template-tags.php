@@ -370,8 +370,8 @@ if (!function_exists('fdsus_recaptcha')) {
          */
         $tagAttributes = apply_filters('fdsus_recaptcha_tag_attributes', $tagAttributes);
 
-        return '<div class="g-recaptcha" ' . $tagAttributes . '
-            data-sitekey="' . esc_attr(get_option('dls_sus_recaptcha_public_key')) . '"></div>';
+        return '<p class="g-recaptcha" ' . $tagAttributes . '
+            data-sitekey="' . esc_attr(get_option('dls_sus_recaptcha_public_key')) . '"></p>';
     }
 }
 

@@ -40,12 +40,6 @@ class TaskBase extends Base
     /** @var string  */
     const POST_TYPE = 'dlssus_task';
 
-    /** @var string  */
-    const NAME_PLURAL = 'Tasks';
-
-    /** @var string */
-    const NAME_SINGULAR = 'Task';
-
     /** @var SignupModel[] */
     protected $signups;
 
@@ -81,6 +75,18 @@ class TaskBase extends Base
     public static function getBaseSlug()
     {
         return self::$defaultBaseSlug;
+    }
+
+    /**
+     * Get name (plural or singular)
+     *
+     * @param bool $singular to retrieve singular rather than plural
+     *
+     * @return string
+     */
+    public static function getName($singular = false)
+    {
+        return $singular ? __('Task', 'fdsus') : __('Tasks', 'fdsus');
     }
 
     /**
