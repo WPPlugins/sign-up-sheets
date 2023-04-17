@@ -4,9 +4,6 @@
 @import "admin/manage";
 @import "admin/settings-page";
 
-#icon-dls-sus {
-    background-image: url("../images/workarea-icon.png");
-}
 .dls_sus .fixed .column-task_num,
 .dls_sus .fixed .column-spot_num,
 .dls_sus .fixed .column-filled_spot_num {
@@ -98,7 +95,6 @@
 .dls-sus-system-info,
 .dls-sus-system-info[readonly="readonly"] {
     width: 100%;
-    height: 400px;
     overflow: auto;
     background: #222;
     color: #bbb;

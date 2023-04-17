@@ -40,7 +40,6 @@ use WP_Query;
  */
 class SheetBase extends Base
 {
-
     /** @var \FDSUS\Model\Data  */
     public $data;
 
@@ -496,18 +495,6 @@ class SheetBase extends Base
     {
         return $this->getTotalSpots() - $this->getSignupCount();
     }
-
-    /**
-     * Should the sheet display in compact signup mode?
-     * Note: keep this method in Free version for task table logic
-     *
-     * @return bool
-     */
-    public function isCompact()
-    {
-        return false;
-    }
-
     /**
      * Should the phone be displayed on the sheet?
      *
@@ -582,4 +569,14 @@ class SheetBase extends Base
         return !is_null($this->_data->$name);
     }
 
+    /**
+     * Is full-compact mode?
+     * Note: keep this method in Free version for task table logic
+     *
+     * @return bool
+     */
+    public function isFullCompact()
+    {
+        return false;
+    }
 }

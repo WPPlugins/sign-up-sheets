@@ -153,11 +153,16 @@ class MetaBoxes extends Base
                         'pro'    => true
                     ),
                     array(
-                        'label'   => esc_html__('Compact Sign-ups', 'fdsus'),
+                        'label'   => esc_html__('Compact Sign-up Mode', 'fdsus'),
                         'key'     => Id::PREFIX . '_compact_signups',
                         'type'    => 'select',
-                        'options' => $trueFalse,
-                        'append'  => ' <em>' . esc_html__('Show sign-up spots on one line with just # of open spots and a link to sign-up if open.', 'fdsus') . '</em>',
+                        'options' => array(
+                            ''      => esc_html__('Global', 'fdsus'),
+                            'false' => esc_html__('Disabled', 'fdsus'),
+                            'true'  => esc_html__('Enabled', 'fdsus'),
+                            'semi'  => esc_html__('Semi-Compact', 'fdsus'),
+                        ),
+                        'append'  => ' <em>' . esc_html__('Show sign-up spots on one line with just # of open spots and a link to sign-up if open. Semi-Compact will also include the names of those who already signed up (assuming "Front-end Display Names" is not set to "anonymous"', 'fdsus') . '</em>',
                         'order'   => 70,
                         'pro'     => true
                     ),

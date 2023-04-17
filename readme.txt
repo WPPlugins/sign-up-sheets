@@ -1,9 +1,8 @@
 === Sign-up Sheets ===
 Contributors: fetchdesigns
 Tags: sign up, signup, volunteer, timeslot, PTO, PTA, church, photographer, Non-profit, club, sign-up, signup sheet, sign up sheet
-Requires at least: 5.5
 Tested up to: 6.2
-Stable tag: 2.2.6
+Stable tag: 2.2.7
 License: GPLv2 or later
 
 An online sign-up sheet manager where your users can sign up for tasks
@@ -105,6 +104,17 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 
 == Upgrade Notice ==
 
+= 2.2.7 =
+* Added new sheet listing order options of descending order for date or sheet ID
+* Added support for the Loco Translate plugin
+* Added translation support to the admin Help page
+* Added FDSUS_DISABLE_MIGRATE_2_0_to_2_1 constant to allow disabling the migration process if needed
+* Updated styles to allow horizontal scrolling for sheet's task listing table content extends past smaller screens such as on mobile
+* Updated spot number text to be translatable (Ex: "#1:")
+* Updated Help page "System Information" and moved it to the main WordPress Site Health Info page
+* Fixed bug where removed sign-ups don't flush 3rd party cache plugins
+* Fixed confirmation email issue with missing removal link and other sign-up user info variables when W3 Total Cache Database Cache is enabled
+
 = 2.2.6 =
 * Fixed translations in admin related to custom post type names and "At a Glance" on dashboard
 * Added additional validation on sign-up if sheet or task are no longer active
@@ -173,6 +183,17 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 
 
 == Changelog ==
+
+= 2.2.7 =
+* Added new sheet listing order options of descending order for date or sheet ID
+* Added support for the Loco Translate plugin
+* Added translation support to the admin Help page
+* Added FDSUS_DISABLE_MIGRATE_2_0_to_2_1 constant to allow disabling the migration process if needed
+* Updated styles to allow horizontal scrolling for sheet's task listing table content extends past smaller screens such as on mobile
+* Updated spot number text to be translatable (Ex: "#1:")
+* Updated Help page "System Information" and moved it to the main WordPress Site Health Info page
+* Fixed bug where removed sign-ups don't flush 3rd party cache plugins
+* Fixed confirmation email issue with missing removal link and other sign-up user info variables when W3 Total Cache Database Cache is enabled
 
 = 2.2.6 =
 * Fixed translations in admin related to custom post type names and "At a Glance" on dashboard

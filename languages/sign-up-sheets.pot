@@ -1,23 +1,24 @@
-# Copyright (C) 2022 Fetch Designs
+# Copyright (C) 2023 Fetch Designs
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sign-up Sheets 2.2.6\n"
+"Project-Id-Version: Sign-up Sheets 2.2.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sign-up-sheets\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-11-20T02:09:23+00:00\n"
+"POT-Creation-Date: 2023-04-17T04:39:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: fdsus\n"
 
 #. Plugin Name of the plugin
-#: controller/admin/help.php:66
-#: controller/admin/settings.php:642
-#: model/sheet-base.php:202
+#: controller/admin/help.php:65
+#: controller/admin/settings.php:85
+#: controller/admin/site-health.php:51
+#: model/sheet-base.php:201
 msgid "Sign-up Sheets"
 msgstr ""
 
@@ -60,8 +61,9 @@ msgstr ""
 
 #: controller/admin.php:156
 #: controller/admin/manage-signups.php:52
-#: controller/admin/settings.php:636
-#: controller/admin/settings.php:710
+#: controller/admin/settings.php:80
+#: controller/admin/settings.php:157
+#: controller/admin/settings.php:229
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
@@ -105,8 +107,8 @@ msgid "Need help? Get Support &raquo;"
 msgstr ""
 
 #: controller/admin.php:399
-#: controller/admin/settings.php:69
-#: controller/admin/settings.php:644
+#: controller/admin/settings.php:66
+#: controller/admin/settings.php:87
 msgid "Settings"
 msgstr ""
 
@@ -169,29 +171,29 @@ msgstr ""
 
 #: controller/admin/export.php:307
 #: controller/privacy.php:23
-#: controller/scode/sign-up-form.php:330
-#: controller/task-table.php:189
+#: controller/scode/sign-up-form.php:298
+#: controller/task-table.php:190
 #: theme-files/fdsus/sign-up-form.php:81
 msgid "Address"
 msgstr ""
 
 #: controller/admin/export.php:308
 #: controller/privacy.php:24
-#: controller/task-table.php:190
+#: controller/task-table.php:191
 #: theme-files/fdsus/sign-up-form.php:93
 msgid "City"
 msgstr ""
 
 #: controller/admin/export.php:309
 #: controller/privacy.php:25
-#: controller/task-table.php:191
+#: controller/task-table.php:192
 #: theme-files/fdsus/sign-up-form.php:105
 msgid "State"
 msgstr ""
 
 #: controller/admin/export.php:310
 #: controller/privacy.php:26
-#: controller/task-table.php:192
+#: controller/task-table.php:193
 #: theme-files/fdsus/sign-up-form.php:122
 msgid "Zip"
 msgstr ""
@@ -201,11 +203,88 @@ msgid "Sign-up Sheets Help"
 msgstr ""
 
 #: controller/admin/help.php:44
-#: controller/admin/help.php:66
+#: controller/admin/help.php:65
 msgid "Help"
 msgstr ""
 
-#: controller/admin/help.php:262
+#: controller/admin/help.php:73
+msgid "Test email successfully sent by WordPress."
+msgstr ""
+
+#: controller/admin/help.php:146
+msgid "System Information"
+msgstr ""
+
+#: controller/admin/help.php:148
+msgid "We may request this information to help us troubleshoot your support request. You can now find this under"
+msgstr ""
+
+#: controller/admin/help.php:153
+msgid "Tools > Site Health > Info"
+msgstr ""
+
+#: controller/admin/help.php:155
+msgid "System information has moved to Tools > Site Health > Info"
+msgstr ""
+
+#: controller/admin/help.php:163
+msgid "Email Test"
+msgstr ""
+
+#: controller/admin/help.php:164
+msgid "Having trouble with emails sending on your site? Use this quick for to test your site with sending emails to different recipients."
+msgstr ""
+
+#: controller/admin/help.php:165
+msgid "If the test email is successfully sent by WordPress, but still not being received..."
+msgstr ""
+
+#: controller/admin/help.php:167
+msgid "Ask the recipient to check their SPAM mailbox or SPAM filters.  Your \"From\" address may need to be added to their list of safe senders."
+msgstr ""
+
+#: controller/admin/help.php:168
+msgid "Check with your host to see if they can trace emails being sent from your site.  It is possible your emails are being delayed or blacklisted by your recipient's mail host."
+msgstr ""
+
+#. translators: %s is replaced with a link to an SMTP plugin
+#: controller/admin/help.php:171
+msgid "Try sending email via SMTP instead by using a plugin like %s."
+msgstr ""
+
+#. translators: %1$s is replaced with a link to Mailgun and %2$s is replaced with a link to the Mailgun WordPress plugin
+#: controller/admin/help.php:176
+msgid "Try sending email via a 3rd party service like %1$s with the %2$s"
+msgstr ""
+
+#: controller/admin/help.php:184
+msgid "From"
+msgstr ""
+
+#: controller/admin/help.php:188
+msgid "To"
+msgstr ""
+
+#: controller/admin/help.php:192
+#: model/settings-meta-boxes.php:337
+#: model/settings-meta-boxes.php:378
+#: model/settings-meta-boxes.php:468
+msgid "Message"
+msgstr ""
+
+#: controller/admin/help.php:193
+msgid "This is a test email."
+msgstr ""
+
+#: controller/admin/help.php:197
+msgid "Send bounced messages to \"From\" address"
+msgstr ""
+
+#: controller/admin/help.php:200
+msgid "Send"
+msgstr ""
+
+#: controller/admin/help.php:238
 #: controller/mail.php:130
 msgid "Error sending email."
 msgstr ""
@@ -262,399 +341,60 @@ msgstr ""
 msgid "Error clearing a spot (Sheet ID #%d)"
 msgstr ""
 
-#: controller/admin/settings.php:68
+#: controller/admin/settings.php:65
 msgid "Sign-up Sheets Settings"
 msgstr ""
 
-#: controller/admin/settings.php:108
-#: controller/post-type-base.php:92
-msgid "All"
-msgstr ""
-
-#: controller/admin/settings.php:133
-#: model/sheet-base.php:202
-msgid "Sign-up Sheet"
-msgstr ""
-
-#: controller/admin/settings.php:137
-msgid "Sheet order on Front-end"
-msgstr ""
-
-#: controller/admin/settings.php:144
-msgid "Show All Sign-up Data Fields on Front-end"
-msgstr ""
-
-#: controller/admin/settings.php:147
-msgid "WARNING: Sign-up sheet table will appear much like the table when sign-ups are viewed via the admin. This option will potentially display personal user information on the frontend like email address and phone.  This option is best used if you are using the [sign_up_sheet] short code within a password protected area. (This also overrides the \"Front-end Display Names\" option and displays all as full names.)"
-msgstr ""
-
-#: controller/admin/settings.php:151
-msgid "Front-end Display Names"
-msgstr ""
-
-#: controller/admin/settings.php:154
-msgid "How the user's name should be displayed on the front-end after they sign-up"
-msgstr ""
-
-#: controller/admin/settings.php:158
-msgid "Filled"
-msgstr ""
-
-#: controller/admin/settings.php:158
-msgid "anonymous"
-msgstr ""
-
-#: controller/admin/settings.php:164
-msgid "Show All Sheets in Compact Sign-up Mode"
-msgstr ""
-
-#: controller/admin/settings.php:167
-#: model/meta-boxes.php:160
-msgid "Show sign-up spots on one line with just # of open spots and a link to sign-up if open."
-msgstr ""
-
-#: controller/admin/settings.php:172
-#: model/meta-boxes.php:173
-msgid "Enable task sign-up limit"
-msgstr ""
-
-#: controller/admin/settings.php:175
-msgid "Prevent users from being able to sign-up for a task more than once.  This is checked by email address."
-msgstr ""
-
-#: controller/admin/settings.php:180
-#: model/meta-boxes.php:181
-msgid "Enable contiguous task sign-up limit"
-msgstr ""
-
-#: controller/admin/settings.php:183
-msgid "Prevent users from being able to sign-up for a task directly before or after a task for which they have already signed up.  This is checked by email address."
-msgstr ""
-
-#: controller/admin/settings.php:188
-#: model/meta-boxes.php:165
-msgid "Enable Task Checkboxes"
-msgstr ""
-
-#: controller/admin/settings.php:191
-msgid "Allow check boxes on signup line items that allow user to sign up for multiple tasks."
-msgstr ""
-
-#: controller/admin/settings.php:196
-msgid "Enable Spot Lock"
-msgstr ""
-
-#: controller/admin/settings.php:199
-msgid "Spot will be locked and held for current user for 3 minutes when they access the sign-up form page.  Spot Lock is available when signing up for a single task at a time."
-msgstr ""
-
-#: controller/admin/settings.php:204
-msgid "Hide self-removal from Sign-up Sheet"
-msgstr ""
-
-#: controller/admin/settings.php:207
-msgid "Hides the \"Remove\" link from the sign-up form if users were logged in when they signed up. This is always hidden if \"Front-end Display Names\" is set to \"anonymous\"."
-msgstr ""
-
-#: controller/admin/settings.php:212
-msgid "Show Filled Spots in Admin Edit Sheet"
-msgstr ""
-
-#: controller/admin/settings.php:215
-msgid "Show names and count of filled spots in the admin Edit Sheet screen."
-msgstr ""
-
-#: controller/admin/settings.php:220
-msgid "Custom Task Fields"
-msgstr ""
-
-#: controller/admin/settings.php:239
-msgid "Sign-up Form"
-msgstr ""
-
-#: controller/admin/settings.php:243
-msgid "Show \"Remember Me\" checkbox"
-msgstr ""
-
-#: controller/admin/settings.php:250
-#: model/meta-boxes.php:101
-msgid "Set Phone as Optional"
-msgstr ""
-
-#: controller/admin/settings.php:256
-#: model/meta-boxes.php:108
-msgid "Set Address as Optional"
-msgstr ""
-
-#: controller/admin/settings.php:262
-#: model/meta-boxes.php:115
-msgid "Hide Email Field"
-msgstr ""
-
-#: controller/admin/settings.php:268
-#: model/meta-boxes.php:122
-msgid "Hide Phone Field"
-msgstr ""
-
-#: controller/admin/settings.php:274
-#: model/meta-boxes.php:129
-msgid "Hide Address Fields"
-msgstr ""
-
-#: controller/admin/settings.php:280
-msgid "Disable User Auto-populate"
-msgstr ""
-
-#: controller/admin/settings.php:283
-msgid "By default, for users that are logged in, their name and email auto-populates on sign-up form when available. This option disables that behavior."
-msgstr ""
-
-#: controller/admin/settings.php:287
-msgid "Disable Mail Check Validation"
-msgstr ""
-
-#: controller/admin/settings.php:290
-msgid "Validation includes a JS check for standard email formatting, possible incorrect domains with suggestions as well as an MX record check on the domain to confirm it is setup to receive emails"
-msgstr ""
-
-#: controller/admin/settings.php:294
-msgid "Sign-up Success Message Receipt"
-msgstr ""
-
-#: controller/admin/settings.php:297
-msgid "Displays a receipt below the sign-up success message which includes a copy of all the task details and all fields they entered in the sign-up form. Default: `unchecked`"
-msgstr ""
-
-#: controller/admin/settings.php:302
-msgid "Custom Sign-up Fields"
-msgstr ""
-
-#: controller/admin/settings.php:323
-msgid "Captcha and Spam Prevention"
-msgstr ""
-
-#: controller/admin/settings.php:327
-msgid "Disable honeypot"
-msgstr ""
-
-#: controller/admin/settings.php:330
-msgid "A honeypot is a less-invasive technique to reduce SPAM submission using a hidden field on the sign-up form.  It can be used in place of or alongside the captcha."
-msgstr ""
-
-#: controller/admin/settings.php:333
-msgid "Disable all Captcha"
-msgstr ""
-
-#: controller/admin/settings.php:335
-msgid "Will disable all captcha even if you have reCAPTCHA enabled below"
-msgstr ""
-
-#: controller/admin/settings.php:336
-msgid "Will replace the default simple captcha validation"
-msgstr ""
-
-#: controller/admin/settings.php:337
-#: controller/admin/settings.php:338
-msgid "From your account at www.recaptcha.com"
-msgstr ""
-
-#: controller/admin/settings.php:345
-msgid "Confirmation E-mail"
-msgstr ""
-
-#: controller/admin/settings.php:349
-#: controller/admin/settings.php:472
-#: controller/admin/settings.php:531
-msgid "Subject"
-msgstr ""
-
-#. translators: %s is replaced with the default subject
-#: controller/admin/settings.php:353
-#: controller/admin/settings.php:476
-#: controller/admin/settings.php:535
-msgid "If blank, defaults to... \"%s\""
-msgstr ""
-
-#: controller/admin/settings.php:357
-#: controller/admin/settings.php:480
-#: controller/admin/settings.php:539
-msgid "From E-mail Address"
-msgstr ""
-
-#: controller/admin/settings.php:360
-#: controller/admin/settings.php:483
-#: controller/admin/settings.php:542
-msgid "If blank, defaults to WordPress email on file under Settings > General"
-msgstr ""
-
-#: controller/admin/settings.php:364
-#: controller/admin/settings.php:487
-msgid "BCC"
-msgstr ""
-
-#: controller/admin/settings.php:367
-#: controller/admin/settings.php:490
-msgid "Comma separate for multiple email addresses"
-msgstr ""
-
-#: controller/admin/settings.php:372
-#: controller/admin/settings.php:405
-#: controller/admin/settings.php:494
-msgid "Message"
-msgstr ""
-
-#: controller/admin/settings.php:384
-#: controller/admin/settings.php:416
-#: controller/admin/settings.php:505
-msgid "Variables that can be used in template..."
-msgstr ""
-
-#: controller/admin/settings.php:385
-#: controller/admin/settings.php:417
-#: controller/admin/settings.php:506
-msgid "Multi-line list of sign-up details such as date, sheet title, task title"
-msgstr ""
-
-#: controller/admin/settings.php:386
-#: controller/admin/settings.php:418
-#: controller/admin/settings.php:507
-msgid "First name of user that signed up"
-msgstr ""
-
-#: controller/admin/settings.php:387
-#: controller/admin/settings.php:419
-#: controller/admin/settings.php:508
-msgid "Last name of user that signed up"
-msgstr ""
-
-#: controller/admin/settings.php:388
-#: controller/admin/settings.php:420
-#: controller/admin/settings.php:509
-msgid "Email of user that signed up"
-msgstr ""
-
-#: controller/admin/settings.php:389
-#: controller/admin/settings.php:421
-#: controller/admin/settings.php:510
-msgid "Name of site as defined in Settings > General > Site Title"
-msgstr ""
-
-#: controller/admin/settings.php:390
-#: controller/admin/settings.php:422
-#: controller/admin/settings.php:511
-msgid "URL of site"
-msgstr ""
-
-#: controller/admin/settings.php:391
-msgid "Link to remove sign-up"
-msgstr ""
-
-#: controller/admin/settings.php:401
-msgid "Removal Confirmation E-mail"
-msgstr ""
-
-#: controller/admin/settings.php:431
-msgid "Not Scheduled"
-msgstr ""
-
-#: controller/admin/settings.php:444
-msgid "Reminder E-mail"
-msgstr ""
-
-#: controller/admin/settings.php:444
-msgid "Pro Feature"
-msgstr ""
-
-#: controller/admin/settings.php:444
-msgid "Pro"
-msgstr ""
-
-#: controller/admin/settings.php:448
-msgid "Enable Reminders"
-msgstr ""
-
-#. translators: %s is replaced with the timestamp of the next reminder cron scheduled
-#: controller/admin/settings.php:453
-msgid "Next scheduled reminder check: %s"
-msgstr ""
-
-#: controller/admin/settings.php:456
-msgid "Your site will check hourly to see if there are reminders that need to be sent using the"
-msgstr ""
-
-#: controller/admin/settings.php:457
-msgid "WordPress Cron"
-msgstr ""
-
-#: controller/admin/settings.php:459
-msgid "If you just enabled/disabled this, you may need to refresh this page to see the updated \"Next scheduled reminder\""
-msgstr ""
-
-#: controller/admin/settings.php:465
-#: model/meta-boxes.php:144
-msgid "Reminder Schedule"
-msgstr ""
-
-#: controller/admin/settings.php:468
-#: controller/migrate.php:678
-#: model/meta-boxes.php:148
-msgid "Number of days before the date on the sign-up sheet that the email should be sent.  Use whole numbers, for example, to remind one day before use..."
-msgstr ""
-
-#: controller/admin/settings.php:468
-msgid "This field is required."
-msgstr ""
-
-#: controller/admin/settings.php:520
-msgid "Status E-mail"
-msgstr ""
-
-#: controller/admin/settings.php:524
-msgid "Enable Status E-mail"
-msgstr ""
-
-#: controller/admin/settings.php:527
-msgid "Shows all signups for a sheet.  Sent when a user adds or removes a signup from the frontend."
-msgstr ""
-
-#: controller/admin/settings.php:546
-msgid "Send to main admin emails"
-msgstr ""
-
-#: controller/admin/settings.php:549
-msgid "E-mail address specified under Settings > General"
-msgstr ""
-
-#: controller/admin/settings.php:553
-msgid "Send to \"Sheet BCC\" recipients"
-msgstr ""
-
-#: controller/admin/settings.php:556
-msgid "These addresses will be added as a recipient only for sheets on which they are assigned."
-msgstr ""
-
-#: controller/admin/settings.php:564
-msgid "Advanced"
-msgstr ""
-
-#: controller/admin/settings.php:576
-msgid "Text Overrides"
-msgstr ""
-
-#: controller/admin/settings.php:646
+#: controller/admin/settings.php:89
 msgid "+ Expand All"
 msgstr ""
 
-#: controller/admin/settings.php:660
+#: controller/admin/settings.php:104
 msgid "Save Changes"
 msgstr ""
 
-#: controller/admin/settings.php:691
+#: controller/admin/settings.php:135
 msgid "Sign-up Sheets database upgrade has been triggered."
 msgstr ""
 
-#: controller/admin/settings.php:766
+#: controller/admin/settings.php:209
+msgid "Sign-up Sheet settings have been successfully reset to default values."
+msgstr ""
+
+#: controller/admin/settings.php:280
 msgid "Settings saved."
+msgstr ""
+
+#: controller/admin/site-health.php:31
+msgid "Date Format"
+msgstr ""
+
+#: controller/admin/site-health.php:35
+msgid "Time Format"
+msgstr ""
+
+#: controller/admin/site-health.php:39
+msgid "Admin Email"
+msgstr ""
+
+#: controller/admin/site-health.php:43
+msgid "Max Execution Time"
+msgstr ""
+
+#: controller/admin/site-health.php:47
+msgid "User Agent String"
+msgstr ""
+
+#: controller/admin/site-health.php:70
+msgid "Version"
+msgstr ""
+
+#: controller/admin/site-health.php:74
+msgid "Version Type"
+msgstr ""
+
+#: controller/admin/site-health.php:78
+msgid "DB Version"
 msgstr ""
 
 #: controller/ajax.php:52
@@ -666,42 +406,79 @@ msgid "Event"
 msgstr ""
 
 #. translators: %1$s is replaced with the URL to retry
-#: controller/migrate.php:75
+#: controller/migrate.php:79
 msgid "Migration has already been completed. <a href=\"%1$s\" class=\"button\">Run Migration Again</a>"
 msgstr ""
 
-#: controller/migrate.php:599
+#: controller/migrate.php:603
 msgid "(comma-separated list of emails to be copied on sign-up confirmations/removals for this sheet)"
 msgstr ""
 
-#: controller/migrate.php:607
-#: controller/migrate.php:615
-#: controller/migrate.php:623
-#: controller/migrate.php:631
-#: controller/migrate.php:655
-#: controller/migrate.php:663
-#: controller/migrate.php:671
+#: controller/migrate.php:611
+#: controller/migrate.php:619
+#: controller/migrate.php:627
+#: controller/migrate.php:635
+#: controller/migrate.php:664
+#: controller/migrate.php:672
+#: controller/migrate.php:680
 msgid "(Global setting in Settings > Sign-up Sheets)"
 msgstr ""
 
-#: controller/migrate.php:639
-msgid "(Show sign-up spots on one line with just # of open spots and a link to sign-up if open. Global setting in Settings > Sign-up Sheets.)"
+#: controller/migrate.php:643
+#: model/meta-boxes.php:26
+#: model/meta-boxes.php:160
+msgid "Global"
 msgstr ""
 
-#: controller/migrate.php:678
+#: controller/migrate.php:644
+#: model/meta-boxes.php:161
+#: model/settings-meta-boxes.php:121
+msgid "Disabled"
+msgstr ""
+
+#: controller/migrate.php:645
+#: model/meta-boxes.php:162
+#: model/settings-meta-boxes.php:122
+msgid "Enabled"
+msgstr ""
+
+#: controller/migrate.php:646
+#: model/meta-boxes.php:163
+#: model/settings-meta-boxes.php:123
+msgid "Semi-Compact"
+msgstr ""
+
+#: controller/migrate.php:648
+#: model/meta-boxes.php:165
+#: model/settings-meta-boxes.php:119
+msgid "Show sign-up spots on one line with just # of open spots and a link to sign-up if open. Semi-Compact will also include the names of those who already signed up (assuming \"Front-end Display Names\" is not set to \"anonymous\""
+msgstr ""
+
+#: controller/migrate.php:687
+#: model/meta-boxes.php:148
+#: model/settings-meta-boxes.php:442
+msgid "Number of days before the date on the sign-up sheet that the email should be sent.  Use whole numbers, for example, to remind one day before use..."
+msgstr ""
+
+#: controller/migrate.php:687
 #: model/meta-boxes.php:150
 msgid "(If this is blank Global setting is used. Global setting in Settings > Sign-up Sheets.)"
 msgstr ""
 
-#: controller/migrate.php:686
-#: controller/migrate.php:694
-#: model/meta-boxes.php:192
-#: model/meta-boxes.php:200
+#: controller/migrate.php:695
+#: controller/migrate.php:703
+#: model/meta-boxes.php:197
+#: model/meta-boxes.php:205
 msgid "Global setting in Settings > Sign-up Sheets"
 msgstr ""
 
-#: controller/migrate.php:857
+#: controller/migrate.php:866
 msgid "Sign-up Sheets migration timed out."
+msgstr ""
+
+#: controller/post-type-base.php:92
+#: model/settings-meta-boxes.php:58
+msgid "All"
 msgstr ""
 
 #: controller/post-type-base.php:93
@@ -746,20 +523,20 @@ msgid "Email"
 msgstr ""
 
 #: controller/privacy.php:20
-#: controller/scode/sign-up-form.php:314
+#: controller/scode/sign-up-form.php:282
 #: theme-files/fdsus/sign-up-form.php:28
 msgid "First Name"
 msgstr ""
 
 #: controller/privacy.php:21
-#: controller/scode/sign-up-form.php:317
+#: controller/scode/sign-up-form.php:285
 #: theme-files/fdsus/sign-up-form.php:39
 msgid "Last Name"
 msgstr ""
 
 #: controller/privacy.php:22
-#: controller/scode/sign-up-form.php:323
-#: controller/task-table.php:186
+#: controller/scode/sign-up-form.php:291
+#: controller/task-table.php:187
 #: theme-files/fdsus/sign-up-form.php:66
 msgid "Phone"
 msgstr ""
@@ -769,69 +546,69 @@ msgstr ""
 msgid "Sign-up Sheets Plugin"
 msgstr ""
 
-#: controller/scode/sign-up-form.php:118
+#: controller/scode/sign-up-form.php:86
 msgid "Task not found."
 msgstr ""
 
-#: controller/scode/sign-up-form.php:124
+#: controller/scode/sign-up-form.php:92
 msgid "No Sign-up Form Found."
 msgstr ""
 
-#: controller/scode/sign-up-form.php:130
+#: controller/scode/sign-up-form.php:98
 msgid "No Sign-up Sheet Found."
 msgstr ""
 
-#: controller/scode/sign-up-form.php:152
-#: controller/scode/sign-up-form.php:168
-#: controller/scode/sign-up-form.php:178
+#: controller/scode/sign-up-form.php:120
+#: controller/scode/sign-up-form.php:136
+#: controller/scode/sign-up-form.php:146
 msgid "on"
 msgstr ""
 
-#: controller/scode/sign-up-form.php:267
+#: controller/scode/sign-up-form.php:235
 msgid "Sign-up nonce not valid"
 msgstr ""
 
-#: controller/scode/sign-up-form.php:275
+#: controller/scode/sign-up-form.php:243
 msgid "Sign-ups are no longer being accepted for this sheet."
 msgstr ""
 
-#: controller/scode/sign-up-form.php:279
+#: controller/scode/sign-up-form.php:247
 msgid "Sign-ups are no longer being accepted for this task."
 msgstr ""
 
-#: controller/scode/sign-up-form.php:320
-#: controller/task-table.php:184
+#: controller/scode/sign-up-form.php:288
+#: controller/task-table.php:185
 #: theme-files/fdsus/sign-up-form.php:50
 msgid "E-mail"
 msgstr ""
 
-#: controller/scode/sign-up-form.php:345
+#: controller/scode/sign-up-form.php:313
 msgid "Math Question"
 msgstr ""
 
 #. translators: %s is replaced with a comma separated list of all missing required fields
-#: controller/scode/sign-up-form.php:351
+#: controller/scode/sign-up-form.php:319
 msgid "Please complete the following required fields: %s"
 msgstr ""
 
-#: controller/scode/sign-up-form.php:363
+#: controller/scode/sign-up-form.php:331
 msgid "Please check that the reCAPTCHA field is valid."
 msgstr ""
 
-#: controller/scode/sign-up-form.php:367
+#: controller/scode/sign-up-form.php:335
 msgid "Please check that your email address is properly formatted"
 msgstr ""
 
-#: controller/scode/sign-up-form.php:369
+#: controller/scode/sign-up-form.php:337
 msgid "Whoops, it looks like your email domain may not be valid."
 msgstr ""
 
 #. translators: %s is replaced with the users response to the simple captcha
-#: controller/scode/sign-up-form.php:376
+#: controller/scode/sign-up-form.php:344
 msgid "Oh dear, 7 + 1 does not equal %s. Please try again."
 msgstr ""
 
-#: controller/scode/sign-up-form.php:380
+#: controller/scode/sign-up-form.php:348
 msgid "Sorry, your submission has been blocked."
 msgstr ""
 
@@ -858,39 +635,40 @@ msgstr ""
 msgid "You have been signed up for %s!"
 msgstr ""
 
-#: controller/task-table.php:181
+#: controller/task-table.php:182
 msgid "Name"
 msgstr ""
 
-#: controller/task-table.php:213
+#: controller/task-table.php:214
 msgid "Clear Selected"
 msgstr ""
 
-#: controller/task-table.php:213
+#: controller/task-table.php:214
 msgid "This will permanently remove all selected sign-ups for this sheet."
 msgstr ""
 
-#: controller/task-table.php:396
+#. translators: %d is replaced with the spot number
+#: controller/task-table.php:360
+msgid "#%d:"
+msgstr ""
+
+#: controller/task-table.php:403
 msgid "This will permanently remove this sign-up."
 msgstr ""
 
-#: controller/task-table.php:397
+#: controller/task-table.php:404
 msgid "Clear Spot"
 msgstr ""
 
-#: controller/task-table.php:418
-msgid "Sign up &raquo;"
-msgstr ""
-
-#: controller/task-table.php:421
+#: controller/task-table.php:471
 msgid "(empty)"
 msgstr ""
 
-#: controller/task-table.php:425
+#: controller/task-table.php:474
 msgid " - sign-ups closed"
 msgstr ""
 
-#: controller/task-table.php:497
+#: controller/task-table.php:506
 msgid "No tasks were found."
 msgstr ""
 
@@ -919,10 +697,6 @@ msgstr ""
 msgid "Delete Row"
 msgstr ""
 
-#: model/meta-boxes.php:26
-msgid "Global"
-msgstr ""
-
 #: model/meta-boxes.php:28
 msgid "False"
 msgstr ""
@@ -945,6 +719,31 @@ msgstr ""
 msgid "# of Spots"
 msgstr ""
 
+#: model/meta-boxes.php:101
+#: model/settings-meta-boxes.php:207
+msgid "Set Phone as Optional"
+msgstr ""
+
+#: model/meta-boxes.php:108
+#: model/settings-meta-boxes.php:213
+msgid "Set Address as Optional"
+msgstr ""
+
+#: model/meta-boxes.php:115
+#: model/settings-meta-boxes.php:219
+msgid "Hide Email Field"
+msgstr ""
+
+#: model/meta-boxes.php:122
+#: model/settings-meta-boxes.php:225
+msgid "Hide Phone Field"
+msgstr ""
+
+#: model/meta-boxes.php:129
+#: model/settings-meta-boxes.php:231
+msgid "Hide Address Fields"
+msgstr ""
+
 #: model/meta-boxes.php:136
 msgid "Sheet Specific BCC"
 msgstr ""
@@ -953,12 +752,355 @@ msgstr ""
 msgid "Comma-separated list of emails to be copied on confirmations/removals"
 msgstr ""
 
-#: model/meta-boxes.php:156
-msgid "Compact Sign-ups"
+#: model/meta-boxes.php:144
+#: model/settings-meta-boxes.php:439
+msgid "Reminder Schedule"
 msgstr ""
 
-#: model/meta-boxes.php:197
+#: model/meta-boxes.php:156
+#: model/settings-meta-boxes.php:116
+msgid "Compact Sign-up Mode"
+msgstr ""
+
+#: model/meta-boxes.php:170
+#: model/settings-meta-boxes.php:145
+msgid "Enable Task Checkboxes"
+msgstr ""
+
+#: model/meta-boxes.php:178
+#: model/settings-meta-boxes.php:129
+msgid "Enable task sign-up limit"
+msgstr ""
+
+#: model/meta-boxes.php:186
+#: model/settings-meta-boxes.php:137
+msgid "Enable contiguous task sign-up limit"
+msgstr ""
+
+#: model/meta-boxes.php:202
 msgid "Reminder Email Message"
+msgstr ""
+
+#: model/settings-meta-boxes.php:85
+#: model/sheet-base.php:201
+msgid "Sign-up Sheet"
+msgstr ""
+
+#: model/settings-meta-boxes.php:89
+msgid "Sheet order on Front-end"
+msgstr ""
+
+#: model/settings-meta-boxes.php:96
+msgid "Show All Sign-up Data Fields on Front-end"
+msgstr ""
+
+#: model/settings-meta-boxes.php:99
+msgid "WARNING: Sign-up sheet table will appear much like the table when sign-ups are viewed via the admin. This option will potentially display personal user information on the frontend like email address and phone.  This option is best used if you are using the [sign_up_sheet] short code within a password protected area. (This also overrides the \"Front-end Display Names\" option and displays all as full names.)"
+msgstr ""
+
+#: model/settings-meta-boxes.php:103
+msgid "Front-end Display Names"
+msgstr ""
+
+#: model/settings-meta-boxes.php:106
+msgid "How the user's name should be displayed on the front-end after they sign-up"
+msgstr ""
+
+#: model/settings-meta-boxes.php:110
+msgid "Filled"
+msgstr ""
+
+#: model/settings-meta-boxes.php:110
+msgid "anonymous"
+msgstr ""
+
+#: model/settings-meta-boxes.php:132
+msgid "Prevent users from being able to sign-up for a task more than once.  This is checked by email address."
+msgstr ""
+
+#: model/settings-meta-boxes.php:140
+msgid "Prevent users from being able to sign-up for a task directly before or after a task for which they have already signed up.  This is checked by email address."
+msgstr ""
+
+#: model/settings-meta-boxes.php:148
+msgid "Allow check boxes on signup line items that allow user to sign up for multiple tasks."
+msgstr ""
+
+#: model/settings-meta-boxes.php:153
+msgid "Enable Spot Lock"
+msgstr ""
+
+#: model/settings-meta-boxes.php:156
+msgid "Spot will be locked and held for current user for 3 minutes when they access the sign-up form page.  Spot Lock is available when signing up for a single task at a time."
+msgstr ""
+
+#: model/settings-meta-boxes.php:161
+msgid "Hide self-removal from Sign-up Sheet"
+msgstr ""
+
+#: model/settings-meta-boxes.php:164
+msgid "Hides the \"Remove\" link from the sign-up form if users were logged in when they signed up. This is always hidden if \"Front-end Display Names\" is set to \"anonymous\"."
+msgstr ""
+
+#: model/settings-meta-boxes.php:169
+msgid "Show Filled Spots in Admin Edit Sheet"
+msgstr ""
+
+#: model/settings-meta-boxes.php:172
+msgid "Show names and count of filled spots in the admin Edit Sheet screen."
+msgstr ""
+
+#: model/settings-meta-boxes.php:177
+msgid "Custom Task Fields"
+msgstr ""
+
+#: model/settings-meta-boxes.php:196
+msgid "Sign-up Form"
+msgstr ""
+
+#: model/settings-meta-boxes.php:200
+msgid "Show \"Remember Me\" checkbox"
+msgstr ""
+
+#: model/settings-meta-boxes.php:237
+msgid "Disable User Auto-populate"
+msgstr ""
+
+#: model/settings-meta-boxes.php:240
+msgid "By default, for users that are logged in, their name and email auto-populates on sign-up form when available. This option disables that behavior."
+msgstr ""
+
+#: model/settings-meta-boxes.php:244
+msgid "Disable Mail Check Validation"
+msgstr ""
+
+#: model/settings-meta-boxes.php:247
+msgid "Validation includes a JS check for standard email formatting, possible incorrect domains with suggestions as well as an MX record check on the domain to confirm it is setup to receive emails"
+msgstr ""
+
+#: model/settings-meta-boxes.php:251
+msgid "Sign-up Success Message Receipt"
+msgstr ""
+
+#: model/settings-meta-boxes.php:254
+msgid "Displays a receipt below the sign-up success message which includes a copy of all the task details and all fields they entered in the sign-up form. Default: `unchecked`"
+msgstr ""
+
+#: model/settings-meta-boxes.php:259
+msgid "Custom Sign-up Fields"
+msgstr ""
+
+#: model/settings-meta-boxes.php:280
+msgid "Captcha and Spam Prevention"
+msgstr ""
+
+#: model/settings-meta-boxes.php:284
+msgid "Disable honeypot"
+msgstr ""
+
+#: model/settings-meta-boxes.php:287
+msgid "A honeypot is a less-invasive technique to reduce SPAM submission using a hidden field on the sign-up form.  It can be used in place of or alongside the captcha."
+msgstr ""
+
+#: model/settings-meta-boxes.php:290
+msgid "Disable all Captcha"
+msgstr ""
+
+#: model/settings-meta-boxes.php:292
+msgid "Will disable all captcha even if you have reCAPTCHA enabled below"
+msgstr ""
+
+#: model/settings-meta-boxes.php:293
+msgid "Will replace the default simple captcha validation"
+msgstr ""
+
+#: model/settings-meta-boxes.php:294
+#: model/settings-meta-boxes.php:295
+msgid "From your account at https://www.google.com/recaptcha/"
+msgstr ""
+
+#: model/settings-meta-boxes.php:302
+msgid "Confirmation E-mail"
+msgstr ""
+
+#: model/settings-meta-boxes.php:306
+#: model/settings-meta-boxes.php:370
+msgid "Enable"
+msgstr ""
+
+#: model/settings-meta-boxes.php:314
+#: model/settings-meta-boxes.php:446
+#: model/settings-meta-boxes.php:505
+msgid "Subject"
+msgstr ""
+
+#. translators: %s is replaced with the default subject
+#: model/settings-meta-boxes.php:318
+#: model/settings-meta-boxes.php:450
+#: model/settings-meta-boxes.php:509
+msgid "If blank, defaults to... \"%s\""
+msgstr ""
+
+#: model/settings-meta-boxes.php:322
+#: model/settings-meta-boxes.php:454
+#: model/settings-meta-boxes.php:513
+msgid "From E-mail Address"
+msgstr ""
+
+#: model/settings-meta-boxes.php:325
+#: model/settings-meta-boxes.php:457
+#: model/settings-meta-boxes.php:516
+msgid "If blank, defaults to WordPress email on file under Settings > General"
+msgstr ""
+
+#: model/settings-meta-boxes.php:329
+#: model/settings-meta-boxes.php:461
+msgid "BCC"
+msgstr ""
+
+#: model/settings-meta-boxes.php:332
+#: model/settings-meta-boxes.php:464
+msgid "Comma separate for multiple email addresses"
+msgstr ""
+
+#: model/settings-meta-boxes.php:349
+#: model/settings-meta-boxes.php:389
+#: model/settings-meta-boxes.php:479
+msgid "Variables that can be used in template..."
+msgstr ""
+
+#: model/settings-meta-boxes.php:350
+#: model/settings-meta-boxes.php:390
+#: model/settings-meta-boxes.php:480
+msgid "Multi-line list of sign-up details such as date, sheet title, task title"
+msgstr ""
+
+#: model/settings-meta-boxes.php:351
+#: model/settings-meta-boxes.php:391
+#: model/settings-meta-boxes.php:481
+msgid "First name of user that signed up"
+msgstr ""
+
+#: model/settings-meta-boxes.php:352
+#: model/settings-meta-boxes.php:392
+#: model/settings-meta-boxes.php:482
+msgid "Last name of user that signed up"
+msgstr ""
+
+#: model/settings-meta-boxes.php:353
+#: model/settings-meta-boxes.php:393
+#: model/settings-meta-boxes.php:483
+msgid "Email of user that signed up"
+msgstr ""
+
+#: model/settings-meta-boxes.php:354
+#: model/settings-meta-boxes.php:394
+#: model/settings-meta-boxes.php:484
+msgid "Name of site as defined in Settings > General > Site Title"
+msgstr ""
+
+#: model/settings-meta-boxes.php:355
+#: model/settings-meta-boxes.php:395
+#: model/settings-meta-boxes.php:485
+msgid "URL of site"
+msgstr ""
+
+#: model/settings-meta-boxes.php:356
+msgid "Link to remove sign-up"
+msgstr ""
+
+#: model/settings-meta-boxes.php:366
+msgid "Removal Confirmation E-mail"
+msgstr ""
+
+#: model/settings-meta-boxes.php:405
+msgid "Not Scheduled"
+msgstr ""
+
+#: model/settings-meta-boxes.php:418
+msgid "Reminder E-mail"
+msgstr ""
+
+#: model/settings-meta-boxes.php:418
+msgid "Pro Feature"
+msgstr ""
+
+#: model/settings-meta-boxes.php:418
+msgid "Pro"
+msgstr ""
+
+#: model/settings-meta-boxes.php:422
+msgid "Enable Reminders"
+msgstr ""
+
+#. translators: %s is replaced with the timestamp of the next reminder cron scheduled
+#: model/settings-meta-boxes.php:427
+msgid "Next scheduled reminder check: %s"
+msgstr ""
+
+#: model/settings-meta-boxes.php:430
+msgid "Your site will check hourly to see if there are reminders that need to be sent using the"
+msgstr ""
+
+#: model/settings-meta-boxes.php:431
+msgid "WordPress Cron"
+msgstr ""
+
+#: model/settings-meta-boxes.php:433
+msgid "If you just enabled/disabled this, you may need to refresh this page to see the updated \"Next scheduled reminder\""
+msgstr ""
+
+#: model/settings-meta-boxes.php:442
+msgid "This field is required."
+msgstr ""
+
+#: model/settings-meta-boxes.php:494
+msgid "Status E-mail"
+msgstr ""
+
+#: model/settings-meta-boxes.php:498
+msgid "Enable Status E-mail"
+msgstr ""
+
+#: model/settings-meta-boxes.php:501
+msgid "Shows all signups for a sheet.  Sent when a user adds or removes a signup from the frontend."
+msgstr ""
+
+#: model/settings-meta-boxes.php:520
+msgid "Send to main admin emails"
+msgstr ""
+
+#: model/settings-meta-boxes.php:523
+msgid "E-mail address specified under Settings > General"
+msgstr ""
+
+#: model/settings-meta-boxes.php:527
+msgid "Send to \"Sheet BCC\" recipients"
+msgstr ""
+
+#: model/settings-meta-boxes.php:530
+msgid "These addresses will be added as a recipient only for sheets on which they are assigned."
+msgstr ""
+
+#: model/settings-meta-boxes.php:538
+msgid "Advanced"
+msgstr ""
+
+#: model/settings-meta-boxes.php:546
+msgid "Reset All Settings"
+msgstr ""
+
+#: model/settings-meta-boxes.php:549
+#: model/settings-meta-boxes.php:555
+msgid "This will erase any custom configurations you have made on this page and reset them back to the defaults. This action cannot be undone."
+msgstr ""
+
+#: model/settings-meta-boxes.php:554
+msgid "Are you sure?"
+msgstr ""
+
+#: model/settings-meta-boxes.php:564
+msgid "Text Overrides"
 msgstr ""
 
 #: model/settings.php:36
@@ -981,7 +1123,23 @@ msgstr ""
 msgid "Task Title Label"
 msgstr ""
 
-#: model/sheet-base.php:272
+#: model/settings/sheet-order.php:23
+msgid "Date (ASC)"
+msgstr ""
+
+#: model/settings/sheet-order.php:28
+msgid "Date (DESC)"
+msgstr ""
+
+#: model/settings/sheet-order.php:33
+msgid "Sheet ID (ASC)"
+msgstr ""
+
+#: model/settings/sheet-order.php:38
+msgid "Sheet ID (DESC)"
+msgstr ""
+
+#: model/sheet-base.php:271
 msgid " (Copy)"
 msgstr ""
 
@@ -1035,6 +1193,10 @@ msgstr ""
 
 #: model/task-base.php:280
 msgid "Error deleting task."
+msgstr ""
+
+#: model/task-base.php:484
+msgid "Sign up &raquo;"
 msgstr ""
 
 #: theme-files/archive-dlssus_sheet.php:34

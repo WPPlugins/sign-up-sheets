@@ -50,6 +50,18 @@ if (!class_exists('\FDSUS\Main')):
 
         public function __construct()
         {
+            /**
+             * Disables the migration process for the plugin
+             *
+             * @var bool
+             *
+             * @api
+             * @since 2.2.7
+             */
+            if (!defined('FDSUS_DISABLE_MIGRATE_2_0_to_2_1')) {
+                define('FDSUS_DISABLE_MIGRATE_2_0_to_2_1', false);
+            }
+
             global $wpdb;
             Notice::instance(array('frontendFilter' => Id::PREFIX . '_notices'));
             Settings::instance();
@@ -63,6 +75,7 @@ if (!class_exists('\FDSUS\Main')):
             new \FDSUS\Controller\Ajax();
             new \FDSUS\Controller\Block(__DIR__);
             new \FDSUS\Controller\MailCustomization();
+            new \FDSUS\Controller\Cache();
             if (is_admin() || defined('FD_UNIT_TEST')) { // TODO keep?  or move all non-admin specific things like save actions into proper controller
                 new \FDSUS\Controller\Admin();
                 new \FDSUS\Controller\Admin\Dashboard();
@@ -71,6 +84,7 @@ if (!class_exists('\FDSUS\Main')):
                 new \FDSUS\Controller\Admin\ManageSignups();
                 new \FDSUS\Controller\Admin\EditSheet();
                 new \FDSUS\Controller\Admin\Export();
+                new \FDSUS\Controller\Admin\SiteHealth();
             } else {
                 new \FDSUS\Controller\Scode\SignUpForm();
                 new \FDSUS\Controller\Scode\SignUpSheet();

@@ -62,8 +62,7 @@ class Help
 
         echo '
             <div class="wrap dls_sus">
-                <div id="icon-dls-sus" class="icon32"><br /></div>
-                <h2>' . esc_html__('Sign-up Sheets', 'fdsus') . (Id::isPro() ? ' <sup class="dls-sus-pro">Pro</sup>' : '') . ' ' . esc_html__('Help', 'fdsus') . '</h2>
+                <h1 class="wp-heading-inline">' . esc_html__('Sign-up Sheets', 'fdsus') . (Id::isPro() ? ' <sup class="dls-sus-pro">Pro</sup>' : '') . ' ' . esc_html__('Help', 'fdsus') . '</h1>
         ';
 
         if (is_wp_error($mail_result)) {
@@ -71,7 +70,7 @@ class Help
                 . implode('</p></div><div class="error"><p>', $mail_result->get_error_messages())
                 . '</p></div>';
         } elseif ($mail_result === true) {
-            echo '<div class="updated"><p>Test email successfully sent by WordPress.</p></div>';
+            echo '<div class="updated"><p>' . esc_html__('Test email successfully sent by WordPress.', 'fdsus') . '</p></div>';
         }
         ?>
 
@@ -142,90 +141,67 @@ class Help
         $migrationDisplay = print_r($migrate->getOverview(), true);
 
         // Output System Information
-        echo '
-            <h3>System Information</h3>
-            <p>Details about your system are compiled below.  We may request this information to help us troubleshoot your support request.</p>
-            <textarea readonly="readonly" class="dls-sus-system-info" rows="25" onclick="this.focus(); this.select();">### Begin System Information ###
+        ?>
 
-    -- General Settings
-    Site URL:               ' . site_url() . '
-    Home URL:               ' . home_url() . '
-    Is Multisite:           ' . (is_multisite() ? 'Yes' : 'No') . '
-    WordPress Version:      ' . get_bloginfo('version') . '
-    Permalink Structure:    ' . get_option('permalink_structure') . '
-    Admin Email:            ' . get_option('admin_email') . '
-    Date Format:            ' . get_option('date_format') . '
-    Time Format:            ' . get_option('time_format') . '
-    Time Zone String:       ' . get_option('timezone_string') . '
+        <h3><?php esc_html_e('System Information', 'fdsus') ?></h3>
+        <p><?php echo sprintf('%s <strong><a href="%s">%s</a></strong>',
+                esc_html__(
+                    'We may request this information to help us troubleshoot your support request. You can now find this under',
+                    'fdsus'
+                ),
+                admin_url('site-health.php?tab=debug'),
+                esc_html__('Tools > Site Health > Info', 'fdsus')
+            ) ?></p>
+        <textarea readonly="readonly" class="dls-sus-system-info" rows="1" onclick="this.focus(); this.select();"><?php esc_html_e('System information has moved to Tools > Site Health > Info', 'fdsus') ?></textarea>
 
-    -- Theme Information
-    Name:                   ' . $theme->name . '
-    Version:                ' . $theme->version . '
-    Author:                 ' . $theme->display('Author', false) . '
-    Author URI:             ' . $theme->display('AuthorURI') . '
-    Parent:                 ' . $theme->parent_theme . '
-
-    -- System and User Information
-    PHP Version:            ' . phpversion() . '
-    User Agent String:      ' . $_SERVER['HTTP_USER_AGENT'] . '
-    Software:               ' . $_SERVER['SERVER_SOFTWARE'] . '
-    Max Execution Time:     ' . ini_get('max_execution_time') . ' seconds
-
-    -- Active WordPress Plugins
-    ' . $plugins_display . '
-
-    -- Sign-up Sheets Settings
-    ' . $sus_options_display['oneline'] . '
-
-    -- Sign-up Sheets Additional Settings
-    ' . $sus_options_display['multiline'] . '
-
-    -- 2.0-2.1 Migration
-    ' . $migrationDisplay . '
-
-    ### End System Information ###</textarea>
-        ';
-
-
+        <?php
         $from = get_option('dls_sus_email_from');
         if (empty($from)) {
             $from = get_bloginfo('admin_email');
         }
-        echo '
-            <h3>Email Test</h3>
-            <p>Having trouble with emails sending on your site? Use this quick for to test your site with sending emails to different recipients.</p>
-            <p>If the test email is successfully sent by WordPress, but still not being received...</p>
+        ?>
+            <h3><?php esc_html_e('Email Test', 'fdsus') ?></h3>
+            <p><?php esc_html_e('Having trouble with emails sending on your site? Use this quick for to test your site with sending emails to different recipients.', 'fdsus') ?></p>
+            <p><?php esc_html_e('If the test email is successfully sent by WordPress, but still not being received...', 'fdsus') ?></p>
             <ol>
-                <li>Ask the recipient to check their SPAM mailbox or SPAM filters.  Your "From" address may need to be added to their list of safe senders.</li>
-                <li>Check with your host to see if they can trace emails being sent from your site.  It is possible your emails are being delayed or blacklisted by your recipient\'s mail host.</li>
-                <li>Try sending email via SMTP instead by using a plugin like <a href="https://wordpress.org/plugins/easy-wp-smtp/" target="_blank">Easy WP SMTP</a>.</li>
-                <li>Try sending email via a 3rd party service like <a href="https://www.mailgun.com/" target="_blank">Mailgun</a> with the <a href="https://wordpress.org/plugins/mailgun/" target="_blank">Mailgun for WordPress plugin</a></li>
+                <li><?php esc_html_e('Ask the recipient to check their SPAM mailbox or SPAM filters.  Your "From" address may need to be added to their list of safe senders.', 'fdsus') ?></li>
+                <li><?php esc_html_e('Check with your host to see if they can trace emails being sent from your site.  It is possible your emails are being delayed or blacklisted by your recipient\'s mail host.', 'fdsus') ?></li>
+                <li><?php echo sprintf(
+                    /* translators: %s is replaced with a link to an SMTP plugin */
+                        esc_html__('Try sending email via SMTP instead by using a plugin like %s.', 'fdsus'),
+                        '<a href="https://wordpress.org/plugins/easy-wp-smtp/">Easy WP SMTP</a>'
+                    ) ?></li>
+                <li><?php echo sprintf(
+                    /* translators: %1$s is replaced with a link to Mailgun and %2$s is replaced with a link to the Mailgun WordPress plugin */
+                        esc_html__('Try sending email via a 3rd party service like %1$s with the %2$s', 'fdsus'),
+                        '<a href="https://www.mailgun.com/">Mailgun</a>',
+                        '<a href="https://wordpress.org/plugins/mailgun/">Mailgun for WordPress plugin</a>'
+                    ) ?></li>
             </ol>
-            <form method="post" action="' . $_SERVER['REQUEST_URI'] . '" class="dlssus-email-test">
+            <form method="post" action="<?php echo $_SERVER['REQUEST_URI'] ?>" class="dlssus-email-test">
                 <fieldset>
                     <p>
-                        <label for="from">From</label><br />
-                        <input type="email" name="from" id="from" value="' . $from . '" />
+                        <label for="from"><?php esc_html_e('From', 'fdsus') ?></label><br />
+                        <input type="email" name="from" id="from" value="<?php echo esc_attr($from) ?>" />
                     </p>
                     <p>
-                        <label for="recipient">To</label><br />
+                        <label for="recipient"><?php esc_html_e('To', 'fdsus') ?></label><br />
                         <input type="email" name="recipient" id="recipient" value="" />
                     </p>
                     <p>
-                        <label>Message</label><br />
-                        <textarea name="message" rows="3">This is a test email.</textarea>
+                        <label><?php esc_html_e('Message', 'fdsus') ?></label><br />
+                        <textarea name="message" rows="3"><?php esc_html_e('This is a test email.', 'fdsus') ?></textarea>
                     </p>
                     <p>
                         <input type="checkbox" name="return_path" id="return_path" value="true" checked="checked" />
-                        <label for="return_path">Send bounced messages to "From" address</label>
+                        <label for="return_path"><?php esc_html_e('Send bounced messages to "From" address', 'fdsus') ?></label>
                     </p>
                     <input type="hidden" name="mode" value="submitted" />
-                    <input type="submit" value="Send" class="button" />
+                    <input type="submit" value="<?php esc_attr_e('Send', 'fdsus') ?>" class="button" />
                 </fieldset>
             </form>
-        ';
-
-        echo '</div><!-- .wrap -->';
+        </div><!-- .wrap -->
+        <?php
     }
 
     /**

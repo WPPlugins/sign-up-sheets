@@ -368,6 +368,7 @@ class TaskBase extends Base
      */
     public function getFilledSpotCount()
     {
+        $this->getSignups();
         return count($this->signups);
     }
 
@@ -378,6 +379,7 @@ class TaskBase extends Base
      */
     public function getOpenSpotCount()
     {
+        $this->getSignups();
         return $this->dlssus_qty - $this->getFilledSpotCount();
     }
 
@@ -468,6 +470,28 @@ class TaskBase extends Base
 
         return $sheet->dlssus_use_task_dates && $this->dlssus_date
             && strtotime($this->dlssus_date . ' 23:59:59') < current_time('timestamp');
+    }
+
+    /**
+     * Get Sign-up Link
+     *
+     * @param string $linkText override the default link text
+     *
+     * @return string
+     */
+    public function getSignupLink($linkText = '') {
+        if (empty($linkText)) {
+            $linkText = esc_html__('Sign up &raquo;', 'fdsus');
+        }
+
+        return sprintf(
+            '<a href="%s">%s</a>',
+            add_query_arg(
+                array('task_id' => $this->ID),
+                remove_query_arg(array('action', 'status', 'tasks', 'signups', 'remove_spot_task_id', '_susnonce'))
+            ),
+            $linkText
+        );
     }
 
     /**

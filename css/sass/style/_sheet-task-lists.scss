@@ -57,7 +57,7 @@ table.dls-sus-tasks {
         font-weight: normal;
     }
 
-    .dls-sus-spot-1 {
+    .fdsus-task-first-row {
         th, td {
             border-top: 1px solid #ccc;
         }
@@ -70,6 +70,11 @@ table.dls-sus-tasks {
     .dls-sus-task-expired {
         th, td {
             background: #f2f2f2;
+            color: #000;
         }
     }
+}
+
+.fdsus-signup-availability {
+    font-size: 0.8em;
 }

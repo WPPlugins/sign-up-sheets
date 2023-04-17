@@ -40,6 +40,9 @@ class Migrate extends MigrateParent
     /** @var array  */
     private $tablesExist = array();
 
+    /** @var \wpdb  */
+    private $wpdb;
+
     public function __construct()
     {
         global $wpdb;
@@ -47,6 +50,7 @@ class Migrate extends MigrateParent
         $this->data = new Data();
         $this->statusKey = Id::PREFIX . '_migrate_2.0_to_2.1';
         $this->timeout = new TimeoutHandler();
+        parent::__construct();
     }
 
     /**
@@ -631,12 +635,17 @@ class Migrate extends MigrateParent
                 'note' => esc_html__('(Global setting in Settings > Sign-up Sheets)', 'fdsus'),
             ),
             array(
-                'name' => 'Compact Sign-ups',
+                'name' => 'Compact Sign-up Mode',
                 'slug' => 'compact_signups',
                 'type' => 'dropdown',
                 'group' => 'settings',
-                'options' => $true_false,
-                'note' => esc_html__('(Show sign-up spots on one line with just # of open spots and a link to sign-up if open. Global setting in Settings > Sign-up Sheets.)', 'fdsus'),
+                'options' => array(
+                    ''      => esc_html__('Global', 'fdsus'),
+                    'false' => esc_html__('Disabled', 'fdsus'),
+                    'true'  => esc_html__('Enabled', 'fdsus'),
+                    'semi'  => esc_html__('Semi-Compact', 'fdsus'),
+                ),
+                'note' => esc_html__('Show sign-up spots on one line with just # of open spots and a link to sign-up if open. Semi-Compact will also include the names of those who already signed up (assuming "Front-end Display Names" is not set to "anonymous"', 'fdsus'),
             ),
             array(
                 'name' => 'Use task dates instead',

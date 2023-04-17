@@ -36,22 +36,26 @@ class TaskTable
         $row = new TaskTableRow($signupId, $taskId, $rowClass);
         $this->rows[] = $row;
 
-        return $this->arrayKeyLast($this->rows);
+        return $this->getLastRowKey();
     }
 
     /**
      * Add row cell
      *
-     * @param int    $rowKey
-     * @param string $slug
-     * @param string $value
-     * @param string $class
-     * @param int    $colspan
-     * @param int    $rowspan
-     * @param string $element 'td' or 'th'
+     * @param int|string $rowKey  if 'auto', use getLastRowKey
+     * @param string     $slug
+     * @param string     $value
+     * @param string     $class
+     * @param int        $colspan
+     * @param int        $rowspan
+     * @param string     $element 'td' or 'th'
      */
     public function addRowCell($rowKey, $slug, $value, $class = '', $colspan = 1, $rowspan = 1, $element = 'td')
     {
+        if ($rowKey === 'auto') {
+            $rowKey = $this->getLastRowKey();
+        }
+
         /**
          * Filter task table task cell slug
          *
@@ -122,6 +126,8 @@ class TaskTable
     }
 
     /**
+     * Get last key from an array
+     *
      * @param array $array
      *
      * @return int|string|null|void
@@ -131,6 +137,16 @@ class TaskTable
         if (!empty($array)) {
             return key(array_slice($array, -1, 1, true));
         }
+    }
+
+    /**
+     * Get last row key
+     *
+     * @return int|string|null
+     */
+    public function getLastRowKey()
+    {
+        return $this->arrayKeyLast($this->rows);
     }
 
 }

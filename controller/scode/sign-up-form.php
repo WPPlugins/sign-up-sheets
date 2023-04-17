@@ -36,13 +36,12 @@ class SignUpForm extends Base
         add_shortcode('sign_up_form', array(&$this, 'shortcode'));
 
         add_action('init', array(&$this, 'maybeProcessSignupForm'), 9);
-        add_action('fdsus_after_add_signup', array(&$this, 'afterAddSignup'), 9, 1);
     }
 
     /**
      * Enqueue plugin css and js files
      */
-    function addCssAndJsToSignUp()
+    public function addCssAndJsToSignUp()
     {
         wp_enqueue_script('jquery');
         wp_enqueue_style(Id::PREFIX . '-style');
@@ -53,37 +52,6 @@ class SignUpForm extends Base
 
         if (Settings::isRecaptchaEnabled()) {
             wp_enqueue_script('fdsus-recaptcha');
-        }
-    }
-
-    /**
-     * Clears the cache for the sheet the signup is associated with
-     *
-     * @param int $signupId
-     */
-    function afterAddSignup($signupId)
-    {
-        if ($signupId) {
-            $taskId = wp_get_post_parent_id($signupId);
-            if ($taskId) {
-                $sheetId = wp_get_post_parent_id($taskId);
-                if ($sheetId) {
-                    // W3 Total Cache
-                    if (function_exists('w3tc_flush_post')) {
-                        w3tc_flush_post($sheetId);
-                    }
-                    // WP Super Cache
-                    if (function_exists('wpsc_delete_post_cache')) {
-                        wpsc_delete_post_cache($sheetId);
-                    }
-                    // WP-Optimize
-                    if (class_exists('WPO_Page_Cache')) {
-                        \WPO_Page_Cache::delete_single_post_cache($sheetId);
-                    }
-                    // LiteSpeed Cache
-                    do_action('litespeed_purge_post', $sheetId);
-                }
-            }
         }
     }
 
@@ -410,23 +378,30 @@ class SignUpForm extends Base
 
                     $signup = new SignupModel();
                     $signupId = $signup->add($_POST, $taskId);
-                    if ($signupId) {
-                        /**
-                         * Action that runs after the signup is successfully added
-                         *
-                         * @param int $signupId
-                         *
-                         * @api
-                         * @since 2.2
-                         */
-                        do_action('fdsus_after_add_signup', $signupId);
-                    }
 
                     $task = new TaskModel($taskId);
                     $successTaskIds[] = (int)$taskId;
                     $successSignupIds[] = (int)$signupId;
 
-                    if (!empty($_POST['signup_email'])) {
+                    $sendSignupConfirmationEmail = !empty($_POST['signup_email']);
+                    /**
+                     * Filter the flag to send the confirmation email on sign-up
+                     *
+                     * @param bool        $sendSignupConfirmationEmail
+                     * @param SheetModel  $sheet
+                     * @param TaskModel   $task
+                     * @param SignupModel $signup
+                     *
+                     * @return bool
+                     *
+                     * @since 2.2.7
+                     */
+                    $sendSignupConfirmationEmail = apply_filters(
+                        'fdsus_send_signup_confirmation_email',
+                        $sendSignupConfirmationEmail, $sheet, $task, $signup
+                    );
+
+                    if ($sendSignupConfirmationEmail) {
                         $this->mail->send($_POST['signup_email'], $sheet, $task, $signupId, 'signup');
                     }
                 }

@@ -189,4 +189,28 @@ class Settings extends SettingsParent
     {
         return Id::isPro() ? Id::PRO_PLUGIN_BASENAME : Id::FREE_PLUGIN_BASENAME;
     }
+
+    /**
+     * Is confirmation email enabled?
+     * This method is the source of truth for this option including default value if not set
+     *
+     * @return bool
+     */
+    public static function isConfirmationEmailEnabled()
+    {
+        $option = get_option('fdsus_enable_confirmation_email');
+        return $option === false || $option === 'true';
+    }
+
+    /**
+     * Is removal confirmation email enabled?
+     * This method is the source of truth for this option including default value if not set
+     *
+     * @return bool
+     */
+    public static function isRemovalConfirmationEmailEnabled()
+    {
+        $option = get_option('fdsus_enable_removal_confirmation_email');
+        return $option === false || $option === 'true';
+    }
 }

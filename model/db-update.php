@@ -56,10 +56,12 @@ class DbUpdate
      */
     public function asyncUpdate()
     {
-        // Migrate 2.0 to 2.1
-        $migrate = new Migrate();
-        if (!$migrate->isComplete()) {
-            $migrate->run();
+        if (!FDSUS_DISABLE_MIGRATE_2_0_to_2_1) {
+            // Migrate 2.0 to 2.1
+            $migrate = new Migrate();
+            if (!$migrate->isComplete()) {
+                $migrate->run();
+            }
         }
     }
 
@@ -113,12 +115,14 @@ class DbUpdate
             );
         }
 
-        // Migrate 2.0 to 2.1
-        $migrate = new Migrate();
-        $status = $migrate->getStatus();
-        if (get_option($status['state']) != 'complete') {
-            delete_transient(Id::PREFIX . '_migration_timeout_rerun_count');
-            $this->scheduleAsyncUpdate();
+        if (!FDSUS_DISABLE_MIGRATE_2_0_to_2_1) {
+            // Migrate 2.0 to 2.1
+            $migrate = new Migrate();
+            $status = $migrate->getStatus();
+            if (get_option($status['state']) != 'complete') {
+                delete_transient(Id::PREFIX . '_migration_timeout_rerun_count');
+                $this->scheduleAsyncUpdate();
+            }
         }
 
         // Update capabilities

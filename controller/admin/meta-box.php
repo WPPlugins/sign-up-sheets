@@ -23,7 +23,8 @@
  *          'options'  => array(), // optional array for select and multi-checbox/radio type fields
  *          'order'    => 10, // sort order
  *          'class'    => 'some-class' // adds class to surrounding <tr> element
- *          'disabled' => false // mark input field as disabled
+ *          'disabled' => false, // mark input field as disabled
+ *          'value'    => '' // optional value that would override the default get_option() value pulled in this class
  *      )
  * ));
  *
@@ -167,7 +168,7 @@ class MetaBox
         if (!isset($o['options'])) {
             $o['options'] = isset($o[4]) ? $o[4] : array();
         }
-        $value = (!empty($value)) ? $value : get_option($o['name']);
+        $value = (!empty($value)) ? $value : (isset($o['value']) ? $o['value'] : get_option($o['name']));
         $disabled = !empty($o['disabled']) ? ' disabled' : '';
 
         // Output by type
@@ -208,11 +209,12 @@ class MetaBox
                 break;
             case 'button':
                 echo sprintf(
-                    '<a href="%s" class="button button-secondary %s" id="%s"%s>%s</a>',
+                    '<a href="%s" class="button button-secondary %s" id="%s"%s%s>%s</a>',
                     $o['options']['href'],
-                    (!empty($o['options']['class'])) ? $o['options']['class'] : null,
+                    (!empty($o['options']['class'])) ? esc_attr($o['options']['class']) : null,
                     $o['name'],
-                    (!empty($o['options']['target'])) ? ' target="' . $o['options']['target'] . '"' : null,
+                    (!empty($o['options']['target'])) ? ' target="' . esc_attr($o['options']['target']) . '"' : null,
+                    (!empty($o['options']['onclick'])) ? ' onclick="' . esc_attr($o['options']['onclick']) . '"' : null,
                     $o['label']
                 );
                 break;

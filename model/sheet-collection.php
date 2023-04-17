@@ -6,6 +6,7 @@
 namespace FDSUS\Model;
 
 use FDSUS\Id;
+use FDSUS\Model\Settings\SheetOrder;
 use FDSUS\Model\Sheet as SheetModel;
 use WP_Post;
 use WP_Query;
@@ -25,14 +26,16 @@ class SheetCollection extends SheetCollectionParent
     public $sortMetaKey = '';
 
     /** @var string  */
-    public $sortDir = 'DESC';
+    public $sortDir = 'ASC';
 
     /**
      * Constructor
      */
     public function __construct()
     {
-        $this->sortMetaKey = (intval(get_option('dls_sus_sheet_order')) === 0) ? 'dlssus_end_date' : 'ID';
+        $sheetOrder = new SheetOrder();
+        $this->sortDir = $sheetOrder->direction();
+        $this->sortMetaKey = $sheetOrder->sortBy();
 
         parent::__construct();
 
@@ -96,11 +99,18 @@ class SheetCollection extends SheetCollectionParent
      */
     public function sortSheets($a, $b)
     {
-        $t1 = strtotime(is_array($a) ? $a[$this->sortMetaKey] : $a->{$this->sortMetaKey});
-        $t2 = strtotime(is_array($b) ? $b[$this->sortMetaKey] : $b->{$this->sortMetaKey});
-        if ($t1 == $t2) {
+        $valueA = is_array($a) ? $a[$this->sortMetaKey] : $a->{$this->sortMetaKey};
+        $valueB = is_array($b) ? $b[$this->sortMetaKey] : $b->{$this->sortMetaKey};
+        if ($this->sortMetaKey === 'ID') {
+            $compA = (int)$valueA;
+            $compB = (int)$valueB;
+        } else {
+            $compA = strtotime($valueA);
+            $compB = strtotime($valueB);
+        }
+        if ($compA == $compB) {
             return 0;
         }
-        return (strtoupper($this->sortDir) == 'ASC' ? ($t1 < $t2) : ($t1 > $t2)) ? -1 : 1;
+        return (strtoupper($this->sortDir) === 'DESC' ? ($compA < $compB) : ($compA > $compB)) ? -1 : 1;
     }
 }

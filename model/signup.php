@@ -277,6 +277,18 @@ class Signup extends SignupParent
             }
         }
 
+        if ($signupId) {
+            /**
+             * Action that runs after the signup is successfully added
+             *
+             * @param int $signupId
+             *
+             * @api
+             * @since 2.2
+             */
+            do_action('fdsus_after_add_signup', $signupId, 0);
+        }
+
         return $signupId;
     }
 
@@ -292,7 +304,21 @@ class Signup extends SignupParent
         if (empty($id)) {
             $id = $this->ID;
         }
+        $taskId = wp_get_post_parent_id($id);
         $result = wp_delete_post($id, true);
+
+        if (!empty($result)) {
+            /**
+             * Action that runs after the signup is successfully deleted
+             *
+             * @param int $signupId
+             *
+             * @api
+             * @since 2.2.7
+             */
+            do_action('fdsus_after_delete_signup', $id, $taskId);
+        }
+
         return !empty($result);
     }
 

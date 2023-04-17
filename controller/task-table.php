@@ -23,7 +23,7 @@ class TaskTable extends Base
     /** @var array */
     public $config = array(
         'showSignupLink'                => false,
-        'showCompact'                   => false,
+        'isFullCompact'                 => false,
         'displayAll'                    => false,
         'customFields'                  => array(),
         'displayCustomExtraFieldsCount' => 0,
@@ -31,6 +31,7 @@ class TaskTable extends Base
         'spotIndex'                     => 1, // index of current spot
         'openSpots'                     => 0,
         'emptySignupColspan'            => 1,
+        'showEmptySpotSignupLink'       => true,
     );
 
     /** @var TaskTableModel */
@@ -65,7 +66,7 @@ class TaskTable extends Base
      */
     private function setVariables()
     {
-        $this->config['showCompact'] = $this->sheet->isCompact() && !is_admin();
+        $this->config['isFullCompact'] = $this->sheet->isFullCompact() && !is_admin();
         $this->config['displayAll'] = Settings::isDisplayAllSignupDataEnabled() || is_admin();
 
         /**
@@ -138,7 +139,7 @@ class TaskTable extends Base
     private function buildHeaderData()
     {
         // Remaining empty spots
-        if ($this->config['displayAll'] && !$this->config['showCompact']) {
+        if ($this->config['displayAll'] && !$this->config['isFullCompact']) {
             $this->config['emptySignupColspan'] += 7;
             if ($this->sheet->showPhone()) {
                 $this->config['emptySignupColspan']++;
@@ -222,14 +223,17 @@ class TaskTable extends Base
      */
     private function buildBodyData()
     {
+        $taskIndex = 0;
         foreach ($this->tasks as $task) {
             if (!Id::isPro() && $task->dlssus_task_row_type === 'header') {
                 continue;
             }
 
+            $taskIndex++;
             $continue = false;
             $this->config['taskRowCount'] = $task->dlssus_qty;
             $this->config['spotIndex'] = 1; // index at which to start displaying open spots
+            $class['task_index'] = 'dlssus-task-' . $taskIndex;
             $class['last_task'] = (end($this->tasks) === $task) ? 'dls-sus-last-task' : null;
             $class['task_expired'] = ($this->sheet->isExpired() || $task->isExpired()) ? 'dls-sus-task-expired' : null;
 
@@ -275,14 +279,15 @@ class TaskTable extends Base
             $signups = $task->getSignups();
             $this->config['openSpots'] = $task->getOpenSpotCount();
 
-            if (!$this->config['showCompact']) {
+            $signupIndex = 0;
+            if (!$this->config['isFullCompact']) {
                 if (!empty($signups) && is_array($signups)) {
                     foreach ($signups AS $signup) {
-                        $class['last_spot'] = ($this->config['spotIndex'] == $task->dlssus_qty) ? 'dls-sus-last-spot' : null;
-                        $rowClass = 'dls-sus-row dls-sus-filled ' . $class['last_task'] . ' ' . $class['last_spot']
-                            . ' ' . $class['task_expired'] . ' dls-sus-spot-' . ((int)$this->config['spotIndex']);
-                        $rowKey = $this->table->addRow($signup->ID, $task->ID, $rowClass);
-                        $this->config['lastRowKey'] = $rowKey;
+                        $signupIndex++;
+                        $class['task_first_row'] = $signupIndex === 1 ? 'fdsus-task-first-row' : null;
+                        $class['last_spot'] = ($this->config['spotIndex'] == $task->dlssus_qty) ? 'fdsus-task-last-row' : null;
+                        $rowClass = 'dls-sus-row dls-sus-filled ' . implode(' ', $class) . ' dls-sus-spot-' . ((int)$this->config['spotIndex']);
+                        $this->config['lastRowKey'] = $this->table->addRow($signup->ID, $task->ID, $rowClass);
 
                         /**
                          * Filters task table model at the start of the signup loop
@@ -303,8 +308,8 @@ class TaskTable extends Base
 
                         // Task Title (if at least one spot is filled)
                         if (($this->config['spotIndex'] === 1)) {
-                            $this->table->addRowCell($rowKey, 'task_title', wp_kses_post($task->post_title),
-                                '', 1, $task->dlssus_qty, 'th'
+                            $this->table->addRowCell('auto', 'task_title', wp_kses_post($task->post_title),
+                                '', 1, $this->config['taskRowCount'], 'th'
                             );
                         }
 
@@ -350,21 +355,23 @@ class TaskTable extends Base
                         $name = apply_filters('fdsus_tasktable_signup_name', $name, $this->sheet, $task, $signup, $this->config);
 
                         $cellValue = sprintf(
-                            '<span class="dls-sus-spot-num">#%d:</span> <em>%s</em>',
-                            (int)$this->config['spotIndex'], $name
+                            '<span class="dls-sus-spot-num">%s</span> <em>%s</em>',
+                            /* translators: %d is replaced with the spot number */
+                            sprintf(esc_html__('#%d:', 'fdsus'), (int)$this->config['spotIndex']),
+                            $name
                         );
-                        $this->table->addRowCell($rowKey, 'name', $cellValue);
+                        $this->table->addRowCell('auto', 'name', $cellValue);
 
                         if ($this->config['displayAll']) {
-                            $this->table->addRowCell($rowKey, 'email', esc_html($signup->dlssus_email));
+                            $this->table->addRowCell('auto', 'email', esc_html($signup->dlssus_email));
                             if ($this->sheet->showPhone()) {
-                                $this->table->addRowCell($rowKey, 'phone', esc_html($signup->dlssus_phone));
+                                $this->table->addRowCell('auto', 'phone', esc_html($signup->dlssus_phone));
                             }
                             if ($this->sheet->showAddress()) {
-                                $this->table->addRowCell($rowKey, 'address', esc_html($signup->dlssus_address));
-                                $this->table->addRowCell($rowKey, 'city', esc_html($signup->dlssus_city));
-                                $this->table->addRowCell($rowKey, 'state', esc_html($signup->dlssus_state));
-                                $this->table->addRowCell($rowKey, 'zip', esc_html($signup->dlssus_zip));
+                                $this->table->addRowCell('auto', 'address', esc_html($signup->dlssus_address));
+                                $this->table->addRowCell('auto', 'city', esc_html($signup->dlssus_city));
+                                $this->table->addRowCell('auto', 'state', esc_html($signup->dlssus_state));
+                                $this->table->addRowCell('auto', 'zip', esc_html($signup->dlssus_zip));
                             }
                         }
 
@@ -396,7 +403,7 @@ class TaskTable extends Base
                                 'onclick="return confirm(\'' . esc_html__('This will permanently remove this sign-up.', 'fdsus') . '\');"',
                                 esc_html__('Clear Spot', 'fdsus')
                             );
-                            $this->table->addRowCell($rowKey, 'clear-checkbox', $cellValue, 'fdsus-col-clear');
+                            $this->table->addRowCell('auto', 'clear-checkbox', $cellValue, 'fdsus-col-clear');
                         }
 
                         $this->config['spotIndex']++;
@@ -408,40 +415,14 @@ class TaskTable extends Base
             for ($i = $this->config['spotIndex']; $i <= $this->config['taskRowCount']; $i++) {
                 $this->config['spotIndex'] = $i;
 
-                $class['last_spot'] = ($i == $task->dlssus_qty) ? 'dls-sus-last-spot' : null;
+                // Add a row (if a cell will be added later)
+                if ($i === 1 || $this->config['showEmptySpotSignupLink']) {
+                    $class['task_first_row'] = $this->config['spotIndex'] === 1 ? 'fdsus-task-first-row' : null;
+                    $class['last_spot'] = ($i == $task->dlssus_qty) ? 'fdsus-task-last-row' : null;
 
-                // Set signup link
-                if ($this->config['showSignupLink'] && !$this->sheet->isExpired() && !$task->isExpired()) {
-                    $signupLink = sprintf(
-                        '<a href="%s">%s</a>',
-                        add_query_arg(array('task_id' => $task->ID), remove_query_arg(array('action', 'status', 'tasks', 'signups', 'remove_spot_task_id', '_susnonce'))),
-                        esc_html__('Sign up &raquo;', 'fdsus')
-                    );
-                } else {
-                    $signupLink = esc_html__('(empty)', 'fdsus');
+                    $rowClass = 'dls-sus-row dls-sus-empty ' . implode(' ', $class) . ' dls-sus-spot-' . $i;
+                    $this->config['lastRowKey'] = $this->table->addRow(0, $task->ID, $rowClass);
                 }
-
-                if ($this->sheet->isExpired() || $task->isExpired()) {
-                    $signupLink .= esc_html__(' - sign-ups closed', 'fdsus');
-                }
-
-                /**
-                 * Filters sign-up link
-                 *
-                 * @param string     $signupLink
-                 * @param SheetModel $sheet
-                 * @param TaskModel  $task
-                 * @param int        $spotIndex
-                 *
-                 * @return string
-                 * @since 2.2
-                 */
-                $signupLink = apply_filters('fdsus_signup_link', $signupLink, $this->sheet, $task, $i);
-
-                $rowClass = 'dls-sus-row dls-sus-empty ' . $class['last_task'] . ' ' . $class['last_spot'] . ' '
-                    . $class['task_expired'] . ' dls-sus-spot-' . $i;
-                $rowKey = $this->table->addRow(0, $task->ID, $rowClass);
-                $this->config['lastRowKey'] = $rowKey;
 
                 /**
                  * Filters task table model body empty fields at the start
@@ -461,7 +442,7 @@ class TaskTable extends Base
 
                 if ($i === 1) {
                     // Task title (if all spots are empty)
-                    $this->table->addRowCell($rowKey, 'task_title', wp_kses_post($task->post_title),
+                    $this->table->addRowCell('auto', 'task_title', wp_kses_post($task->post_title),
                         '', 1, $this->config['taskRowCount'], 'th'
                     );
                 }
@@ -477,11 +458,39 @@ class TaskTable extends Base
                  * @return TaskTableModel
                  * @since 2.2
                  */
-                $this->table = apply_filters('fdsus_tasktable-table-body_data_empty_after_task_title', $this->table, $this->sheet, $task, $this->config);
+                $this->table = apply_filters(
+                    'fdsus_tasktable-table-body_data_empty_after_task_title', $this->table, $this->sheet, $task,
+                    $this->config
+                );
 
-                // Spot Number and Name
-                $cellValue = '<span class="dls-sus-spot-num">#' . $i . ':</span>' . ' ' . $signupLink;
-                $this->table->addRowCell($rowKey, 'name', $cellValue, '', $this->config['emptySignupColspan']);
+                if ($this->config['showEmptySpotSignupLink']) {
+                    // Set signup link
+                    if ($this->config['showSignupLink'] && !$this->sheet->isExpired() && !$task->isExpired()) {
+                        $signupLink = $task->getSignupLink();
+                    } else {
+                        $signupLink = esc_html__('(empty)', 'fdsus');
+                    }
+                    if ($this->sheet->isExpired() || $task->isExpired()) {
+                        $signupLink .= esc_html__(' - sign-ups closed', 'fdsus');
+                    }
+
+                    /**
+                     * Filters sign-up link
+                     *
+                     * @param string     $signupLink
+                     * @param SheetModel $sheet
+                     * @param TaskModel  $task
+                     * @param int        $spotIndex
+                     *
+                     * @return string
+                     * @since 2.2
+                     */
+                    $signupLink = apply_filters('fdsus_signup_link', $signupLink, $this->sheet, $task, $i);
+
+                    // Spot Number and Name
+                    $cellValue = '<span class="dls-sus-spot-num">#' . $i . ':</span>' . ' ' . $signupLink;
+                    $this->table->addRowCell('auto', 'name', $cellValue, '', $this->config['emptySignupColspan']);
+                }
             }
 
         }
@@ -517,7 +526,7 @@ class TaskTable extends Base
 
         // Build Table
         ?>
-        <form action="<?php echo $formUrl; ?>" method="post" id="sus_form">
+        <form action="<?php echo $formUrl; ?>" method="post" id="sus_form" class="fdsus-form">
             <table class="dls-sus-tasks <?php echo is_admin() ? 'wp-list-table widefat' : null; ?>">
                 <thead><?php echo $header; ?></thead>
                 <tfoot><?php echo $header; ?></tfoot>

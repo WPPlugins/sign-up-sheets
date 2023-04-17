@@ -21,26 +21,10 @@ class Data extends Base
     public $err;
 
     public $prefix = 'dlssus';
-    public $post_info = array(
-        'task' => array(
-            'post_type' => 'dlssus_task',
-            'slug' => 'task',
-        ),
-        'signup' => array(
-            'post_type' => 'dlssus_signup',
-            'slug' => 'signup',
-        ),
-    );
-
-    public $sheet_fields;
-    public $sheetSortMetaKey = '';
-    public $sheetSortDir = 'DESC';
 
     public function __construct()
     {
         parent::__construct();
-
-        $this->sheetSortMetaKey = (intval(get_option('dls_sus_sheet_order')) === 0) ? $this->prefix . '_end_date' : 'ID';
     }
 
     /**
@@ -201,7 +185,7 @@ class Data extends Base
      */
     private function _order_task_by_sort($a, $b)
     {
-        return (int)$a->{$this->prefix . '_sort'} - (int)$b->{$this->prefix . '_sort'};
+        return (int)$a->{'dlssus_sort'} - (int)$b->{'dlssus_sort'};
     }
 
     /**
