@@ -104,9 +104,9 @@ class SiteHealth
             }
 
             foreach ($allOptions as $key => $value) {
-                if (!str_starts_with($key, 'dls_sus_')
-                    && !str_starts_with($key, 'dlssus_')
-                    && !str_starts_with($key, 'fdsus_')
+                if (strpos($key, 'dls_sus_') !== 0
+                    && strpos($key, 'dlssus_') !== 0
+                    && strpos($key, 'fdsus_') !== 0
                 ) {
                     continue;
                 }

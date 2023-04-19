@@ -210,8 +210,11 @@ class TaskTable extends Base
             if (is_admin()) {
                 $this->table->addHeaderCell(
                     'clear-checkbox',
-                    '<input type="checkbox" value="" id="select-all-clear">
-                        <input name="multi_submit" type="submit" value="' . esc_html__('Clear Selected', 'fdsus') . '" onclick="return confirm(\'' . esc_html__('This will permanently remove all selected sign-ups for this sheet.', 'fdsus') . '\');">',
+                    '<label>
+                        <span class="sr-only">' . __('Select all spots to Clear', 'fdsus') . '</span>
+                        <input type="checkbox" value="" id="select-all-clear">
+                    </label>
+                    <input name="multi_submit" type="submit" class="button" value="' . esc_html__('Clear Selected', 'fdsus') . '" onclick="return confirm(\'' . esc_html__('This will permanently remove all selected sign-ups for this sheet.', 'fdsus') . '\');">',
                     'fdsus-col-clear'
                 );
             }
@@ -396,12 +399,42 @@ class TaskTable extends Base
                                 'clear-signup_' . $signup->ID,
                                 'manage_signup_nonce'
                             );
+                            $userDisplay = '(not logged in)';
+                            if ($user = get_userdata($signup->dlssus_user_id)) {
+                                $userDisplay = '<a href="' . esc_url(get_edit_profile_url($user->ID)) . '">' . $user->user_login . '</a>';
+                            }
                             $cellValue = sprintf(
-                                '<span class="delete"><input type="checkbox" name="clear[]" value="%d" class="clear-checkbox"><a href="%s" %s>%s</a></span>',
-                                $signup->ID,
-                                esc_attr($clear_url),
+                                '
+                                <span class="delete">
+                                    <label>
+                                        <span class="sr-only">' . sprintf(__('Select spot #%s to clear', 'fdsus'), (int)$this->config['spotIndex']) . '</span>
+                                        <input type="checkbox" name="clear[]" value="' . (int)$signup->ID . '" class="clear-checkbox">
+                                    </label>
+                                    <a href="' . esc_attr($clear_url) . '" aria-label="%1$s" title="%1$s" %2$s>
+                                        <i class="dashicons dashicons-trash" aria-hidden="true"></i>
+                                    </a>
+                                </span>
+                                <div class="fdsus-toggletip">
+                                    <a href="#/" aria-expanded="false"
+                                        id="fdsus-signup-metadata-control-' . (int)$signup->ID . '"
+                                        aria-controls="fdsus-signup-metadata-detail-' . (int)$signup->ID . '">
+                                        <span class="sr-only">' . __('Additional Details', 'fdsus') . '</span>
+                                        <i class="dashicons dashicons-info" aria-hidden="true"></i>
+                                    </a>
+                                    <div role="region" hidden=""
+                                        id="fdsus-signup-metadata-detail-' . (int)$signup->ID . '"
+                                        aria-labelledby="fdsus-signup-metadata-control-' . (int)$signup->ID . '">
+                                        <ul class="fdsus-signup-metadata">
+                                            <li>' . __('Added', 'fdsus') . ' %3$s</li>
+                                            <li>User: %4$s</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                ',
+                                esc_html__('Clear Spot Now', 'fdsus'),
                                 'onclick="return confirm(\'' . esc_html__('This will permanently remove this sign-up.', 'fdsus') . '\');"',
-                                esc_html__('Clear Spot', 'fdsus')
+                                date('Y-m-d ' . get_option('time_format'), strtotime($signup->post_date)),
+                                $userDisplay
                             );
                             $this->table->addRowCell('auto', 'clear-checkbox', $cellValue, 'fdsus-col-clear');
                         }

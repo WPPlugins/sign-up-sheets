@@ -4,6 +4,29 @@
 @import "admin/manage";
 @import "admin/settings-page";
 
+.dls_sus {
+    .sr-only:not(:focus):not(:active) {
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        height: 1px;
+        overflow: hidden;
+        position: absolute;
+        white-space: nowrap;
+        width: 1px;
+    }
+
+    .dashicons-trash:before {
+        color: #e22f2e;
+    }
+
+    a:hover,
+    a:focus {
+        .dashicons-trash:before {
+            color: #ff5348;
+        }
+    }
+}
+
 .dls_sus .fixed .column-task_num,
 .dls_sus .fixed .column-spot_num,
 .dls_sus .fixed .column-filled_spot_num {

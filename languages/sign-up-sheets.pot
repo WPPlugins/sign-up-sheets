@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-04-17T04:39:33+00:00\n"
+"POT-Creation-Date: 2023-04-19T20:40:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: fdsus\n"
@@ -640,35 +640,51 @@ msgid "Name"
 msgstr ""
 
 #: controller/task-table.php:214
+msgid "Select all spots to Clear"
+msgstr ""
+
+#: controller/task-table.php:217
 msgid "Clear Selected"
 msgstr ""
 
-#: controller/task-table.php:214
+#: controller/task-table.php:217
 msgid "This will permanently remove all selected sign-ups for this sheet."
 msgstr ""
 
 #. translators: %d is replaced with the spot number
-#: controller/task-table.php:360
+#: controller/task-table.php:363
 msgid "#%d:"
 msgstr ""
 
-#: controller/task-table.php:403
+#: controller/task-table.php:410
+msgid "Select spot #%s to clear"
+msgstr ""
+
+#: controller/task-table.php:421
+msgid "Additional Details"
+msgstr ""
+
+#: controller/task-table.php:428
+msgid "Added"
+msgstr ""
+
+#: controller/task-table.php:434
+msgid "Clear Spot Now"
+msgstr ""
+
+#: controller/task-table.php:435
 msgid "This will permanently remove this sign-up."
 msgstr ""
 
-#: controller/task-table.php:404
-msgid "Clear Spot"
-msgstr ""
-
-#: controller/task-table.php:471
+#: controller/task-table.php:504
 msgid "(empty)"
 msgstr ""
 
-#: controller/task-table.php:474
+#: controller/task-table.php:507
 msgid " - sign-ups closed"
 msgstr ""
 
-#: controller/task-table.php:506
+#: controller/task-table.php:539
 msgid "No tasks were found."
 msgstr ""
 

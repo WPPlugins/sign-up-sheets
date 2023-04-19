@@ -2,7 +2,7 @@
 Contributors: fetchdesigns
 Tags: sign up, signup, volunteer, timeslot, PTO, PTA, church, photographer, Non-profit, club, sign-up, signup sheet, sign up sheet
 Tested up to: 6.2
-Stable tag: 2.2.7
+Stable tag: 2.2.8
 License: GPLv2 or later
 
 An online sign-up sheet manager where your users can sign up for tasks
@@ -104,7 +104,11 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 
 == Upgrade Notice ==
 
-= 2.2.7 =
+= 2.2.8 | 2023-04-19 =
+* Added sign-up dates and assigned users on Manage Sign-ups page in admin
+* Fixed bug with new sorting feature from 2.2.7 causing a fatal error when running on PHP 7.4 and earlier
+
+= 2.2.7 | 2023-04-16 =
 * Added new sheet listing order options of descending order for date or sheet ID
 * Added support for the Loco Translate plugin
 * Added translation support to the admin Help page
@@ -183,6 +187,10 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 
 
 == Changelog ==
+
+= 2.2.8 | 2023-04-19 =
+* Added sign-up dates and assigned users on Manage Sign-ups page in admin
+* Fixed bug with new sorting feature from 2.2.7 causing a fatal error when running on PHP 7.4 and earlier
 
 = 2.2.7 =
 * Added new sheet listing order options of descending order for date or sheet ID

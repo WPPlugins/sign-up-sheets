@@ -1,3 +1,5 @@
+'use strict';
+
 (function ($) {
 
     //maybe row key has updated, get that value
@@ -229,9 +231,9 @@
 
     // Fix focus issue on mobile devices
     $('.postbox-container table tbody input, .postbox-container table tbody textarea').not(':hidden').on('click', function () {
-        elem = $(this);
+        const elem = $(this);
         elem.focus();
-        var str = elem.val();
+        const str = elem.val();
         elem.val('');
         elem.val(str);
     });
@@ -241,3 +243,64 @@
     });
 
 })(jQuery);
+
+class ToggleTip {
+    constructor(domNode) {
+        this.rootEl = domNode;
+        this.buttonEl = this.rootEl.querySelector('button[aria-expanded], a[aria-expanded]');
+
+        const controlsId = this.buttonEl.getAttribute('aria-controls');
+        this.contentEl = document.getElementById(controlsId);
+
+        this.open = this.buttonEl.getAttribute('aria-expanded') === 'true';
+
+        this.buttonEl.addEventListener('click', this.onButtonClick.bind(this));
+
+        const self = this;
+
+        document.addEventListener('keydown', (event) => {
+            const isNotCombinedKey = !(event.ctrlKey || event.altKey || event.shiftKey);
+            if (event.key === 'Escape' && isNotCombinedKey) {
+                self.close();
+            }
+        });
+    }
+
+    onButtonClick(event) {
+        this.toggle(!this.open);
+        event.preventDefault();
+    }
+
+    toggle(open) {
+        // don't do anything if the open state doesn't change
+        if (open === this.open) {
+            return;
+        }
+
+        // update the internal state
+        this.open = open;
+
+        // handle DOM updates
+        this.buttonEl.setAttribute('aria-expanded', `${open}`);
+        if (open) {
+            this.contentEl.removeAttribute('hidden');
+        } else {
+            this.contentEl.setAttribute('hidden', '');
+        }
+    }
+
+    // Add public open and close methods for convenience
+    open() {
+        this.toggle(true);
+    }
+
+    close() {
+        this.toggle(false);
+    }
+}
+
+// init ToggleTips
+const toggleTips = document.querySelectorAll('.fdsus-toggletip');
+toggleTips.forEach((toggleTipEl) => {
+    new ToggleTip(toggleTipEl);
+});

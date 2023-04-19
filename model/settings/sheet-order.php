@@ -112,7 +112,7 @@ class SheetOrder
      *
      * @return mixed|string
      */
-    private function cleanDeprecatedValues(mixed $value)
+    private function cleanDeprecatedValues($value)
     {
         if ($value === '0') {
             $this->value = 'date_asc';

@@ -226,7 +226,8 @@
     color: #e22f2e;
 }
 
-.dlsmb-field A:hover .dashicons-trash:before {
+.dlsmb-field A:hover .dashicons-trash:before,
+.dlsmb-field A:focus .dashicons-trash:before {
     color: #ff5348;
 }
 
