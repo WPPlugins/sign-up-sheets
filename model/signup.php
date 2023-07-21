@@ -25,6 +25,7 @@ if (Id::isPro()) {
  * @property int    ID
  * @property int    post_parent
  * @property string post_date
+ * @property string post_modified
  * @property string dlssus_firstname
  * @property string dlssus_lastname
  * @property string dlssus_email
@@ -122,7 +123,7 @@ class Signup extends SignupParent
      *
      * @param array $fields       array of fields and values to insert
      * @param int   $taskId
-     * @param bool  $bypassChecks bypass general frontend checks like duplicate sign ups
+     * @param bool  $bypassChecks bypass general frontend checks like duplicate sign-ups
      *
      * @return int|bool
      * @throws Exception
@@ -209,9 +210,11 @@ class Signup extends SignupParent
         }
 
         // Set User ID
-        $user = wp_get_current_user();
-        if ($user->exists()) {
-            $cleanFields['user_id'] = $user->ID;
+        if (!is_admin()) {
+            $user = wp_get_current_user();
+            if ($user->exists()) {
+                $cleanFields['user_id'] = $user->ID;
+            }
         }
 
         // Add main signup
@@ -231,51 +234,7 @@ class Signup extends SignupParent
             );
         }
 
-        // Set meta fields (custom and default)
-        $signupMetaFields[] = array('slug' => 'user_id');
-        $signupMetaFields[] = array('slug' => 'firstname');
-        $signupMetaFields[] = array('slug' => 'lastname');
-        $signupMetaFields[] = array('slug' => 'email');
-        $signupMetaFields[] = array('slug' => 'phone');
-        $signupMetaFields[] = array('slug' => 'address');
-        $signupMetaFields[] = array('slug' => 'city');
-        $signupMetaFields[] = array('slug' => 'state');
-        $signupMetaFields[] = array('slug' => 'zip');
-        $signupMetaFields[] = array('slug' => 'id_v2_0');
-
-        /**
-         * Filter for meta fields during add signup process
-         *
-         * @param array       $signupMetaFields
-         * @param SignupModel $signup
-         * @param TaskModel   $task
-         * @param SheetModel  $sheet
-         *
-         * @return array
-         * @since 2.2
-         */
-        $signupMetaFields = apply_filters('fdsus_add_signup_meta_fields', $signupMetaFields, $this, $task, $sheet);
-
-        $allowedMetaFields = array();
-        foreach ($signupMetaFields as $key => $field) {
-            $slug = str_replace('-', '_', $field['slug']);
-            if (isset($cleanFields[$slug])) {
-                $allowedMetaFields[Id::PREFIX . '_' . $slug] = $cleanFields[$slug];
-            } elseif (!empty($field['value'])) {
-                $allowedMetaFields[Id::PREFIX . '_' . $slug] = $field['value'];
-            }
-        }
-        reset($signupMetaFields);
-
-        // Add meta fields
-        foreach ($allowedMetaFields as $k => $v) {
-            if (is_array(maybe_unserialize($v))) {
-                $v = implode(',', maybe_unserialize($v));
-            }
-            if (update_post_meta($signupId, $k, $v) === false) {
-                throw new Exception(esc_html__('Error adding additional fields to signup.', 'fdsus'));
-            }
-        }
+        $this->updateMetaFields('add', $cleanFields, $signupId, $task, $sheet);
 
         if ($signupId) {
             /**
@@ -323,6 +282,159 @@ class Signup extends SignupParent
     }
 
     /**
+     * Update signup
+     *
+     * @param int   $signupId     Set to "0" if already set when instantiated
+     * @param array $fields       array of fields and values to insert
+     * @param int   $taskId
+     * @param bool  $bypassChecks bypass general frontend checks like duplicate sign-ups
+     *
+     * @return int|bool
+     * @throws Exception
+     */
+    public function update($signupId, $fields, $bypassChecks = false)
+    {
+        if (empty($signupId)) {
+            $signupId = $this->ID;
+        }
+
+        $cleanFields = $this->cleanArray($fields, 'signup_');
+        $cleanFields['date_updated'] = date('Y-m-d H:i:s');
+
+        if (!$bypassChecks) {
+            $validation = null;
+            /**
+             * Filter for validation prior to updating a signup
+             *
+             * @param null|WP_Error $validation
+             * @param array         $fields
+             *
+             * @return array|WP_Error
+             * @since 2.2.9
+             */
+            $validation = apply_filters('fdsus_update_signup_validation', $validation, $cleanFields);
+            if (is_wp_error($validation)) {
+                throw new Exception($validation->get_error_message());
+            }
+        }
+
+        // Set User ID
+        if (!is_admin()) {
+            $user = wp_get_current_user();
+            if ($user->exists()) {
+                $cleanFields['user_id'] = $user->ID;
+            }
+        }
+
+        // Update main signup
+        $postarr = array(
+            'ID'          => $signupId,
+            'post_title'  => $cleanFields['email'] ? $cleanFields['email'] : '',
+        );
+        $signupId = wp_update_post($postarr, true);
+        if (empty($signupId || is_wp_error($signupId))) {
+            throw new Exception(
+                sprintf(
+                /* translators: %s is replaced with the sign-up email */
+                    esc_html__('Error adding the sign-up for "%s"', 'fdsus'), esc_attr($cleanFields['email'])
+                )
+                . (($this->detailed_errors === true && is_wp_error($signupId)) ? '.. ' . print_r($signupId->get_error_message(), true) : '')
+            );
+        }
+
+        $this->updateMetaFields('update', $cleanFields, $signupId);
+
+        if ($signupId) {
+            /**
+             * Action that runs after the signup is successfully added
+             *
+             * @param int $signupId
+             *
+             * @api
+             * @since 2.2
+             */
+            do_action('fdsus_after_update_signup', $signupId, 0);
+        }
+
+        return $signupId;
+    }
+
+    /**
+     * Update meta fields on signup add or update
+     *
+     * @param string          $type
+     * @param array           $fields
+     * @param int             $signupId
+     * @param TaskModel|null  $task
+     * @param SheetModel|null $sheet
+     *
+     * @return void
+     * @throws Exception
+     */
+    protected function updateMetaFields($type, $fields, $signupId, $task = null, $sheet = null)
+    {
+
+        // Set meta fields (custom and default)
+        $signupMetaFields[] = array('slug' => 'user_id');
+        $signupMetaFields[] = array('slug' => 'firstname');
+        $signupMetaFields[] = array('slug' => 'lastname');
+        $signupMetaFields[] = array('slug' => 'email');
+        $signupMetaFields[] = array('slug' => 'phone');
+        $signupMetaFields[] = array('slug' => 'address');
+        $signupMetaFields[] = array('slug' => 'city');
+        $signupMetaFields[] = array('slug' => 'state');
+        $signupMetaFields[] = array('slug' => 'zip');
+        $signupMetaFields[] = array('slug' => 'id_v2_0');
+
+        if ($type === 'add') {
+            /**
+             * Filter for meta fields during add signup process
+             *
+             * @param array       $signupMetaFields
+             * @param SignupModel $signup
+             * @param TaskModel   $task
+             * @param SheetModel  $sheet
+             *
+             * @return array
+             * @since 2.2
+             */
+            $signupMetaFields = apply_filters('fdsus_add_signup_meta_fields', $signupMetaFields, $this, $task, $sheet);
+        } elseif ($type === 'update') {
+            /**
+             * Filter for meta fields during update signup process
+             *
+             * @param array       $signupMetaFields
+             * @param SignupModel $signup
+             * @param null        $task
+             * @param null        $sheet
+             *
+             * @return array
+             * @since 2.2.9
+             */
+            $signupMetaFields = apply_filters('fdsus_update_signup_meta_fields', $signupMetaFields, $this, $task, $sheet);
+        }
+
+        $allowedMetaFields = array();
+        foreach ($signupMetaFields as $field) {
+            $slug = str_replace('-', '_', $field['slug']);
+            if (isset($fields[$slug])) {
+                $allowedMetaFields[Id::PREFIX . '_' . $slug] = $fields[$slug];
+            } elseif (!empty($field['value'])) {
+                $allowedMetaFields[Id::PREFIX . '_' . $slug] = $field['value'];
+            }
+        }
+        reset($signupMetaFields);
+
+        // Add meta fields
+        foreach ($allowedMetaFields as $k => $v) {
+            if (is_array(maybe_unserialize($v))) {
+                $v = implode(',', maybe_unserialize($v));
+            }
+            update_post_meta($signupId, $k, $v);
+        }
+    }
+
+    /**
      * Set SUS Fields
      *
      * @param WP_Post $post
@@ -354,6 +466,56 @@ class Signup extends SignupParent
     public function isValid()
     {
         return is_object($this->_data);
+    }
+
+    /**
+     * Validate required fields
+     *
+     * @param array      $fields
+     * @param SheetModel $sheet
+     *
+     * @return true|array true if it validates, otherwise returns array of missing fields
+     */
+    public static function validateRequiredFields($fields, $sheet)
+    {
+        $missingFieldNames = array();
+        if (empty($fields['signup_firstname'])) {
+            $missingFieldNames[] = esc_html__('First Name', 'fdsus');
+        }
+        if (empty($fields['signup_lastname'])) {
+            $missingFieldNames[] = esc_html__('Last Name', 'fdsus');
+        }
+        if ($sheet->showEmail() && empty($fields['signup_email'])) {
+            $missingFieldNames[] = esc_html__('E-mail', 'fdsus');
+        }
+        if ($sheet->isPhoneRequired() && $sheet->showPhone() && empty($fields['signup_phone'])) {
+            $missingFieldNames[] = esc_html__('Phone', 'fdsus');
+        }
+        if ($sheet->isAddressRequired() && $sheet->showAddress()
+            && (empty($fields['signup_address'])
+                || empty($fields['signup_city'])
+                || empty($fields['signup_state'])
+                || empty($fields['signup_zip']))
+        ) {
+            $missingFieldNames[] = esc_html__('Address', 'fdsus');
+        }
+
+        /**
+         * Filter error handling on sign-up form
+         *
+         * @param array      $missingFieldNames
+         * @param SheetModel $sheet
+         *
+         * @return array
+         * @since 2.2
+         */
+        $missingFieldNames = apply_filters('fdsus_sign_up_form_errors_required_fields', $missingFieldNames, $sheet);
+
+        if (!is_admin() && !Settings::isAllCaptchaDisabled() && !Settings::isRecaptchaEnabled() && empty($fields['spam_check'])) {
+            $missingFieldNames[] = esc_html__('Math Question', 'fdsus');
+        }
+
+        return $missingFieldNames ? $missingFieldNames : true;
     }
 
     /**

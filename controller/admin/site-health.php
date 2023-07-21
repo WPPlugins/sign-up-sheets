@@ -17,7 +17,6 @@ class SiteHealth
         add_filter('debug_information', array(&$this, 'addSiteHealthInfo'));
     }
 
-
     /**
      * Adds SUS debug information on the Tools -> Site Health -> Info screen
      *
@@ -39,15 +38,15 @@ class SiteHealth
             'label' => esc_html__('Admin Email', 'fdsus'),
             'value' => esc_html(get_option('admin_email')),
         );
-        $info['wp-server']['fields']['fdsus_server_architecture'] = array(
+        $info['wp-server']['fields']['fdsus_server_max_execution_time'] = array(
             'label' => esc_html__('Max Execution Time', 'fdsus'),
             'value' => ini_get('max_execution_time') . ' seconds',
         );
-        $info['wp-server']['fields']['fdsus_software'] = array(
+        $info['wp-server']['fields']['fdsus_user_agent_string'] = array(
             'label' => esc_html__('User Agent String', 'fdsus'),
             'value' => $_SERVER['HTTP_USER_AGENT'],
         );
-        $info['fdsus'] = array(
+        $info['sign-up-sheets'] = array(
             'label'  => esc_html__('Sign-up Sheets', 'fdsus'),
             'fields' => $this->getFields(),
         );
@@ -116,9 +115,6 @@ class SiteHealth
 
                 switch ($key) {
                     // Multi-line
-                    case 'dls_sus_email_message':
-                    case 'dls_sus_reminder_email_message':
-                    case 'dls_sus_removed_email_message':
                     case 'dls_sus_custom_fields':
                     case 'dls_sus_custom_task_fields':
                     case 'dls_sus_roles':

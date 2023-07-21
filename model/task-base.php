@@ -313,7 +313,7 @@ class TaskBase extends Base
             $parentSheetEndDate = '';
         } else {
             $parentSheetUseTaskDate = $parentSheet->dlssus_date;
-            $parentSheetEndDate = $parentSheet->dlssus_use_task_dates;
+            $parentSheetEndDate = is_null($parentSheet->dlssus_use_task_dates) ? '' : $parentSheet->dlssus_use_task_dates;
         }
 
         if (

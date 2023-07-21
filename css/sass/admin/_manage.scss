@@ -1,4 +1,4 @@
-.dlssus_sheet_page_dlssus-manage {
+.dlssus_sheet_page_fdsus-manage {
     .page-title-action .dashicons {
         vertical-align: middle;
     }
@@ -7,7 +7,18 @@
         display: inline-block;
         position: relative;
 
-        a[aria-expanded=true] .dashicons {
+        > a::after {
+            content: "\f347";
+            font-family: 'dashicons';
+            vertical-align: middle;
+            margin-left: -4px;
+        }
+
+        > a[aria-expanded=true]::after {
+            content: "\f343";
+        }
+
+        > a[aria-expanded=true] .dashicons {
             background: #fff;
             border: 1px solid #c3c4c7;
             border-radius: 2em 2em 0 0;
@@ -22,7 +33,7 @@
             background: white;
             border: 1px solid #c3c4c7;
             margin-top: -1px;
-            min-width: 12em;
+            min-width: 13em;
             padding: 1em;
             position: absolute;
             right: 0;

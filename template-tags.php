@@ -272,17 +272,19 @@ if (!function_exists('fdsus_the_signup_form_additional_fields')) {
      * Output additional fields in the sign-up form
      *
      * @param SheetModel $sheet
+     * @param array      $initial
      *
      * @since 2.2
      */
-    function fdsus_the_signup_form_additional_fields($sheet)
+    function fdsus_the_signup_form_additional_fields($sheet, $initial)
     {
         /**
          * Action run to add additional fields to the sign-up form
          *
          * @param SheetModel $sheet
+         * @param array      $initial
          */
-        do_action('fdsus_signup_form_additional_fields', $sheet);
+        do_action('fdsus_signup_form_additional_fields', $sheet, $initial);
     }
 }
 
@@ -294,14 +296,15 @@ if (!function_exists('fdsus_the_signup_form_last_fields')) {
      *
      * @since 2.2
      */
-    function fdsus_the_signup_form_last_fields($sheet)
+    function fdsus_the_signup_form_last_fields($sheet, $args)
     {
         /**
          * Action run to add additional fields to the sign-up form
          *
          * @param SheetModel $sheet
+         * @param array      $args
          */
-        do_action('fdsus_signup_form_last_fields', $sheet);
+        do_action('fdsus_signup_form_last_fields', $sheet, $args);
     }
 }
 
@@ -329,7 +332,7 @@ if (!function_exists('fdsus_is_all_captcha_disabled')) {
      */
     function fdsus_is_all_captcha_disabled()
     {
-        return Settings::isAllCaptchaDisabled();
+        return is_admin() || Settings::isAllCaptchaDisabled();
     }
 }
 

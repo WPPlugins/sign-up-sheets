@@ -395,7 +395,7 @@ class TaskTable extends Base
                         // Clear Checkbox
                         if ($this->config['displayAll'] && is_admin()) {
                             $clear_url = wp_nonce_url(
-                                '?post_type=' . SheetModel::POST_TYPE . '&amp;action=clear&amp;page=dlssus-manage&amp;sheet_id=' . $_GET['sheet_id'] . '&amp;clear=' . $signup->ID,
+                                '?post_type=' . SheetModel::POST_TYPE . '&amp;action=clear&amp;page=fdsus-manage&amp;sheet_id=' . $_GET['sheet_id'] . '&amp;clear=' . $signup->ID,
                                 'clear-signup_' . $signup->ID,
                                 'manage_signup_nonce'
                             );
@@ -407,13 +407,19 @@ class TaskTable extends Base
                                 '
                                 <span class="delete">
                                     <label>
-                                        <span class="sr-only">' . sprintf(__('Select spot #%s to clear', 'fdsus'), (int)$this->config['spotIndex']) . '</span>
+                                        <span class="sr-only">'
+                                            .  /* translators: %s is replaced with the index of the spot within the current task */
+                                            sprintf(__('Select spot #%s to clear', 'fdsus'), (int)$this->config['spotIndex']) . '</span>
                                         <input type="checkbox" name="clear[]" value="' . (int)$signup->ID . '" class="clear-checkbox">
                                     </label>
                                     <a href="' . esc_attr($clear_url) . '" aria-label="%1$s" title="%1$s" %2$s>
                                         <i class="dashicons dashicons-trash" aria-hidden="true"></i>
                                     </a>
                                 </span>
+                                <a href="' . Settings::getAdminEditSignupPageUrl($signup->ID, $_GET['sheet_id']) . '">
+                                    <span class="sr-only">' . __('Edit', 'fdsus') . '</span>
+                                    <i class="dashicons dashicons-edit" aria-hidden="true"></i>
+                                </a>
                                 <div class="fdsus-toggletip">
                                     <a href="#/" aria-expanded="false"
                                         id="fdsus-signup-metadata-control-' . (int)$signup->ID . '"
@@ -425,8 +431,9 @@ class TaskTable extends Base
                                         id="fdsus-signup-metadata-detail-' . (int)$signup->ID . '"
                                         aria-labelledby="fdsus-signup-metadata-control-' . (int)$signup->ID . '">
                                         <ul class="fdsus-signup-metadata">
-                                            <li>' . __('Added', 'fdsus') . ' %3$s</li>
-                                            <li>User: %4$s</li>
+                                            <li>' . __('Added', 'fdsus') . ': %3$s</li>
+                                            <li>' . __('Updated', 'fdsus') . ': %4$s</li>
+                                            <li>' . __('Linked user', 'fdsus') . ':  %5$s</li>
                                         </ul>
                                     </div>
                                 </div>
@@ -434,6 +441,7 @@ class TaskTable extends Base
                                 esc_html__('Clear Spot Now', 'fdsus'),
                                 'onclick="return confirm(\'' . esc_html__('This will permanently remove this sign-up.', 'fdsus') . '\');"',
                                 date('Y-m-d ' . get_option('time_format'), strtotime($signup->post_date)),
+                                date('Y-m-d ' . get_option('time_format'), strtotime($signup->post_modified)),
                                 $userDisplay
                             );
                             $this->table->addRowCell('auto', 'clear-checkbox', $cellValue, 'fdsus-col-clear');
@@ -502,6 +510,13 @@ class TaskTable extends Base
                         $signupLink = $task->getSignupLink();
                     } else {
                         $signupLink = esc_html__('(empty)', 'fdsus');
+                        if (is_admin()) {
+                            $signupLink .= '
+                                <a href="' . Settings::getAdminEditSignupPageUrl($task->ID, $_GET['sheet_id'], 'add') . '">
+                                    <span class="sr-only">' . __('Add Sign-up', 'fdsus') . '</span>
+                                    <i class="dashicons dashicons-plus" aria-hidden="true"></i>
+                                </a>';
+                        }
                     }
                     if ($this->sheet->isExpired() || $task->isExpired()) {
                         $signupLink .= esc_html__(' - sign-ups closed', 'fdsus');
@@ -554,7 +569,7 @@ class TaskTable extends Base
         // Form URL
         $formUrl = add_query_arg(
             array('task_id' => $this->tasks[key($this->tasks)]->ID),
-            remove_query_arg(array('action', 'status', 'tasks', 'signups'))
+            remove_query_arg(array('action', 'status', 'tasks', 'signups', 'notice'))
         );
 
         // Build Table

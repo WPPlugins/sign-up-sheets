@@ -8,7 +8,7 @@
  * @subpackage  Sign_Up_Sheets
  * @see         https://www.fetchdesigns.com/sign-up-sheets-pro-overriding-templates-in-your-theme/
  * @since       2.2 (plugin version)
- * @version     1.0.1 (template file version)
+ * @version     1.0.2 (template file version)
  */
 
 /** @var array $args */
@@ -16,11 +16,13 @@
 $sheet = $args['sheet'];
 ?>
 
-<h3><?php esc_html_e('Sign-up below', 'fdsus'); ?></h3>
-<p>
-    <?php esc_html_e('You are signing up for...', 'fdsus'); ?>
-    <em class="dls-sus-task-title"><?php echo wp_kses_post($args['signup_titles_str']); ?></em>
-</p>
+<?php if (!is_admin()): ?>
+    <h3><?php esc_html_e('Sign-up below', 'fdsus'); ?></h3>
+    <p>
+        <?php esc_html_e('You are signing up for...', 'fdsus'); ?>
+        <em class="dls-sus-task-title"><?php echo wp_kses_post($args['signup_titles_str']); ?></em>
+    </p>
+<?php endif; ?>
 
 <form id="fdsus-signup-form" name="dls-sus-signup-form" method="post" action="<?php echo esc_url(fdsus_current_url()); ?>" class="dls-sus-signup-form">
     <p>
@@ -131,7 +133,7 @@ $sheet = $args['sheet'];
     <?php endif; ?>
 
     <?php
-    fdsus_the_signup_form_additional_fields($sheet);
+    fdsus_the_signup_form_additional_fields($sheet, $args['initial']);
 
     if (!fdsus_is_all_captcha_disabled()) {
         // Captcha
@@ -153,7 +155,7 @@ $sheet = $args['sheet'];
         }
     }
 
-    fdsus_the_signup_form_last_fields($sheet);
+    fdsus_the_signup_form_last_fields($sheet, $args);
     ?>
 
     <p class="submit">
@@ -162,11 +164,13 @@ $sheet = $args['sheet'];
         <?php endif; ?>
         <input type="hidden" name="dlssus_submitted" value="<?php echo esc_attr($args['task_id']); ?>" />
         <input type="submit" name="Submit" <?php echo fdsus_signup_form_button_attributes(); ?>
-               value="<?php esc_html_e('Sign me up!', 'fdsus'); ?>"/>
-        <?php esc_html_e('or', 'fdsus'); ?>
-        <a href="<?php echo esc_url(fdsus_back_to_sheet_url($args['task_id'])); ?>" class="dls-sus-backlink-from-task">
-            <?php esc_html_e('&laquo; go back to the Sign-Up Sheet', 'fdsus'); ?>
-        </a>
+               value="<?php is_admin() ? esc_html_e('Submit', 'fdsus') : esc_html_e('Sign me up!', 'fdsus'); ?>"/>
+        <?php if (!is_admin()): ?>
+            <?php esc_html_e('or', 'fdsus'); ?>
+            <a href="<?php echo esc_url(fdsus_back_to_sheet_url($args['task_id'])); ?>" class="dls-sus-backlink-from-task">
+                <?php esc_html_e('&laquo; go back to the Sign-Up Sheet', 'fdsus'); ?>
+            </a>
+        <?php endif; ?>
     </p>
 
     <p><span class="dls-sus-required-icon">*</span>= <?php esc_html_e('required', 'fdsus'); ?></p>

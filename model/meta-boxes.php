@@ -112,13 +112,6 @@ class MetaBoxes extends Base
                         'order'   => 20,
                     ),
                     array(
-                        'label'   => esc_html__('Hide Email Field', 'fdsus'),
-                        'key'     => Id::PREFIX . '_hide_email',
-                        'type'    => 'select',
-                        'options' => $trueFalse,
-                        'order'   => 30,
-                    ),
-                    array(
                         'label'   => esc_html__('Hide Phone Field', 'fdsus'),
                         'key'     => Id::PREFIX . '_hide_phone',
                         'type'    => 'select',
@@ -133,11 +126,19 @@ class MetaBoxes extends Base
                         'order'   => 40,
                     ),
                     array(
+                        'label'   => esc_html__('Hide Email Field', 'fdsus'),
+                        'key'     => Id::PREFIX . '_hide_email',
+                        'type'    => 'select',
+                        'options' => $trueFalse,
+                        'order'   => 45,
+                    ),
+                    array(
                         'label'  => esc_html__('Sheet Specific BCC', 'fdsus'),
                         'key'    => Id::PREFIX . '_sheet_bcc',
                         'type'   => 'text',
                         'append' => ' <em>' . esc_html__('Comma-separated list of emails to be copied on confirmations/removals', 'fdsus') . '</em>',
                         'order'  => 50,
+                        'wrap_class' => 'dlsmb-field-col-12',
                         'pro'    => true
                     ),
                     array(
@@ -150,6 +151,7 @@ class MetaBoxes extends Base
                             . esc_html__('(If this is blank Global setting is used. Global setting in Settings > Sign-up Sheets.)', 'fdsus')
                             . '</em>',
                         'order'  => 60,
+                        'wrap_class' => 'dlsmb-field-col-12',
                         'pro'    => true
                     ),
                     array(
@@ -164,6 +166,7 @@ class MetaBoxes extends Base
                         ),
                         'append'  => ' <em>' . esc_html__('Show sign-up spots on one line with just # of open spots and a link to sign-up if open. Semi-Compact will also include the names of those who already signed up (assuming "Front-end Display Names" is not set to "anonymous"', 'fdsus') . '</em>',
                         'order'   => 70,
+                        'wrap_class' => 'dlsmb-field-col-12',
                         'pro'     => true
                     ),
                     array(
@@ -191,20 +194,34 @@ class MetaBoxes extends Base
                         'pro'     => true
                     ),
                     array(
-                        'label'  => 'Confirmation Email Message',
-                        'key'    => Id::PREFIX . '_sheet_email_conf_message',
-                        'type'   => 'textarea',
-                        'append' => ' <br><em>' . esc_html__('Global setting in Settings > Sign-up Sheets', 'fdsus') . '</em>',
-                        'order'  => 110,
-                        'pro'    => true
+                        'label'   => esc_html__('Auto-clear Schedule', 'fdsus'),
+                        'key'     => 'fdsus_autoclear',
+                        'type'    => 'checkboxes',
+                        'options' => $this->getDaysOfWeekArray(),
+                        'append' => Id::isPro() && !Settings::isAutoclearSignupsAllowed()
+                            ? ' <em>' . esc_html__('Auto-clear is not currently allowed globally under "Sign-up Sheets > Settings". Enable it for this setting to take effect.', 'fdsus') . '</em>'
+                            : '',
+                        'order'   => 110,
+                        'wrap_class' => 'dlsmb-field-col-12',
+                        'pro'     => true
                     ),
                     array(
-                        'label'  => esc_html__('Reminder Email Message', 'fdsus'),
-                        'key'    => Id::PREFIX . '_sheet_email_message',
-                        'type'   => 'textarea',
-                        'append' => ' <br><em>' . esc_html__('Global setting in Settings > Sign-up Sheets', 'fdsus') . '</em>',
-                        'order'  => 120,
-                        'pro'    => true
+                        'label'      => esc_html__('Confirmation Email Message', 'fdsus'),
+                        'key'        => Id::PREFIX . '_sheet_email_conf_message',
+                        'type'       => 'textarea',
+                        'append'     => ' <br><em>' . esc_html__('Global setting in Settings > Sign-up Sheets', 'fdsus') . '</em>',
+                        'order'      => 130,
+                        'wrap_class' => 'dlsmb-field-col-6',
+                        'pro'        => true
+                    ),
+                    array(
+                        'label'      => esc_html__('Reminder Email Message', 'fdsus'),
+                        'key'        => Id::PREFIX . '_sheet_email_message',
+                        'type'       => 'textarea',
+                        'append'     => ' <br><em>' . esc_html__('Global setting in Settings > Sign-up Sheets', 'fdsus') . '</em>',
+                        'order'      => 140,
+                        'wrap_class' => 'dlsmb-field-col-6',
+                        'pro'        => true
                     ),
                 ),
             ),
@@ -231,7 +248,10 @@ class MetaBoxes extends Base
                             $metaBoxes[$key]['fields'][$subKey]['key'] = 'pro_feature_' . (int)$key . '_' . (int)$subKey;
                         }
                         $metaBoxes[$key]['fields'][$subKey]['disabled'] = !Id::isPro();
-                        $metaBoxes[$key]['fields'][$subKey]['wrap_class'] = Id::isPro() ? '' : 'fdsus-pro-setting';
+                        if (!isset($metaBoxes[$key]['fields'][$subKey]['wrap_class'])) {
+                            $metaBoxes[$key]['fields'][$subKey]['wrap_class'] = '';
+                        }
+                        $metaBoxes[$key]['fields'][$subKey]['wrap_class'] .= Id::isPro() ? '' : ' fdsus-pro-setting';
                     }
                 }
             }

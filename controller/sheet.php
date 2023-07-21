@@ -407,6 +407,7 @@ class Sheet extends PostTypeBase
                  * @param TaskModel         $task       Task object that was signed up for
                  * @param SignupModel|false $signup     Signup object (optional)
                  *
+                 * @api
                  * @since 2.1.5.3
                  */
                 $successMsg = apply_filters('fdsus_signup_success_message', $successMsg, $task, $signup);

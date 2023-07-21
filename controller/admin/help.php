@@ -136,10 +136,6 @@ class Help
             reset($plugins);
         }
 
-        // Migration Display
-        $migrate = new Migrate();
-        $migrationDisplay = print_r($migrate->getOverview(), true);
-
         // Output System Information
         ?>
 

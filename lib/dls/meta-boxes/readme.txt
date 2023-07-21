@@ -1,6 +1,6 @@
 === Meta Boxes Library ===
 Author: DLS Software Studios <www.dlssoftwarestudios.com>
-Version: 1.0.0.4
+Version: 1.0.0.5
 
 
 == Installation ==
@@ -11,6 +11,16 @@ It is recommended that you update the main class name from `DLS_Meta_Boxes` to s
 
 
 == Changelog ==
+
+= 1.0.0.5 =
+* Fixed multiselect and checkboxes in_array to check in strict mode to prevent values like "0" from causing issues
+* Fixed multiselect and checkboxes to allow numeric values by converting to a string when checking is_array now that strict mode is enabled
+* Fixed translations to include escape for improved security
+* Fixed checkbox label to remove duplicate opening label tag
+* Added field 'wrap_class' to allow appending to class attribute string on parent wrapping element
+* Fixed bug where textarea field id="" didn't match label for=""
+* Fixed issue with custom checkboxes fields not selecting the right box when clicking on the label
+* Fixed deprecation notice with PHP 8 due to invalid type of null on str_replace() $subject
 
 = 1.0.0.4 =
 * Added 'order' field with sorting

@@ -138,18 +138,9 @@ class EditSheet
     public function topFormButtons(WP_Post $post)
     {
         if ($post->post_type == SheetModel::POST_TYPE && !empty($_GET['action']) && $_GET['action'] === 'edit') {
-            $manageSignupsUrl = admin_url(
-                add_query_arg(
-                    array(
-                        'post_type' => SheetModel::POST_TYPE,
-                        'page'      => Id::PREFIX . '-manage',
-                        'sheet_id'  => (int)$post->ID
-                    ), 'edit.php'
-                )
-            );
             ?>
-            <div class="fdsus-edit-quick-info" role="group" aria-label="Sheet Quick Info">
-                <span class="quick-info-item quick-info-id"><strong>Sheet ID: </strong> <code><?php echo (int)$post->ID ?></code></span>
+            <div class="fdsus-edit-quick-info" role="group" aria-label="<?php esc_attr_e('Sheet Quick Info', 'fdsus') ?>">
+                <span class="quick-info-item quick-info-id"><strong><?php esc_html_e('Sheet ID', 'fdsus') ?>: </strong> <code><?php echo $post->ID ?></code></span>
                 <?php do_action('fdsus_edit_sheet_quick_info', $post); ?>
             </div>
             <?php

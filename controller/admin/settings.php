@@ -16,30 +16,13 @@ use FDSUS\Model\DbUpdate;
 use WP_Screen;
 use Exception;
 
-class Settings
+class Settings extends PageBase
 {
-    /** @var Data  */
-    private $data;
-
     /** @var string  */
-    private $menuSlug;
-
-    /** @var string */
-    private $currentScreen;
-
-    /** @var string */
-    private $hiddenFieldName;
-
-    /** @var string */
-    private $hiddenFieldValue;
+    protected $menuSlug = 'fdsus-settings';
 
     public function __construct()
     {
-        $this->data = new Data();
-        $this->menuSlug = Id::PREFIX . '-settings';
-        $this->currentScreen = SheetModel::POST_TYPE . '_page_' . $this->menuSlug;
-        $this->hiddenFieldName = Id::PREFIX . '_submit_screen';
-        $this->hiddenFieldValue = $this->currentScreen;
         add_action('current_screen', array(&$this, 'migrateNotice'));
         add_action('admin_init', array(&$this, 'maybeProcessReset'));
         add_action('admin_init', array(&$this, 'maybeProcessSave'));
@@ -53,6 +36,8 @@ class Settings
         ) {
             add_action('phpmailer_init', array($this, 'fixReturnPath'));
         }
+
+        parent::__construct();
     }
 
     /**
@@ -100,6 +85,7 @@ class Settings
                 ?>
                 <hr />
                 <p class="submit">
+                    <?php wp_nonce_field('fdsus-settings-update', '_fdsus-nonce') ?>
                     <input type="hidden" name="<?php echo esc_attr($this->hiddenFieldName); ?>" value="<?php echo esc_attr($this->hiddenFieldValue) ?>">
                     <input type="submit" name="Submit" class="button-primary" value="<?php esc_attr_e('Save Changes', 'fdsus'); ?>" />
                 </p>
@@ -118,7 +104,7 @@ class Settings
      */
     public function migrateNotice($currentScreen)
     {
-        if ($currentScreen->id !== $this->currentScreen) {
+        if ($this->isCurrentScreen($currentScreen)) {
             return;
         }
 
@@ -145,11 +131,12 @@ class Settings
      */
     public function maybeProcessReset()
     {
-        if (
-            (isset($_GET['_fdsus-nonce']) && !wp_verify_nonce($_GET['_fdsus-nonce'], 'fdsus-settings-reset'))
-            || empty($_GET['fdsus-reset']) || $_GET['fdsus-reset'] !== 'all'
-        ) {
+        if (empty($_GET['fdsus-reset']) || $_GET['fdsus-reset'] !== 'all') {
             return;
+        }
+
+        if (!isset($_GET['_fdsus-nonce']) || !wp_verify_nonce($_GET['_fdsus-nonce'], 'fdsus-settings-reset')) {
+            wp_die(esc_html__('Invalid request.', 'fdsus'));
         }
 
         $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
@@ -158,7 +145,6 @@ class Settings
         }
 
         $numberSaved = 0;
-        $settingsErrored = [];
         $settingsMetaBoxModel = new SettingsMetaBoxes();
         foreach ($settingsMetaBoxModel->getData() as $metaBoxData) {
             foreach ($metaBoxData['options'] as $o) {
@@ -222,6 +208,10 @@ class Settings
     {
         if (!isset($_POST[$this->hiddenFieldName]) || $_POST[$this->hiddenFieldName] !== $this->hiddenFieldValue) {
             return;
+        }
+
+        if (!isset($_POST['_fdsus-nonce']) || !wp_verify_nonce($_POST['_fdsus-nonce'], 'fdsus-settings-update')) {
+            wp_die(esc_html__('Invalid request.', 'fdsus'));
         }
 
         $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);

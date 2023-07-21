@@ -6,6 +6,10 @@
 namespace FDSUS\Model;
 
 use FDSUS\Id as Id;
+use FDSUS\Model\Sheet as SheetModel;
+use DateTime;
+use DateTimeZone;
+use Exception;
 
 if (Id::isPro()) {
     class SettingsParent extends Pro\Settings {}
@@ -212,5 +216,80 @@ class Settings extends SettingsParent
     {
         $option = get_option('fdsus_enable_removal_confirmation_email');
         return $option === false || $option === 'true';
+    }
+
+    /**
+     * Get admin edit sign-up page URL
+     *
+     * @param int    $id Sign-up ID if 'edit' or Task ID if 'add'
+     * @param int    $sheetId
+     * @param string $action 'add' or 'edit'
+     *
+     * @return string|null
+     */
+    public static function getAdminEditSignupPageUrl($id, $sheetId, $action = 'edit')
+    {
+        $idType = $action === 'add' ? 'task' : 'signup';
+
+        $url = admin_url(
+            add_query_arg(
+                array(
+                    'post_type' => SheetModel::POST_TYPE,
+                    'page'      => 'fdsus-edit-signup',
+                    'action'    => $action,
+                    $idType     => (int)$id,
+                    'sheet'     => (int)$sheetId
+                ), 'edit.php'
+            )
+        );
+        return $url;
+    }
+
+    public static function getManageSignupsPageUrl($sheetId)
+    {
+        return admin_url(
+            add_query_arg(
+                array(
+                    'post_type' => SheetModel::POST_TYPE,
+                    'page'      => 'fdsus-manage',
+                    'sheet_id'  => (int)$sheetId
+                ), 'edit.php'
+            )
+        );
+    }
+
+    /**
+     * Get next scheduled cron check
+     *
+     * @param string $cronHook
+     * @param bool   $utc Time in UTC, otherwise local timezone set in WP general settings
+     * @param string $format
+     * @param string $defaultText
+     *
+     * @return string
+     * @throws Exception
+     */
+    public static function getNextScheduledCronCheck($cronHook, $utc = false, $format = 'M j, Y g:i a e', $defaultText = null)
+    {
+        $timezoneString = get_option('timezone_string');
+        $checkUtcTimestamp = wp_next_scheduled($cronHook);
+        if (is_null($defaultText)) {
+            $defaultText = esc_html__('Not Scheduled', 'fdsus');
+        }
+        $displayCheckTime = $defaultText;
+        if (!empty($checkUtcTimestamp)) {
+            if (empty($timezoneString)) {
+                $checkUtcTimestamp = $checkUtcTimestamp + (get_option('gmt_offset', 0) * 60 * 60);
+            }
+            $checkDate = new DateTime(
+                date('Y-m-d H:i:s', $checkUtcTimestamp), new DateTimeZone('UTC')
+            );
+            if (!$utc) {
+                $checkDate->setTimezone(new DateTimeZone(wp_timezone_string()));
+            }
+            $displayCheckTime = $checkDate->format($format);
+        }
+
+        return $displayCheckTime;
     }
 }

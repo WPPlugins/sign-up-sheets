@@ -11,9 +11,9 @@
  * through this class can be added to make use of radio buttons instead of
  * checkboxes (other features may be added in the future.
  *
- * @version 1.0.0.4
- * @author Liventus
- * @copyright 2013-2020 Liventus, Inc. <https://www.liventus.com/>
+ * @version 1.0.0.5
+ * @author Fetch Designs & Liventus, Inc.
+ * @copyright 2013-2023 Fetch Designs <https://www.fetchdesigns.com/>
  * @license http://opensource.org/licenses/gpl-license.php GNU Public License
  */
 
@@ -30,7 +30,7 @@ class MetaBoxes
      * @var array $meta_box
      */
     public $prefix = 'dlsmb';
-    public $version = '1.0.0.4';
+    public $version = '1.0.0.5';
     private $meta_box;
     public static $addTimeDateJqueryDone = false;
 
@@ -349,7 +349,7 @@ class MetaBoxes
              * @param string $meta_key Meta key.
              * @param mixed $meta_value Meta value. Must be serializable if non-scalar.
              */
-            $check = apply_filters($this->prefix . "_update_post_metadata", null, $post->ID, $meta_key, $meta_value);
+            $check = apply_filters('dlsmb_update_post_metadata', null, $post->ID, $meta_key, $meta_value);
             if (null !== $check) {
                 continue;
             }
@@ -359,7 +359,7 @@ class MetaBoxes
         }
         reset($this->meta_box);
 
-        do_action($this->prefix . '_save_details_after', $this->meta_box);
+        do_action('dlsmb_save_details_after', $this->meta_box);
     }
 
     /**
@@ -728,12 +728,12 @@ class MetaBoxes
             case 'checkboxes':
                 foreach ($field['options'] as $opt_key => $opt_val) {
                     echo sprintf(
-                        '<input type="checkbox" name="%1$s[]" value="%2$s" class="dlsmb-field-element" id="%4$s" %5$s> <label for="%4$s">%3$s</label><br />',
+                        '<label for="%4$s"><input type="checkbox" name="%1$s[]" value="%2$s" class="dlsmb-field-element" id="%4$s" %5$s> %3$s</label><br />',
                         $field_name,
                         $opt_key,
                         $opt_val,
                         sanitize_key($id . '-' . $opt_key),
-                        in_array($opt_key, (array)$value) ? ' checked="checked"' : null
+                        in_array((string)$opt_key, (array)$value, true) ? ' checked="checked"' : null
                     );
                 }
                 break;
@@ -757,7 +757,7 @@ class MetaBoxes
             case 'multiselect':
                 echo '<select name="' . $field_name . '[]" id="' . $field['key'] . '" class="dlsmb-field-element ' . $field['class'] . '" multiple="multiple">';
                 foreach ($field['options'] as $opt_key => $opt_val) {
-                    $checked = (in_array($opt_key, (array)$value)) ? ' selected="selected"' : null;
+                    $checked = (in_array((string)$opt_key, (array)$value, true)) ? ' selected="selected"' : null;
                     echo '<option value="' . $opt_key . '" ' . $checked . '>' . $opt_val . '</option>';
                 }
                 echo '</select>';
@@ -1000,6 +1000,7 @@ class MetaBoxes
      */
     private function _repeaterNameAsId($name)
     {
+        $name = is_null($name) ? '' : $name;
         $asId = str_replace('][', '-', $name);
         $asId = str_replace('[', '-', $asId);
         $asId = str_replace(']', '-', $asId);

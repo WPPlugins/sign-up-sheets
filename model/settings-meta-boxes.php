@@ -8,9 +8,8 @@ namespace FDSUS\Model;
 use FDSUS\Id as Id;
 use FDSUS\Model\Settings\SheetOrder;
 use FDSUS\Model\SheetCollection as SheetCollectionModel;
+use FDSUS\Model\Settings as Settings;
 use WP_Roles;
-use Datetime;
-use DateTimeZone;
 use Exception;
 
 class SettingsMetaBoxes
@@ -174,6 +173,27 @@ class SettingsMetaBoxes
                     'pro'   => true
                 ),
                 array(
+                    'label' => esc_html__('Allow Auto-Clearing Sign-ups Per Sheet', 'fdsus'),
+                    'name'  => 'fdsus_allow_autoclear_signups',
+                    'type'  => 'checkbox',
+                    'note'  =>
+                        /* translators: %s is replaced with the timestamp of the next cron scheduled */
+                        sprintf(esc_html__('Next scheduled check: %s', 'fdsus'),
+                            Settings::getNextScheduledCronCheck('fdsus_autoclear'))
+                        . '<ul>'
+                            . '<li>'
+                                . esc_html__('Enabling this activates the optional setting on each Sheet under "Additional Settings" which provides the ability auto-clear all sign-ups for that sheet on a schedule.', 'fdsus')
+                            . '</li><li>'
+                                . esc_html__('Your site will check if there are sheets that need to be cleared that need to be sent using the', 'fdsus')
+                                . ' <a href="https://developer.wordpress.org/plugins/cron/">' . esc_html__('WordPress Cron', 'fdsus') . '</a>'
+                            . '</li><li>'
+                                . esc_html__('If you just enabled/disabled this, you may need to refresh this page to see the updated "Next scheduled check"', 'fdsus')
+                            . '</li>'
+                        . '</ul>',
+                    'order' => 100,
+                    'pro'   => true
+                ),
+                array(
                     'label'   => esc_html__('Custom Task Fields', 'fdsus'),
                     'name'    => 'dls_sus_custom_task_fields',
                     'type'    => 'repeater',
@@ -185,7 +205,7 @@ class SettingsMetaBoxes
                         array('label' => 'Options', 'name' => 'options', 'type' => 'textarea', 'note' => '*'),
                         array('label' => 'Sheets', 'name' => 'sheet_ids', 'type' => 'multiselect', 'options' => $sheetSelection),
                     ),
-                    'order'   => 100,
+                    'order'   => 110,
                     'pro'     => true
                 )
             ),
@@ -400,19 +420,6 @@ class SettingsMetaBoxes
             )
         );
 
-        // Set next scheduled reminder check
-        $reminderCheckUtcTimestamp = wp_next_scheduled('dls_sus_send_reminders');
-        $displayReminderCheckTime = esc_html__('Not Scheduled', 'fdsus');
-        if (!empty($reminderCheckUtcTimestamp)) {
-            $timezoneString = get_option('timezone_string');
-            if (empty($timezoneString)) {
-                $reminderCheckUtcTimestamp = $reminderCheckUtcTimestamp + (get_option('gmt_offset', 0) * 60 * 60);
-            }
-            $reminderCheckDate = new DateTime(date('Y-m-d H:i:s', $reminderCheckUtcTimestamp), new DateTimeZone('UTC'));
-            $reminderCheckDate->setTimezone(new DateTimeZone(wp_timezone_string()));
-            $displayReminderCheckTime = $reminderCheckDate->format('M j, Y g:i a');
-        }
-
         $options['reminder_email'] = array(
             'id'      => 'reminder_email',
             'title'   => esc_html__('Reminder E-mail', 'fdsus') . (!Id::isPro() ? ' <span class="dls-sus-pro" title="' . esc_html__('Pro Feature', 'fdsus') . '">' . esc_html__('Pro', 'fdsus') . '</span>' : ''),
@@ -423,14 +430,15 @@ class SettingsMetaBoxes
                     'name'  => 'dls_sus_reminder_email',
                     'type'  => 'checkbox',
                     'note'  =>
-                        /* translators: %s is replaced with the timestamp of the next reminder cron scheduled */
-                        sprintf(esc_html__('Next scheduled reminder check: %s', 'fdsus'), $displayReminderCheckTime)
+                        /* translators: %s is replaced with the timestamp of the next cron scheduled */
+                        sprintf(esc_html__('Next scheduled check: %s', 'fdsus'),
+                            Settings::getNextScheduledCronCheck('dls_sus_send_reminders'))
                         . '<ul>'
                             . '<li>'
                                 . esc_html__('Your site will check hourly to see if there are reminders that need to be sent using the', 'fdsus')
                                 . ' <a href="https://developer.wordpress.org/plugins/cron/">' . esc_html__('WordPress Cron', 'fdsus') . '</a>'
                             . '</li><li>'
-                                . esc_html__('If you just enabled/disabled this, you may need to refresh this page to see the updated "Next scheduled reminder"', 'fdsus')
+                                . esc_html__('If you just enabled/disabled this, you may need to refresh this page to see the updated "Next scheduled check"', 'fdsus')
                             . '</li>'
                         . '</ul>',
                     'pro' => true
@@ -593,7 +601,10 @@ class SettingsMetaBoxes
                             $options[$key]['options'][$subKey]['name'] = 'pro_feature_' . (int)$key . '_' . (int)$subKey;
                         }
                         $options[$key]['options'][$subKey]['disabled'] = !Id::isPro();
-                        $options[$key]['options'][$subKey]['class'] = Id::isPro() ? '' : 'fdsus-pro-setting';
+                        if (!isset($options[$key]['options'][$subKey]['class'])) {
+                            $options[$key]['options'][$subKey]['class'] = '';
+                        }
+                        $options[$key]['options'][$subKey]['class'] .= Id::isPro() ? '' : 'fdsus-pro-setting';
                     }
                     if (isset($subOption['type']) && $subOption['type'] == 'repeater' && !empty($subOption['options']) && is_array($subOption['options'])) {
                         foreach ($subOption['options'] as $subSubKey => $subSubOption) {
@@ -602,7 +613,10 @@ class SettingsMetaBoxes
                                     $options[$key]['options'][$subKey]['options'][$subSubKey]['name'] = 'pro_feature_' . (int)$key . '_' . (int)$subKey;
                                 }
                                 $options[$key]['options'][$subKey]['options'][$subSubKey]['disabled'] = !Id::isPro();
-                                $options[$key]['options'][$subKey]['options'][$subSubKey]['class'] = Id::isPro() ? '' : 'fdsus-pro-setting';
+                                if (!isset($options[$key]['options'][$subKey]['options'][$subSubKey]['class'])) {
+                                    $options[$key]['options'][$subKey]['options'][$subSubKey]['class'] = '';
+                                }
+                                $options[$key]['options'][$subKey]['options'][$subSubKey]['class'] .= Id::isPro() ? '' : 'fdsus-pro-setting';
                             }
                         }
                     }

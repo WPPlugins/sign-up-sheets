@@ -45,14 +45,14 @@ class Admin
         add_action('admin_enqueue_scripts', array(&$this, 'add_scripts'), 999);
         add_action('admin_notices', array(&$this, 'admin_notices'), 99999);
         add_action('deleted_post', array(&$this, 'cleanupSheetDeletion'), 10, 2);
-        add_action('manage_' . SheetModel::POST_TYPE . '_posts_custom_column', array(&$this, 'add_sheets_columns'), 10, 2);
+        add_action('manage_' . SheetModel::POST_TYPE . '_posts_custom_column', array(&$this, 'addSheetsColumns'), 10, 2);
         add_action('admin_init', array(&$this, 'checkMigrateStatus'), 0);
-        add_action('pre_get_posts', array(&$this, 'orderby_task_date'));
+        add_action('pre_get_posts', array(&$this, 'orderbyTaskDate'));
         add_filter('plugin_action_links_' . Settings::getCurrentPluginBasename(), array(&$this, 'settingsLink'));
         add_action('in_admin_footer', array(&$this, 'admin_footer_text'), 100);
         add_filter('post_row_actions', array(&$this, 'post_row_actions'), 10, 2);
-        add_filter('manage_edit-' . SheetModel::POST_TYPE . '_columns', array(&$this, 'add_sheets_column_header'));
-        add_filter('manage_edit-' . SheetModel::POST_TYPE . '_sortable_columns', array(&$this, 'add_sheets_sortable_columns'));
+        add_filter('manage_edit-' . SheetModel::POST_TYPE . '_columns', array(&$this, 'addSheetsColumnHeader'));
+        add_filter('manage_edit-' . SheetModel::POST_TYPE . '_sortable_columns', array(&$this, 'addSheetsSortableColumns'));
     }
 
     /**
@@ -60,7 +60,7 @@ class Admin
      *
      * @param WP_Query $query
      */
-    public function orderby_task_date( $query )
+    public function orderbyTaskDate( $query )
     {
         if (!is_admin()) return;
 
@@ -90,7 +90,7 @@ class Admin
      * @param array $columns
      * @return array
      */
-    public function add_sheets_column_header($columns)
+    public function addSheetsColumnHeader($columns)
     {
         unset($columns['date']);
         return array_merge($columns, array(
@@ -108,7 +108,7 @@ class Admin
      *
      * @return mixed
      */
-    public function add_sheets_sortable_columns($sortable_columns)
+    public function addSheetsSortableColumns($sortable_columns)
     {
         $sortable_columns['task_date'] = 'task_date';
         return $sortable_columns;
@@ -120,14 +120,14 @@ class Admin
      * @param string $column
      * @param int $post_id
      */
-    public function add_sheets_columns($column, $post_id)
+    public function addSheetsColumns($column, $post_id)
     {
         $sheet = new SheetModel($post_id);
 
         switch ($column) {
             case 'task_date':
-                if (!empty($sheet->{Id::PREFIX . '_date'})) {
-                    echo date('Y-m-d', strtotime($sheet->{Id::PREFIX . '_date'}));
+                if (!empty($sheet->dlssus_date)) {
+                    echo date('Y-m-d', strtotime($sheet->dlssus_date));
                 }
                 break;
             case 'total_tasks':
@@ -195,7 +195,9 @@ class Admin
         global $post_type;
         $page = isset($_GET['page']) ? $_GET['page'] : '';
         $currentScreen = get_current_screen();
-        $isSusPage = 'dlssus_sheet' == $post_type || strpos($page, 'dlssus') === 0;
+        $isSusPage = 'dlssus_sheet' == $post_type
+            || strpos($page, 'dlssus') === 0
+            || strpos($page, 'fdsus') === 0;
 
         if ($isSusPage || $currentScreen->id === 'dashboard') {
             wp_enqueue_style(
@@ -288,39 +290,22 @@ class Admin
     {
         if ($post->post_type == SheetModel::POST_TYPE) {
 
-            $id = array(Id::PREFIX . '-id' => sprintf(
-                '<span class="' . Id::PREFIX . '-id-value">' . esc_html__('ID', 'fdsus') . ': %s</span>',
+            $id = array('dlssus-id' => sprintf(
+                '<span class="dlssus-id-value">' . esc_html__('ID', 'fdsus') . ': %s</span>',
                 $post->ID
             ));
             $actions = $id + $actions;
 
             if ($post->post_status != 'trash') {
-                $actions[Id::PREFIX . '-manage'] = sprintf(
+                $actions['fdsus-manage'] = sprintf(
                     '<a href="%s" title="" rel="permalink">%s</a>',
-                    admin_url(
-                        add_query_arg(
-                            array(
-                                'post_type' => SheetModel::POST_TYPE,
-                                'page'      => Id::PREFIX . '-manage',
-                                'sheet_id'  => (int)$post->ID
-                            ), 'edit.php'
-                        )
-                    ),
+                    Settings::getManageSignupsPageUrl($post->ID),
                     esc_html__('Manage Sign-ups', 'fdsus')
                 );
 
-                $actions[Id::PREFIX . '-copy'] = sprintf(
+                $actions['dlssus-copy'] = sprintf(
                     '<a href="%s" title="" rel="permalink">%s</a>',
-                    admin_url(
-                        add_query_arg(
-                            array(
-                                'post_type' => SheetModel::POST_TYPE,
-                                'page'      => Id::PREFIX . '-manage',
-                                'sheet_id'  => (int)$post->ID,
-                                'action'    => 'copysheet'
-                            ), 'edit.php'
-                        )
-                    ),
+                    add_query_arg(array('action' => 'copysheet'), Settings::getManageSignupsPageUrl($post->ID)),
                     esc_html__('Copy', 'fdsus')
                 );
             }
@@ -339,6 +324,7 @@ class Admin
             (isset($_REQUEST['page'])
                 && (strpos($_REQUEST['page'], 'dls-sus-') === 0
                     || strpos($_REQUEST['page'], Id::PREFIX) === 0
+                    || strpos($_REQUEST['page'], 'fdsus') === 0
                 )
             )
             || (get_post_type() == SheetModel::POST_TYPE
@@ -393,9 +379,8 @@ class Admin
      */
     function settingsLink($links)
     {
-        $this->data->getSettingsUrl();
         $settingsLink = sprintf( '<a href="%s">%s</a>',
-            admin_url('edit.php?post_type=dlssus_sheet&page=dlssus-settings'),
+            $this->data->getSettingsUrl(),
             esc_html__('Settings', 'fdsus')
         );
         array_unshift($links, $settingsLink);

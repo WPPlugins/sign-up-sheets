@@ -35,6 +35,8 @@ use WP_Query;
  * @property string dlssus_contiguous_task_signup_limit
  * @property string dlssus_task_signup_limit
  * @property string dlssus_sheet_email_conf_message
+ * @property array  fdsus_autoclear
+ * @property string fdsus_last_autoclear
  *
  * @package FDSUS\Model
  */
@@ -62,7 +64,7 @@ class SheetBase extends Base
      * Constructor
      *
      * @param int|WP_Post $id
-     * @param bool        $tryV20First try geting by the old v2.0 ID first
+     * @param bool        $tryV20First try getting by the old v2.0 ID first
      */
     public function __construct($id, $tryV20First = false)
     {
@@ -143,8 +145,16 @@ class SheetBase extends Base
 
         // Meta fields
         foreach ($metaFields as $key => $value) {
-            if (strpos($key, Id::PREFIX . '_') === 0) {
-                $post->{$key} = maybe_unserialize(current($value));
+            if (strpos($key, Id::PREFIX . '_') === 0 || strpos($key, 'fdsus_') === 0) {
+                switch ($key) {
+                    // Arrays
+                    case 'fdsus_autoclear':
+                        $post->{$key} = maybe_unserialize($value);
+                        break;
+                    // Single Values
+                    default:
+                        $post->{$key} = maybe_unserialize(current($value));
+                }
             }
         }
     }
@@ -495,6 +505,7 @@ class SheetBase extends Base
     {
         return $this->getTotalSpots() - $this->getSignupCount();
     }
+
     /**
      * Should the phone be displayed on the sheet?
      *
@@ -526,9 +537,6 @@ class SheetBase extends Base
      */
     public function __get($name)
     {
-        if ($name === 'dlssus_hide_email') {
-            $test = 'blah';
-        }
         if (is_object($this->_data) && property_exists($this->_data, $name)) {
             // Clean Int
             if (in_array($name, array('ID', 'post_parent'))) {
@@ -537,7 +545,6 @@ class SheetBase extends Base
 
             // Clean true/false
             if (in_array($name, array('dlssus_use_task_dates'))) {
-                // Pro-only
                 if (!Id::isPro()) {
                     return false;
                 }
@@ -558,10 +565,6 @@ class SheetBase extends Base
      */
     public function __isset($name)
     {
-        if ($name === 'dlssus_hide_email') {
-            $test = 'blah';
-        }
-
         if (!property_exists($this->_data, $name)) {
             return false;
         }

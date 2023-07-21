@@ -11,6 +11,7 @@ use FDSUS\Model\Sheet as SheetModel;
 use FDSUS\Model\Signup as SignupModel;
 use FDSUS\Model\SheetCollection as SheetCollectionModel;
 use FDSUS\Model\Task as TaskModel;
+use FDSUS\Model\Settings;
 use WP_Post;
 use WP_Query;
 use wpdb;
@@ -48,7 +49,7 @@ class Export
                 add_query_arg(
                     array(
                         'post_type' => SheetModel::POST_TYPE,
-                        'page'      => Id::PREFIX . '-manage',
+                        'page'      => 'fdsus-manage',
                         'action'    => $this->action
                     ), 'edit.php'
                 )
@@ -71,7 +72,7 @@ class Export
                 add_query_arg(
                     array(
                         'post_type' => SheetModel::POST_TYPE,
-                        'page'      => Id::PREFIX . '-manage',
+                        'page'      => 'fdsus-manage',
                         'sheet_id'  => (int)$post->ID,
                         'action'    => $this->action
                     ), 'edit.php'
@@ -90,16 +91,7 @@ class Export
     {
         echo sprintf(
             '<a href="%s" class="add-new-h2 page-title-action"><span class="dashicons dashicons-download"></span> %s</a>',
-            admin_url(
-                add_query_arg(
-                    array(
-                        'post_type' => SheetModel::POST_TYPE,
-                        'page'      => Id::PREFIX . '-manage',
-                        'sheet_id'  => (int)$sheet->ID,
-                        'action'    => $this->action
-                    ), 'edit.php'
-                )
-            ),
+            add_query_arg(array('action', $this->action), Settings::getManageSignupsPageUrl($sheet->ID)),
             esc_html__('Export Sheet as CSV', 'fdsus')
         );
     }
@@ -117,7 +109,7 @@ class Export
 
         if (!isset($_GET['action']) || $_GET['action'] != $this->action
             || !is_a($screen, 'WP_Screen')
-            || $screen->base != Id::PREFIX . '_sheet_page_' . Id::PREFIX . '-manage'
+            || $screen->base != Id::PREFIX . '_page_fdsus-manage'
         ) {
             return;
         }
@@ -405,7 +397,7 @@ class Export
 
         if (!isset($_GET['action']) || $_GET['action'] != $this->action
             || !is_a($screen, 'WP_Screen')
-            || $screen->base != Id::PREFIX . '_sheet_page_' . Id::PREFIX . '-manage'
+            || $screen->base != Id::PREFIX . '_page_fdsus-manage'
             || !is_admin()
             || is_single()
         ) {

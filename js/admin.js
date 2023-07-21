@@ -2,7 +2,7 @@
 
 (function ($) {
 
-    //maybe row key has updated, get that value
+    // Maybe row key has updated, get that value
     function dlsmb_sus_get_last_css_id(){
         var allIDs = [];
         var last_id = '';

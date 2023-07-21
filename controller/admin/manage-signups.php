@@ -12,10 +12,10 @@ use FDSUS\Lib\Dls\Notice;
 use FDSUS\Controller\TaskTable as TaskTableController;
 use WP_Post;
 
-class ManageSignups
+class ManageSignups extends PageBase
 {
-    /** @var Data  */
-    private $data;
+    /** @var string */
+    protected $menuSlug = 'fdsus-manage';
 
     public function __construct()
     {
@@ -37,7 +37,7 @@ class ManageSignups
             esc_html__('Manage Sign-ups', 'fdsus'),
             esc_html__('Manage Sign-ups', 'fdsus'),
             $caps['read_post'],
-            Id::PREFIX . '-manage',
+            $this->menuSlug,
             array(&$this, 'page')
         );
     }
@@ -180,7 +180,7 @@ class ManageSignups
                 add_query_arg(
                     array(
                         'post_type' => SheetModel::POST_TYPE,
-                        'page'      => Id::PREFIX . '-manage',
+                        'page'      => $this->menuSlug,
                         'sheet_id'  => (int)$post->ID
                     ), 'edit.php'
                 )

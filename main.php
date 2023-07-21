@@ -83,6 +83,7 @@ if (!class_exists('\FDSUS\Main')):
                 new \FDSUS\Controller\Admin\Help();
                 new \FDSUS\Controller\Admin\ManageSignups();
                 new \FDSUS\Controller\Admin\EditSheet();
+                new \FDSUS\Controller\Admin\EditSignupPage();
                 new \FDSUS\Controller\Admin\Export();
                 new \FDSUS\Controller\Admin\SiteHealth();
             } else {

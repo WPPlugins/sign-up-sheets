@@ -2,7 +2,7 @@
 Contributors: fetchdesigns
 Tags: sign up, signup, volunteer, timeslot, PTO, PTA, church, photographer, Non-profit, club, sign-up, signup sheet, sign up sheet
 Tested up to: 6.2
-Stable tag: 2.2.8
+Stable tag: 2.2.9
 License: GPLv2 or later
 
 An online sign-up sheet manager where your users can sign up for tasks
@@ -104,6 +104,11 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 
 == Upgrade Notice ==
 
+= 2.2.9 | 2023-07-20 =
+* Added ability to edit existing and add new sign-ups in admin on Manage Sign-ups page
+* Fixed CSRF security validation with admin settings page
+* Removed unused database call on Help page
+
 = 2.2.8 | 2023-04-19 =
 * Added sign-up dates and assigned users on Manage Sign-ups page in admin
 * Fixed bug with new sorting feature from 2.2.7 causing a fatal error when running on PHP 7.4 and earlier
@@ -119,37 +124,37 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 * Fixed bug where removed sign-ups don't flush 3rd party cache plugins
 * Fixed confirmation email issue with missing removal link and other sign-up user info variables when W3 Total Cache Database Cache is enabled
 
-= 2.2.6 =
+= 2.2.6 | 2022-11-19 =
 * Fixed translations in admin related to custom post type names and "At a Glance" on dashboard
 * Added additional validation on sign-up if sheet or task are no longer active
 * Removed unused "session" cookie logic
 * Fixed conflict with reCAPTCHA v2 Checkbox from validating if disabled in SUS, but another reCAPTCHA exists outside the SUS plugin.
 * Updated sign-up form check to prevent double submissions to clear after 3 seconds to allow re-submission
 
-= 2.2.5 =
+= 2.2.5 | 2022-09-23 =
 * Fixed issue preventing excerpts from displaying
 
-= 2.2.4 =
+= 2.2.4 | 2022-09-11 =
 * Added option to disable the logged-in user auto-populate of name and email on the sign-up form
 * Fixed conflict on the_title filter to prevent errors if other plugins/themes do not include the required ID argument
 * Fixed notices from appearing when submitting sign-up form when get_the_excerpt is used prior
 * Fixed missing right arrow in Safari after "View & sign-up" on sheet listing
 * Fixed sign-up form from failing if only mail sending errors out after sign-up is successful
 
-= 2.2.3 =
+= 2.2.3 | 2022-04-09 =
 * Added privacy improvements to integrate sign-ups with the WP Export and Erase Personal Data functionality
 * Added ability to remove email address from sign-up form
 * Updated setting page save to prevent conflicts
 * Fixed bug where user roles that don't have access to read sign-up sheets and manage_options are prevented from viewing admin pages (such a subscribers viewing their admin dashboard)
 
-= 2.2.2 =
+= 2.2.2 | 2022-03-19 =
 * Added support for LightSpeed Cache
 * Added admin dashboard "At a Glance" item for Sign-up Sheets
 * Updated translations to include escape for improved security
 * Updated color of sort icon when editing tasks on Edit Sheet page to improve accessibility
 * Removed unused "H" icon on edit sheet task list in admin
 
-= 2.2.1 =
+= 2.2.1 | 2022-02-26 =
 * Added Sign-up Sheets Gutenberg Block
 * Updated "View & sign-up" links on sheet page to improve accessibility for screen readers
 * Fixed compatibility issue with block themes like Twenty Twenty-Two
@@ -158,11 +163,11 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 * Removed unused JS
 * Fixed SUS Manager Role on activation
 
-= 2.2.0.1 =
+= 2.2.0.1 | 2022-02-01 =
 * Fixed error when opening theme customizer and various other admin tasks
 * Fixed missing table borders on some themes
 
-= 2.2 =
+= 2.2 | 2022-01-30 =
 * Updated data structure to use WordPress custom post types to allow for features previously only available in the Pro version
 * Added option for reCAPTCHA SPAM prevention and ability to switch between reCAPTCHA v2 "checkbox" or "invisible" (previously only on Pro)
 * Added automatically generated sheet URLs with customizable SEO-friendly URL... example.com/sheet/your-sheet (previously only on Pro)
@@ -188,11 +193,16 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 
 == Changelog ==
 
+= 2.2.9 | 2023-07-20 =
+* Added ability to edit existing and add new sign-ups in admin on Manage Sign-ups page
+* Fixed CSRF security validation with admin settings page
+* Removed unused database call on Help page
+
 = 2.2.8 | 2023-04-19 =
 * Added sign-up dates and assigned users on Manage Sign-ups page in admin
 * Fixed bug with new sorting feature from 2.2.7 causing a fatal error when running on PHP 7.4 and earlier
 
-= 2.2.7 =
+= 2.2.7 | 2023-04-16 =
 * Added new sheet listing order options of descending order for date or sheet ID
 * Added support for the Loco Translate plugin
 * Added translation support to the admin Help page
@@ -203,37 +213,37 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 * Fixed bug where removed sign-ups don't flush 3rd party cache plugins
 * Fixed confirmation email issue with missing removal link and other sign-up user info variables when W3 Total Cache Database Cache is enabled
 
-= 2.2.6 =
+= 2.2.6 | 2022-11-19 =
 * Fixed translations in admin related to custom post type names and "At a Glance" on dashboard
 * Added additional validation on sign-up if sheet or task are no longer active
 * Removed unused "session" cookie logic
 * Fixed conflict with reCAPTCHA v2 Checkbox from validating if disabled in SUS, but another reCAPTCHA exists outside the SUS plugin.
 * Updated sign-up form check to prevent double submissions to clear after 3 seconds to allow re-submission
 
-= 2.2.5 =
+= 2.2.5 | 2022-09-23 =
 * Fixed issue preventing excerpts from displaying
 
-= 2.2.4 =
+= 2.2.4 | 2022-09-11 =
 * Added option to disable the logged-in user auto-populate of name and email on the sign-up form
 * Fixed conflict on the_title filter to prevent errors if other plugins/themes do not include the required ID argument
 * Fixed notices from appearing when submitting sign-up form when get_the_excerpt is used prior
 * Fixed missing right arrow in Safari after "View & sign-up" on sheet listing
 * Fixed sign-up form from failing if only mail sending errors out after sign-up is successful
 
-= 2.2.3 =
+= 2.2.3 | 2022-04-09 =
 * Added privacy improvements to integrate sign-ups with the WP Export and Erase Personal Data functionality
 * Added ability to remove email address from sign-up form
 * Updated setting page save to prevent conflicts
 * Fixed bug where user roles that don't have access to read sign-up sheets and manage_options are prevented from viewing admin pages (such a subscribers viewing their admin dashboard)
 
-= 2.2.2 =
+= 2.2.2 | 2022-03-19 =
 * Added support for LightSpeed Cache
 * Added admin dashboard "At a Glance" item for Sign-up Sheets
 * Updated translations to include escape for improved security
 * Updated color of sort icon when editing tasks on Edit Sheet page to improve accessibility
 * Removed unused "H" icon on edit sheet task list in admin
 
-= 2.2.1 =
+= 2.2.1 | 2022-02-26 =
 * Added Sign-up Sheets Gutenberg Block
 * Updated "View & sign-up" links on sheet page to improve accessibility for screen readers
 * Fixed compatibility issue with block themes like Twenty Twenty-Two
@@ -242,11 +252,11 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 * Removed unused JS
 * Fixed SUS Manager Role on activation
 
-= 2.2.0.1 =
+= 2.2.0.1 | 2022-02-01 =
 * Fixed error when opening theme customizer and various other admin tasks
 * Fixed missing table borders on some themes
 
-= 2.2 =
+= 2.2 | 2022-01-30 =
 * Updated data structure to use WordPress custom post types to allow for features previously only available in the Pro version
 * Added option for reCAPTCHA SPAM prevention and ability to switch between reCAPTCHA v2 "checkbox" or "invisible" (previously only on Pro)
 * Added automatically generated sheet URLs with customizable SEO-friendly URL... example.com/sheet/your-sheet (previously only on Pro)

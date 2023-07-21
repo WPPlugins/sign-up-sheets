@@ -3,6 +3,7 @@
 namespace FDSUS\Model;
 
 use FDSUS\Id;
+use FDSUS\Model\Sheet as SheetModel;
 use FDSUS\Model\Task as TaskModel;
 use wpdb;
 use WP_Post;
@@ -241,7 +242,14 @@ class Base
      */
     public function getSettingsUrl()
     {
-        return admin_url('edit.php?post_type=dlssus_sheet&page=dlssus-settings');
+        return admin_url(
+            add_query_arg(
+                array(
+                    'post_type' => SheetModel::POST_TYPE,
+                    'page'      => 'fdsus-settings',
+                ), 'edit.php'
+            )
+        );
     }
 
     /**
@@ -258,5 +266,37 @@ class Base
         }
 
         return array_map(array(&$this, 'objectToArray'), (array)$object);
+    }
+
+    /**
+     * Get days of week array
+     *
+     * @return string[]
+     */
+    public function getDaysOfWeekArray()
+    {
+        return array(
+            '0' => __('Sunday', 'fdsus'),
+            '1' => __('Monday', 'fdsus'),
+            '2' => __('Tuesday', 'fdsus'),
+            '3' => __('Wednesday', 'fdsus'),
+            '4' => __('Thursday', 'fdsus'),
+            '5' => __('Friday', 'fdsus'),
+            '6' => __('Saturday', 'fdsus'),
+        );
+    }
+
+    /**
+     * Get the day of the week textual representation from the numeric
+     *
+     * @param int|string $dayOfWeekNum
+     *
+     * @return string
+     */
+    public function getDayOfWeekTextFromNumber($dayOfWeekNum)
+    {
+        $daysOfWeek = $this->getDaysOfWeekArray();
+
+        return $daysOfWeek[$dayOfWeekNum];
     }
 }

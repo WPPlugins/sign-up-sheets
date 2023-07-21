@@ -11,6 +11,7 @@ use FDSUS\Controller\Mail as Mail;
 use FDSUS\Model\Data;
 use FDSUS\Model\Settings;
 use FDSUS\Model\Signup;
+use FDSUS\Model\SignupFormInitialValues;
 use FDSUS\Model\States as StatesModel;
 use FDSUS\Model\Sheet as SheetModel;
 use FDSUS\Model\Task as TaskModel;
@@ -18,7 +19,6 @@ use FDSUS\Model\Signup as SignupModel;
 use FDSUS\Lib\Dls\Notice;
 use FDSUS\Lib\Exception;
 use FDSUS\Lib\ReCaptcha\ReCaptcha;
-use WP_User;
 
 class SignUpForm extends Base
 {
@@ -160,56 +160,20 @@ class SignUpForm extends Base
             $signup_titles_str .= ' and ' . $last_element;
         }
 
-        $initial['firstname'] = isset($_POST['signup_firstname']) ? esc_attr($_POST['signup_firstname']) : '';
-        $initial['lastname'] = isset($_POST['signup_lastname']) ? esc_attr($_POST['signup_lastname']) : '';
-        $initial['email'] = isset($_POST['signup_email']) ? esc_attr($_POST['signup_email']) : '';
-        $initial['phone'] = isset($_POST['signup_phone']) ? esc_attr($_POST['signup_phone']) : '';
-        $initial['address'] = isset($_POST['signup_address']) ? esc_attr($_POST['signup_address']) : '';
-        $initial['city'] = isset($_POST['signup_city']) ? esc_attr($_POST['signup_city']) : '';
-        $initial['state'] = isset($_POST['signup_state']) ? esc_attr($_POST['signup_state']) : '';
-        $initial['zip'] = isset($_POST['signup_zip']) ? esc_attr($_POST['signup_zip']) : '';
-
-        /**
-         * Filter for initial values of sign-up form fields
-         *
-         * @param array      $initial
-         * @param SheetModel $sheet
-         * @param TaskModel  $task
-         *
-         * @return array
-         * @since 2.2
-         */
-        $initial = apply_filters('fdsus_initial_signup_form_values', $initial, $sheet, $task);
-
-        // If not set, but logged in, pull from user
-        if (!Settings::isUserAutopopulateDisabled()) {
-            $currentUser = wp_get_current_user();
-            if (($currentUser instanceof WP_User)) {
-                if (empty($initial['firstname'])) {
-                    $initial['firstname'] = $currentUser->user_firstname;
-                }
-                if (empty($initial['lastname'])) {
-                    $initial['lastname'] = $currentUser->user_lastname;
-                }
-                if (empty($initial['email'])) {
-                    $initial['email'] = $currentUser->user_email;
-                }
-            }
-        }
-
         fdsus_the_signup_form_response();
 
         if (Notice::isContentHidden()) {
             return ob_get_clean();
         }
 
+        $initial = new SignupFormInitialValues($sheet, $task, null, $_POST);
         $states = new StatesModel;
 
         $args = array(
             'sheet'               => $sheet,
             'task_id'             => $task_id,
             'signup_titles_str'   => $signup_titles_str,
-            'initial'             => $initial,
+            'initial'             => $initial->get(),
             'multi_tag'           => $multi_tag,
             'states'              => $states->get(),
         );
@@ -277,43 +241,7 @@ class SignUpForm extends Base
         $signupId = null;
 
         // Error Handling
-        $missingFieldNames = array();
-        if (empty($_POST['signup_firstname'])) {
-            $missingFieldNames[] = esc_html__('First Name', 'fdsus');
-        }
-        if (empty($_POST['signup_lastname'])) {
-            $missingFieldNames[] = esc_html__('Last Name', 'fdsus');
-        }
-        if ($sheet->showEmail() && empty($_POST['signup_email'])) {
-            $missingFieldNames[] = esc_html__('E-mail', 'fdsus');
-        }
-        if ($sheet->isPhoneRequired() && $sheet->showPhone() && empty($_POST['signup_phone'])) {
-            $missingFieldNames[] = esc_html__('Phone', 'fdsus');
-        }
-        if ($sheet->isAddressRequired() && $sheet->showAddress()
-            && (empty($_POST['signup_address'])
-                || empty($_POST['signup_city'])
-                || empty($_POST['signup_state'])
-                || empty($_POST['signup_zip']))) {
-            $missingFieldNames[] = esc_html__('Address', 'fdsus');
-        }
-
-        /**
-         * Filter error handling on sign-up form
-         *
-         * @param array      $missingFieldNames
-         * @param SheetModel $sheet
-         *
-         * @return array
-         * @since 2.2
-         */
-        $missingFieldNames = apply_filters('fdsus_sign_up_form_errors_required_fields', $missingFieldNames, $sheet);
-
-        if (!Settings::isAllCaptchaDisabled() && !Settings::isRecaptchaEnabled() && empty($_POST['spam_check'])) {
-            $missingFieldNames[] = esc_html__('Math Question', 'fdsus');
-        }
-
-        if ($missingFieldNames) {
+        if (is_array($missingFieldNames = SignupModel::validateRequiredFields($_POST, $sheet))) {
             $err[] = sprintf(
                 /* translators: %s is replaced with a comma separated list of all missing required fields */
                 esc_html__('Please complete the following required fields: %s', 'fdsus'),
@@ -330,7 +258,6 @@ class SignUpForm extends Base
                 $errors = $resp->getErrorCodes();
                 $err[] = esc_html__('Please check that the reCAPTCHA field is valid.', 'fdsus');
             }
-            //$missingFieldNames[] = esc_html__('Math Question', 'fdsus');
         } elseif (Settings::isEmailValidationEnabled() && (!filter_var($_POST['signup_email'], FILTER_VALIDATE_EMAIL))) {
             $err[] = esc_html__('Please check that your email address is properly formatted', 'fdsus');
         } elseif (Settings::isEmailValidationEnabled() && !checkdnsrr(substr($_POST['signup_email'], strpos($_POST['signup_email'], '@') + 1), 'MX')) {
