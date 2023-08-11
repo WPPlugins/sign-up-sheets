@@ -1,8 +1,8 @@
 === Sign-up Sheets ===
 Contributors: fetchdesigns
 Tags: sign up, signup, volunteer, timeslot, PTO, PTA, church, photographer, Non-profit, club, sign-up, signup sheet, sign up sheet
-Tested up to: 6.2
-Stable tag: 2.2.9
+Tested up to: 6.3
+Stable tag: 2.2.10
 License: GPLv2 or later
 
 An online sign-up sheet manager where your users can sign up for tasks
@@ -10,26 +10,28 @@ An online sign-up sheet manager where your users can sign up for tasks
 
 == Description ==
 
-This plugin lets you quickly and easily setup sign-up sheets on your WordPress site.  Use it for volunteer and timeslot sign-ups, personnel and resource coordination, and much more.
+This plugin lets you quickly and easily setup sign-up sheets on your WordPress site.  Use it for volunteer and time slot sign-ups, personnel and resource coordination, and much more.
 
 The free version of Sign-Up Sheets includes the following features:
 
 * Unlimited number of sign-up sheets and sign-up spot
-* Administrator can clear sign-up spots as needed
-* Ability to copy a sheet or a task
+* Administrator can add, edit and clear sign-up spots as needed - add/edit is NEW as of version 2.2.9
+* Copy a sheet or a task to a new one
 * Confirmation emails on sign-up
 * reCAPTCHA (optional) - NEW as of version 2.2
 * Export sign-up information for a single sheet or all sheets to a CSV
+* Supports WordPress [GDPR privacy features for your sign-up sheets]((https://www.fetchdesigns.com/doc/gdpr-sign-up-sheets-wordpress-plugin/))
+* Developed with accessibility in mind based on [WCAG Guidelines](https://www.w3.org/WAI/standards-guidelines/).  If you run into any accessibility issues, [please report them](https://www.fetchdesigns.com/contact) to help make the plugin more inclusive for all users.
 * And much more... [full list of Sign-up Sheets features](https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/)
 
 The Pro version of Sign-Up Sheets includes the following features:
 
-* Ability to create Custom Task fields and Custom Sign-up form fields
+* Ability to create [Custom Task fields and Custom Sign-up form fields](https://www.fetchdesigns.com/doc/custom-fields/)
 * Automatically sends reminder emails before an event (optional)
 * Allows customization of the confirmation and reminder emails per sheet
-* Assign categories to sheets and filter by category with the [sign_up_sheet] shortcode
+* Assign [categories to sign-up sheets](https://www.fetchdesigns.com/doc/sheet-categories/) and display a list of current sheets for a specific category.
 * Spot Locking - Locks and holds a spot for 3 minutes when a user accesses the sign-up form (optional)
-* Compact View to condense tasks with a large number of spots into a single line (optional)
+* [Compact and Semi-Compact display modes](https://www.fetchdesigns.com/doc/compact-semi-compact-standard-display-modes/) to condense tasks with a large number of spots into a single line (optional)
 * Enable sign-up limits per task
 * And much more... [full list of Sign-up Sheets features](https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/)
 
@@ -59,7 +61,7 @@ Manual Install - FTP
 You can do this by creating any page or post and adding the shortcode `[sign_up_sheet]` to the content.  Then, go to the "Sign-up Sheets" section of your WP admin and create a new sheet.
 
 = Is Sign-up Sheets GDPR compliant? =
-Please read our [GDPR and Sign-up Sheet](https://www.fetchdesigns.com/doc/gdpr-sign-up-sheets-wordpress-plugin/) article for how to configure your sign-ups to adhere to GDPR.
+Please read our [GDPR and Sign-up Sheets](https://www.fetchdesigns.com/doc/gdpr-sign-up-sheets-wordpress-plugin/) article for how to configure your sign-ups to adhere to GDPR.
 
 = If I update to the Pro version, will I lose my information from the free version? =
 No, you will not lose any information and will retain all of your current sign-up sheets and sign-ups.
@@ -93,16 +95,26 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 {signup_lastname}
 {signup_email}
 
+= How can I report security bugs? =
+You can report security bugs through the Patchstack Vulnerability Disclosure Program. The Patchstack team help validate, triage and handle any security vulnerabilities. [Report a security vulnerability.](https://patchstack.com/database/vdp/sign-up-sheets)
 
 == Screenshots ==
 
-1. Admin Sign-up Sheets Listing
-2. Admin Sign-up Sheet Details
-3. Admin Edit Sign-up Sheet
-4. Frontend Example
+1. Frontend Sign-up Sheets Listing
+2. Frontend Individual Sign-up Sheet
+3. Frontend Sign-up Form
+4. Admin Sign-up Sheets Listing
+5. Admin Edit Sign-up Sheet Form
+6. Admin Manage Sheet Screen with ability to add, edit and clear sign-ups
+7. Admin Edit Sign-up Form
 
 
 == Upgrade Notice ==
+
+= 2.2.10 | 2023-07-26 =
+* Added support for the WP Fastest Cache plugin
+* Added sign-up User ID column to export files
+* Fixed broken "Export Sheet as CSV" link bug introduced in version 2.2.9
 
 = 2.2.9 | 2023-07-20 =
 * Added ability to edit existing and add new sign-ups in admin on Manage Sign-ups page
@@ -192,6 +204,11 @@ The list title defaults to 'Current Sign-up Sheets'.  To customize this, you can
 
 
 == Changelog ==
+
+= 2.2.10 | 2023-07-26 =
+* Added support for the WP Fastest Cache plugin
+* Added sign-up User ID column to export files
+* Fixed broken "Export Sheet as CSV" link bug introduced in version 2.2.9
 
 = 2.2.9 | 2023-07-20 =
 * Added ability to edit existing and add new sign-ups in admin on Manage Sign-ups page

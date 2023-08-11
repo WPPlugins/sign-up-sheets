@@ -109,7 +109,7 @@ class Export
 
         if (!isset($_GET['action']) || $_GET['action'] != $this->action
             || !is_a($screen, 'WP_Screen')
-            || $screen->base != Id::PREFIX . '_page_fdsus-manage'
+            || $screen->base != Id::PREFIX . '_sheet_page_fdsus-manage'
         ) {
             return;
         }
@@ -220,8 +220,9 @@ class Export
             $row[] = $signup->dlssus_city;
             $row[] = $signup->dlssus_state;
             $row[] = $signup->dlssus_zip;
+            $row[] = !empty($signup->dlssus_user_id) ? $signup->dlssus_user_id : '';
         } else {
-            $row = array('', '', '', '', '');
+            $row = array('', '', '', '', '', '', '', '', '', '');
         }
 
         /**
@@ -300,6 +301,7 @@ class Export
         $headersArray[] = esc_html__('City', 'fdsus');
         $headersArray[] = esc_html__('State', 'fdsus');
         $headersArray[] = esc_html__('Zip', 'fdsus');
+        $headersArray[] = esc_html__('User ID', 'fdsus');
 
         /**
          * Filter for headers after core signup info
@@ -376,7 +378,6 @@ class Export
 
         return $value;
     }
-
 
     /**
      * Modify collection where for export
