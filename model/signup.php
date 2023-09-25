@@ -16,7 +16,7 @@ use WP_Error;
 if (Id::isPro()) {
     class SignupParent extends Pro\Signup {}
 } else {
-    class SignupParent extends Base {}
+    class SignupParent extends SignupBase {}
 }
 
 /**
@@ -45,7 +45,7 @@ class Signup extends SignupParent
     /** @var WP_Post */
     protected $_data;
 
-    /** @var TaskModel */
+    /** @var TaskModel Don't call directly, use getTask() instead */
     protected $task;
 
     /** @var string  */
@@ -57,12 +57,17 @@ class Signup extends SignupParent
     /**
      * Constructor
      *
-     * @param int|WP_Post $signup id or post object
+     * @param int|WP_Post    $signup id or post object
+     * @param null|TaskModel $task   to allow setting the task on the object if already known
      */
-    public function __construct($signup = 0)
+    public function __construct($signup = 0, $task = null)
     {
         if (!empty($signup)) {
             $this->init($signup);
+        }
+
+        if (!empty($task) && $task instanceof TaskModel) {
+            $this->task = $task;
         }
 
         parent::__construct();
@@ -103,9 +108,9 @@ class Signup extends SignupParent
     /**
      * Get single sign-up
      *
-     * @param     int|WP_Post $id task id or object
+     * @param int|WP_Post $id signup id or object
      *
-     * @return    mixed    task
+     * @return mixed signup
      */
     public function get($id)
     {
@@ -373,7 +378,6 @@ class Signup extends SignupParent
      */
     protected function updateMetaFields($type, $fields, $signupId, $task = null, $sheet = null)
     {
-
         // Set meta fields (custom and default)
         $signupMetaFields[] = array('slug' => 'user_id');
         $signupMetaFields[] = array('slug' => 'firstname');
@@ -456,6 +460,32 @@ class Signup extends SignupParent
                 $post->{$key} = maybe_unserialize(current($value));
             }
         }
+    }
+
+    /**
+     * Get Task
+     *
+     * @return TaskModel
+     *
+     * @since 2.2.4-beta
+     */
+    public function getTask()
+    {
+        if (!$this->task instanceof TaskModel) {
+            $this->task = new TaskModel($this->post_parent);
+        }
+
+        return $this->task;
+    }
+
+    /**
+     * Get the WP_Post object
+     *
+     * @return WP_Post
+     */
+    public function getData()
+    {
+        return $this->_data;
     }
 
     /**

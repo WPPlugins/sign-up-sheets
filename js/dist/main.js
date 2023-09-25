@@ -99,7 +99,12 @@ document.addEventListener('DOMContentLoaded', function () {
         let cleanUrl = currentUrl;
 
         // Clear after successful removal
-        if (fdsusExistsInQueryString('action=removed', cleanUrl)
+        if (
+            (
+                fdsusExistsInQueryString('action=removed', cleanUrl)
+                || fdsusExistsInQueryString('action=signup', cleanUrl)
+                || fdsusExistsInQueryString('action=updated', cleanUrl)
+            )
             && fdsusExistsInQueryString('status=success', cleanUrl)
         ) {
             cleanUrl = fdsusRemoveUrlParam('action', cleanUrl);
@@ -165,4 +170,11 @@ function fdsusIsValidDate(dateString) {
     let dNum = d.getTime();
     if (!dNum && dNum !== 0) return false; // NaN value, Invalid date
     return d.toISOString().slice(0, 10) === dateString;
+}
+
+/**
+ * Sign-up Form Submit Callback
+ */
+function fdsusSignupFormSubmit(token) {
+    document.getElementById('fdsus-signup-form').submit();
 }

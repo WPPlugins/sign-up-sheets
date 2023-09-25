@@ -19,6 +19,7 @@ class Cache
         $this->data = new Data();
 
         add_action('fdsus_after_add_signup', array(&$this, 'clearSignupCache'), 9, 2);
+        add_action('fdsus_after_update_signup', array(&$this, 'clearSignupCache'), 9, 2);
         add_action('fdsus_after_delete_signup', array(&$this, 'clearSignupCache'), 9, 2);
     }
 

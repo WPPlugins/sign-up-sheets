@@ -136,8 +136,7 @@ class SheetBase extends Base
                     && current_user_can('read_private_' . self::POST_TYPE)
                 )
             ) && (
-                (strtotime($endDate) + 864000) > current_time('timestamp')
-                || empty($endDate)
+                empty($endDate) || (strtotime($endDate) + 864000) > current_time('timestamp')
             )
         ) {
             $post->dlssus_is_active = true;
@@ -265,7 +264,7 @@ class SheetBase extends Base
             return array();
         }
         $taskCollection = new TaskCollectionModel();
-        return $taskCollection->getBySheetId($this->ID);
+        return $taskCollection->getBySheet($this);
     }
 
     /**

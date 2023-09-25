@@ -20,7 +20,7 @@ class Sheet extends SheetParent
      * Constructor
      *
      * @param int|WP_Post $id
-     * @param bool        $tryV20First try geting by the old v2.0 ID first
+     * @param bool        $tryV20First try getting by the old v2.0 ID first
      */
     public function __construct($id, $tryV20First = false)
     {

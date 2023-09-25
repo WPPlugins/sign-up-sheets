@@ -71,13 +71,13 @@ export default function Edit({attributes, isSelected, setAttributes}) {
                 <ToggleControl
                     label="Use Category as List Title (only used if Category Slug is entered)"
                     help={
-                        hasListTitleIsCategory
+                        attributes.hasListTitleIsCategory
                             ? 'Has category as list title.'
                             : 'Does not have category as list title.'
                     }
-                    checked={hasListTitleIsCategory}
+                    checked={attributes.hasListTitleIsCategory}
                     onChange={() => {
-                        setHasListTitleIsCategory((state) => !state);
+                        setAttributes({hasListTitleIsCategory: !attributes.hasListTitleIsCategory});
                     }}
                     className="fdsus-pro-field"
                 />

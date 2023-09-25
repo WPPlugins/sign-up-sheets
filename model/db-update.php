@@ -36,7 +36,7 @@ class DbUpdate
      */
     public function check()
     {
-        if (Id::VERSION != get_option('dls_sus_db_version')
+        if (Id::version() != get_option('dls_sus_db_version')
             || get_option('dls_sus_db_version_type') != (Id::isPro() ? 'pro' : 'free')
         ) {
             $this->updateDb();
@@ -101,7 +101,7 @@ class DbUpdate
         $sql = apply_filters('fdsus_dbdelta_sql', $sql);
 
         if (!empty($sql)) {
-            require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
+            require_once(ABSPATH . 'wp-admin' . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'upgrade.php');
             dbDelta($sql);
         }
 
@@ -129,7 +129,7 @@ class DbUpdate
         $this->data->remove_capabilities();
         $this->data->set_capabilities();
 
-        update_option('dls_sus_db_version', Id::VERSION);
+        update_option('dls_sus_db_version', Id::version());
         update_option('dls_sus_db_version_type', Id::isPro() ? 'pro' : 'free');
     }
 }

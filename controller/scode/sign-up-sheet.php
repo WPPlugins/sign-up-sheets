@@ -156,7 +156,6 @@ class SignUpSheet extends Base
         }
 
         if (!empty($sheets)) {
-            $sheets = array_reverse($sheets);
             $args['sheets'] = $sheets;
         }
         ?>

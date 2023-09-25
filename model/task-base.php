@@ -19,7 +19,7 @@ use WP_Error;
  * @property int    ID
  * @property string post_title
  * @property int    post_parent
- * @property string dlssus_date
+ * @property string dlssus_date // use getDate() on Pro to account for getting task or sheet date
  * @property int    dlssus_qty
  * @property string dlssus_task_row_type
  * @property bool   dlssus_is_active
@@ -46,10 +46,15 @@ class TaskBase extends Base
     /**
      * Constructor
      *
-     * @param int|WP_Post $taskId id or post object
+     * @param int|WP_Post     $taskId id or post object
+     * @param null|SheetModel $sheet
      */
-    public function __construct($taskId = 0)
+    public function __construct($taskId = 0, $sheet = null)
     {
+        if (!empty($sheet) && $sheet instanceof SheetModel) {
+            $this->sheet = $sheet;
+        }
+
         if (!empty($taskId)) {
             $this->init($taskId);
         }
@@ -307,7 +312,7 @@ class TaskBase extends Base
 
         // Set is_active
         $post->dlssus_is_active = false;
-        $parentSheet = new SheetModel($post->post_parent);
+        $parentSheet = $this->getSheet($post->post_parent);
         if (!$parentSheet) {
             $parentSheetUseTaskDate = '';
             $parentSheetEndDate = '';
@@ -356,7 +361,7 @@ class TaskBase extends Base
         }
 
         $signupCollection = new SignupCollection();
-        $this->signups = $signupCollection->getByTask($this->ID);
+        $this->signups = $signupCollection->getByTask($this);
 
         return $this->signups;
     }
@@ -402,10 +407,10 @@ class TaskBase extends Base
         }
 
         foreach ($signups as $signup) {
-            if (empty($signup->{Id::PREFIX . '_email'})) {
+            if (empty($signup->dlssus_email)) {
                 continue;
             }
-            if ($signup->{Id::PREFIX . '_email'} == $email) {
+            if ($signup->dlssus_email === $email) {
                 return true;
             }
         }
@@ -417,11 +422,19 @@ class TaskBase extends Base
     /**
      * Get Sheet
      *
+     * @param int $sheetId
+     *
      * @return SheetModel
      */
-    public function getSheet()
+    public function getSheet($sheetId = 0)
     {
-        if (!$this->sheet instanceof SheetModel) {
+        if ($this->sheet instanceof SheetModel) {
+            if (!empty($sheetId) && $sheetId !== $this->sheet->ID) {
+                $this->sheet = new SheetModel($sheetId);
+            }
+        } elseif (!empty($sheetId)) {
+            $this->sheet = new SheetModel($sheetId);
+        } else {
             $this->sheet = new SheetModel($this->post_parent);
         }
 
@@ -485,7 +498,7 @@ class TaskBase extends Base
         }
 
         return sprintf(
-            '<a href="%s">%s</a>',
+            '<a href="%s" class="fdsus-signup-cta">%s</a>',
             add_query_arg(
                 array('task_id' => $this->ID),
                 remove_query_arg(array('action', 'status', 'tasks', 'signups', 'remove_spot_task_id', '_susnonce'))

@@ -67,7 +67,7 @@ class SiteHealth
         $dataPrimary = array(
             'version'            => array(
                 'label' => esc_html__('Version', 'fdsus'),
-                'value' => Id::VERSION,
+                'value' => Id::version(),
             ),
             'db_version_type'    => array(
                 'label' => esc_html__('Version Type', 'fdsus'),

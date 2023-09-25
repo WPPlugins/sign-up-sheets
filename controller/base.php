@@ -43,6 +43,9 @@ class Base
                 continue;
             }
 
+            // Replace `/` with `DIRECTORY_SEPARATOR` for better server support
+            $templateName = str_replace('/', DIRECTORY_SEPARATOR, $templateName);
+
             $stylesheetPathFile = STYLESHEETPATH . DIRECTORY_SEPARATOR . $templateName; // child
             $templatePathFile = TEMPLATEPATH . DIRECTORY_SEPARATOR . $templateName; // parent
             $pluginFile = Id::getPluginPath() . $this->themeFilesDir . DIRECTORY_SEPARATOR . $templateName; // plugin
@@ -77,5 +80,31 @@ class Base
         @header('Content-Type: application/json;');
         echo json_encode($response);
         die;
+    }
+
+    /**
+     * Is this an internal redirect (no domain supplied)
+     *
+     * @param string $redirect
+     *
+     * @return bool
+     */
+    protected function isInternalRedirect($redirect)
+    {
+        if (empty($redirect)) {
+            return false;
+        }
+
+        $parsedRedirect = parse_url($redirect);
+
+        if (empty($parsedRedirect)
+            || !is_array($parsedRedirect)
+            || isset($parsedRedirect['scheme'])
+            || isset($parsedRedirect['host'])
+        ) {
+            return false;
+        }
+
+        return true;
     }
 }

@@ -20,24 +20,28 @@ class SheetOrder
     {
         $this->options = array(
             'date_asc'  => array(
-                'label'     => esc_html__('Date (ASC)', 'fdsus'),
-                'direction' => 'ASC',
-                'sort_by'   => 'dlssus_end_date',
+                'label'            => esc_html__('Date (ASC)', 'fdsus'),
+                'direction'        => 'ASC',
+                'sort_by'          => 'dlssus_end_date',
+                'wp_query_orderby' => 'date', // fallback to publish date if end date is the same between sheets
             ),
             'date_desc' => array(
-                'label'     => esc_html__('Date (DESC)', 'fdsus'),
-                'direction' => 'DESC',
-                'sort_by'   => 'dlssus_end_date',
+                'label'            => esc_html__('Date (DESC)', 'fdsus'),
+                'direction'        => 'DESC',
+                'sort_by'          => 'dlssus_end_date',
+                'wp_query_orderby' => 'date', // fallback to publish date if end date is the same between sheets
             ),
             'id_asc'    => array(
-                'label'     => esc_html__('Sheet ID (ASC)', 'fdsus'),
-                'direction' => 'ASC',
-                'sort_by'   => 'ID',
+                'label'            => esc_html__('Sheet ID (ASC)', 'fdsus'),
+                'direction'        => 'ASC',
+                'sort_by'          => false,
+                'wp_query_orderby' => 'ID',
             ),
             'id_desc'   => array(
-                'label'     => esc_html__('Sheet ID (DESC)', 'fdsus'),
-                'direction' => 'DESC',
-                'sort_by'   => 'ID',
+                'label'            => esc_html__('Sheet ID (DESC)', 'fdsus'),
+                'direction'        => 'DESC',
+                'sort_by'          => false,
+                'wp_query_orderby' => 'ID',
             ),
         );
     }
@@ -76,9 +80,10 @@ class SheetOrder
     /**
      * Get sort direction
      *
-     * @param $key
+     * @param string $key
      *
-     * @return false|mixed
+     *
+     * @return string|false
      */
     public function direction($key = null)
     {
@@ -90,11 +95,11 @@ class SheetOrder
     }
 
     /**
-     * Get sort by
+     * Get sort by for the final re-sort.
      *
-     * @param $key
+     * @param string $key
      *
-     * @return false|mixed
+     * @return string|false
      */
     public function sortBy($key = null)
     {
@@ -103,6 +108,22 @@ class SheetOrder
         }
 
         return !empty($this->options[$key]) ? $this->options[$key]['sort_by'] : false;
+    }
+
+    /**
+     * Get WP_Query orderby - the initial ordering when the WP_Query runs.  Later re-sorted by the sort method.
+     *
+     * @param string $key
+     *
+     * @return string|false
+     */
+    public function wpQueryOrderBy($key = null)
+    {
+        if (is_null($key)) {
+            $key = $this->get();
+        }
+
+        return !empty($this->options[$key]) ? $this->options[$key]['wp_query_orderby'] : false;
     }
 
     /**

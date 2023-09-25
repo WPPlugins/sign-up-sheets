@@ -56,7 +56,7 @@ class TaskTable extends Base
         $this->config['showSignupLink'] = $showSignupLink;
 
         $this->tasks = $this->sheet->getTasks();
-        $this->table = new TaskTableModel();
+        $this->table = new TaskTableModel($sheet);
 
         parent::__construct();
     }
@@ -358,7 +358,7 @@ class TaskTable extends Base
                         $name = apply_filters('fdsus_tasktable_signup_name', $name, $this->sheet, $task, $signup, $this->config);
 
                         $cellValue = sprintf(
-                            '<span class="dls-sus-spot-num">%s</span> <em>%s</em>',
+                            '<span class="dls-sus-spot-num">%s</span> <span>%s</span>',
                             /* translators: %d is replaced with the spot number */
                             sprintf(esc_html__('#%d:', 'fdsus'), (int)$this->config['spotIndex']),
                             $name

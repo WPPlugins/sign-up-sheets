@@ -15,7 +15,8 @@ use FDSUS\Model\DbUpdate;
 use FDSUS\Lib\Exception as Exception;
 use FDSUS\Lib\TimeoutHandler;
 
-require_once(dirname(__FILE__) . '/../../../../wp-load.php');
+require_once(dirname(__FILE__) . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR
+    . '..' . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'wp-load.php');
 
 if (Id::isPro()) {
     class MigrateParent extends Pro\Migrate {}

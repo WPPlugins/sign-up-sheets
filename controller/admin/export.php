@@ -60,6 +60,16 @@ class Export
     }
 
     /**
+     * @param $post
+     *
+     * @return string|null
+     */
+    public function getExportUrl($post)
+    {
+        return add_query_arg(array('action' => $this->action), Settings::getManageSignupsPageUrl($post->ID));
+    }
+
+    /**
      * Add export sheet link
      *
      * @param WP_Post $post
@@ -68,16 +78,7 @@ class Export
     {
         echo sprintf(
             '<a href="%s" id="dls-sus-export-sheet" class="quick-info-item">%s</a>',
-            admin_url(
-                add_query_arg(
-                    array(
-                        'post_type' => SheetModel::POST_TYPE,
-                        'page'      => 'fdsus-manage',
-                        'sheet_id'  => (int)$post->ID,
-                        'action'    => $this->action
-                    ), 'edit.php'
-                )
-            ),
+            $this->getExportUrl($post),
             esc_html__('Export as CSV', 'fdsus')
         );
     }
@@ -91,8 +92,8 @@ class Export
     {
         echo sprintf(
             '<a href="%s" class="add-new-h2 page-title-action"><span class="dashicons dashicons-download"></span> %s</a>',
-            add_query_arg(array('action', $this->action), Settings::getManageSignupsPageUrl($sheet->ID)),
-            esc_html__('Export Sheet as CSV', 'fdsus')
+            $this->getExportUrl($sheet),
+            esc_html__('Export as CSV', 'fdsus')
         );
     }
 
@@ -363,6 +364,10 @@ class Export
      */
     private function cleanCsv($value)
     {
+        if (empty($value)) {
+            return $value;
+        }
+
         // Prevent CSV Injection - if value starts with +, -, =, @ or " prepend ' to neutralize
         if (strpos($value, '=') === 0
             || strpos($value, '@') === 0

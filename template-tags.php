@@ -9,19 +9,22 @@ use FDSUS\Controller\TaskTable as TaskTableController;
 use FDSUS\Model\Settings;
 use FDSUS\Model\Base as BaseModel;
 use FDSUS\Model\Sheet as SheetModel;
+use FDSUS\Model\SignupFormInitialValues;
 use FDSUS\Model\Task as TaskModel;
+use FDSUS\Model\States as StatesModel;
 
 if (!function_exists('dlssus_get_template_part')) {
     /**
      * Allow custom template parts
      *
-     * @param string      $slug
-     * @param string|null $name
+     * @param string      $slug main template name (not ending with .php)
+     * @param string|null $name suffix appended with a `-` (not ending with .php)
      * @param bool        $load
+     * @param array       $args
      *
      * @return string
      */
-    function dlssus_get_template_part($slug, $name = null, $load = true)
+    function dlssus_get_template_part($slug, $name = null, $load = true, $args = array())
     {
         // Execute code for this part
         do_action('get_template_part_' . $slug, $slug, $name);
@@ -43,12 +46,20 @@ if (!function_exists('dlssus_get_template_part')) {
         $templates[] = $slug . '-' . $type . '.php';
         $templates[] = $slug . '.php';
 
-        // Allow template parts to be filtered
-        $templates = apply_filters(Id::PREFIX . '_get_template_part', $templates, $slug, $name);
+        /**
+         * Allow template parts to be filtered
+         *
+         * @param array  $templates
+         * @param string $slug
+         * @param string $name
+         *
+         * @return array templates
+         */
+        $templates = apply_filters('fdsus_get_template_part', $templates, $slug, $name);
 
         // Return the part that is found
         $baseController = new BaseController();
-        return $baseController->locateTemplate($templates, $load, false);
+        return $baseController->locateTemplate($templates, $load, false, $args);
     }
 }
 
@@ -231,15 +242,14 @@ if (!function_exists('fdsus_back_to_sheet_url')) {
     /**
      * Get the URL to go back to the sheet from a task signup page
      *
-     * @since 2.2
-     *
      * @param int $taskId
      *
-     * @return
+     * @return string
+     * @since 2.2
      */
     function fdsus_back_to_sheet_url($taskId)
     {
-        $url = remove_query_arg(array('task_id'));
+        $url = remove_query_arg(array('task_id', 'signup_id', 'redirect_to'));
 
         /**
          * Filter Back to Sheet URL
@@ -255,9 +265,8 @@ if (!function_exists('fdsus_current_url')) {
     /**
      * Current URL
      *
+     * @return string
      * @since 2.2
-     *
-     * @return
      */
     function fdsus_current_url()
     {
@@ -328,11 +337,19 @@ if (!function_exists('fdsus_is_all_captcha_disabled')) {
      *
      * @return bool
      * @since 2.2
-     *
      */
     function fdsus_is_all_captcha_disabled()
     {
-        return is_admin() || Settings::isAllCaptchaDisabled();
+        $return = is_admin() || Settings::isAllCaptchaDisabled();
+
+        /**
+         * Filter return value for template tag fdsus_is_all_captcha_disabled()
+         *
+         * @param bool $return
+         *
+         * @since 2.2.11
+         */
+        return apply_filters('fdsus_is_all_captcha_disabled', $return);
     }
 }
 
@@ -373,8 +390,37 @@ if (!function_exists('fdsus_recaptcha')) {
          */
         $tagAttributes = apply_filters('fdsus_recaptcha_tag_attributes', $tagAttributes);
 
-        return '<p class="g-recaptcha" ' . $tagAttributes . '
+        return '<p class="g-recaptcha" ' . esc_html($tagAttributes) . '
             data-sitekey="' . esc_attr(get_option('dls_sus_recaptcha_public_key')) . '"></p>';
+    }
+}
+
+if (!function_exists('fdsus_captcha')) {
+    /**
+     * Captcha markup if applicable
+     *
+     * @since 2.2.11
+     */
+    function fdsus_captcha()
+    {
+        if (fdsus_is_all_captcha_disabled()) {
+            return;
+        }
+
+        if (Settings::isRecaptchaEnabled() && Settings::getRecaptchaVersion() === 'v2-checkbox') {
+            /**
+             * Filter reCAPTCHA tag attributes
+             *
+             * @param string $tagAttributes
+             *
+             * @return string
+             */
+            $tagAttributes = apply_filters('fdsus_recaptcha_tag_attributes', '');
+            echo fdsus_recaptcha($tagAttributes);
+            return;
+        }
+
+        dlssus_get_template_part('fdsus/parts/captcha-simple');
     }
 }
 
@@ -395,5 +441,40 @@ if (!function_exists('fdsus_signup_form_button_attributes')) {
 
         return 'class="button-primary g-recaptcha" data-callback="fdsusSignupFormSubmit"
             data-sitekey="' . esc_attr(get_option('dls_sus_recaptcha_public_key')) . '"';
+    }
+}
+
+if (!function_exists('fdsus_scode_user_sign_ups_actions')) {
+    /**
+     * Call do_action for customizing the user sign-ups after the additional fields output
+     *
+     * @param array $row
+     *
+     * @return void
+     */
+    function fdsus_scode_user_sign_ups_actions($row)
+    {
+        /**
+         * [user_sign_ups] shortcode - after signup name is output
+         *
+         * @param SheetModel  $sheet
+         * @param TaskModel   $task
+         * @param SignupModel $signup
+         *
+         * @since 2.2.11
+         */
+        do_action('fdsus_scode_user_sign_ups_actions', $row['sheet'], $row['task'], $row['signup']);
+    }
+}
+
+if (!function_exists('fdsus_is_pro')) {
+    /**
+     * Is the pro version of the plugin being used?
+     *
+     * @return bool true = pro version, false = free version
+     */
+    function fdsus_is_pro()
+    {
+        return Id::isPro();
     }
 }

@@ -8,7 +8,6 @@ if (!class_exists('\\' . __NAMESPACE__ . '\Id')):
     {
 
         const PREFIX = 'dlssus';
-        const VERSION = '2.2.10';
         const NAME = 'Sign-up Sheets - WordPress Plugin';
         const AUTHOR = 'Fetch Designs';
         const URL = 'https://www.fetchdesigns.com';
@@ -22,6 +21,23 @@ if (!class_exists('\\' . __NAMESPACE__ . '\Id')):
          * @var int
          */
         public static $lastMemory = 0;
+
+        /**
+         * Get version from main PHP file `Version:` comment header
+         *
+         * @return string version number
+         */
+        public static function version()
+        {
+            if (!function_exists('get_plugin_data')) {
+                require_once(ABSPATH . 'wp-admin' . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR
+                    . 'plugin.php');
+            }
+
+            $pluginData = get_plugin_data(WP_PLUGIN_DIR . DIRECTORY_SEPARATOR . self::PRO_PLUGIN_BASENAME, false);
+
+            return $pluginData && $pluginData['Version'] ? $pluginData['Version'] : '';
+        }
 
         /**
          * Log

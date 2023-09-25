@@ -101,10 +101,12 @@ function Edit(_ref) {
     className: "fdsus-pro-field"
   }), (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToggleControl, {
     label: "Use Category as List Title (only used if Category Slug is entered)",
-    help: hasListTitleIsCategory ? 'Has category as list title.' : 'Does not have category as list title.',
-    checked: hasListTitleIsCategory,
+    help: attributes.hasListTitleIsCategory ? 'Has category as list title.' : 'Does not have category as list title.',
+    checked: attributes.hasListTitleIsCategory,
     onChange: () => {
-      setHasListTitleIsCategory(state => !state);
+      setAttributes({
+        hasListTitleIsCategory: !attributes.hasListTitleIsCategory
+      });
     },
     className: "fdsus-pro-field"
   })));
@@ -219,11 +221,12 @@ function save(_ref) {
   let {
     attributes
   } = _ref;
+  const blockProps = _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.useBlockProps.save();
   const {
     RawHTML
   } = wp.element;
-  var myShortcode = '[sign_up_sheet' + (attributes.id && attributes.id.length ? ' id="' + attributes.id + '"' : '') + (attributes.listTitle && attributes.listTitle.length ? ' list_title="' + attributes.listTitle + '"' : '') + (attributes.categorySlug && attributes.categorySlug.length ? ' category_slug="' + attributes.categorySlug + '"' : '') + (attributes.listTitleIsCategory && attributes.listTitleIsCategory.length ? ' list_title_is_category="' + attributes.listTitleIsCategory + '"' : '') + ']';
-  return (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.useBlockProps.save(), (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.createElement)(RawHTML, null, myShortcode));
+  var myShortcode = '[sign_up_sheet' + (attributes.id && attributes.id.length ? ' id="' + attributes.id + '"' : '') + (attributes.listTitle && attributes.listTitle.length ? ' list_title="' + attributes.listTitle + '"' : '') + (attributes.categorySlug && attributes.categorySlug.length ? ' category_slug="' + attributes.categorySlug + '"' : '') + (attributes.hasListTitleIsCategory ? ' list_title_is_category="' + attributes.hasListTitleIsCategory + '"' : '') + ']';
+  return (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", blockProps, (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.createElement)(RawHTML, null, myShortcode));
 }
 
 /***/ }),

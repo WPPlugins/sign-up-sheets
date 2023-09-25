@@ -43,9 +43,9 @@ class EditSignupPage extends PageBase
         $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
 
         add_submenu_page(
-            null,
+            '',
             esc_html__('Edit Sign-up', 'fdsus'),
-            null,
+            '',
             $caps['edit_posts'],
             $this->menuSlug,
             array(&$this, 'page')
@@ -100,12 +100,14 @@ class EditSignupPage extends PageBase
             $initialArray['user_id'] = isset($signup->dlssus_user_id) ? $signup->dlssus_user_id : '';
             $states = new StatesModel;
             $args = array(
-                'sheet'             => $sheet,
-                'task_id'           => $task->ID,
-                'signup_titles_str' => '',
-                'initial'           => $initialArray,
-                'multi_tag'         => '',
-                'states'            => $states->get(),
+                'sheet'              => $sheet,
+                'task_id'            => $task->ID,
+                'signup_titles_str'  => '',
+                'initial'            => $initialArray,
+                'multi_tag'          => '',
+                'states'             => $states->get(),
+                'submit_button_text' => __('Submit', 'fdsus'),
+                'go_back_url'        => '',
             );
 
             $located = Id::getPluginPath() . 'theme-files' . DIRECTORY_SEPARATOR . 'fdsus' . DIRECTORY_SEPARATOR . 'sign-up-form.php';

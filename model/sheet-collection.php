@@ -28,6 +28,9 @@ class SheetCollection extends SheetCollectionParent
     /** @var string  */
     public $sortDir = 'ASC';
 
+    /** @var string */
+    public $wpQueryOrderBy = 'ID';
+
     /**
      * Constructor
      */
@@ -36,6 +39,7 @@ class SheetCollection extends SheetCollectionParent
         $sheetOrder = new SheetOrder();
         $this->sortDir = $sheetOrder->direction();
         $this->sortMetaKey = $sheetOrder->sortBy();
+        $this->wpQueryOrderBy = $sheetOrder->wpQueryOrderBy();
 
         parent::__construct();
 
@@ -55,7 +59,8 @@ class SheetCollection extends SheetCollectionParent
             'posts_per_page'   => -1,
             'post_type'        => SheetModel::POST_TYPE,
             'post_status'      => 'publish',
-            'order'            => 'DESC',
+            'order'            => $this->sortDir,
+            'orderby'          => $this->wpQueryOrderBy,
             'suppress_filters' => false
         );
 
@@ -76,8 +81,11 @@ class SheetCollection extends SheetCollectionParent
     {
         $query = new WP_Query();
         $this->posts = $query->query($args);
+
         $this->convertToCustomObjects();
-        usort($this->posts, array($this, 'sortSheets'));
+        if (!empty($this->sortMetaKey)) {
+            usort($this->posts, array($this, 'sortSheets'));
+        }
     }
 
     /**
@@ -105,12 +113,12 @@ class SheetCollection extends SheetCollectionParent
             $compA = (int)$valueA;
             $compB = (int)$valueB;
         } else {
-            $compA = strtotime($valueA);
-            $compB = strtotime($valueB);
+            $compA = empty($valueA) ? 0 : strtotime($valueA);
+            $compB = empty($valueB) ? 0 : strtotime($valueB);
         }
         if ($compA == $compB) {
             return 0;
         }
-        return (strtoupper($this->sortDir) === 'DESC' ? ($compA < $compB) : ($compA > $compB)) ? -1 : 1;
+        return (strtoupper($this->sortDir) === 'DESC' ? ($compA > $compB) : ($compA < $compB)) ? -1 : 1;
     }
 }

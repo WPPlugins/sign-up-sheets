@@ -25,7 +25,11 @@
  *          'class'    => 'some-class' // adds class to surrounding <tr> element
  *          'disabled' => false, // mark input field as disabled
  *          'value'    => '' // optional value that would override the default get_option() value pulled in this class
- *      )
+ *      ),
+ *      'aria-labelledby' => 'my-label-id', // Default is '<name>-label' so only need to set this to change it or set to `false` to unset the aria-labelledby
+ *      'aria-describedby' => 'my-description-id', // Default is not set
+ *      'note'    => '<span id="my-description-id">' . esc_html__('Some description', 'fdsus') . '</span>',
+ *      'pro'     => true
  * ));
  *
  * // Output the metaboxes (use only ONCE)
@@ -130,12 +134,21 @@ class MetaBox
                 if (!isset($o['note'])) {
                     $o['note'] = isset($o[3]) ? $o[3] : null;
                 }
+                $thRowspan = !empty($o['th-rowspan']) ? ' rowspan="' . esc_attr($o['th-rowspan']) . '" ' : '';
+                $labelId = !empty($o['name']) ? ' id="' . esc_attr($o['name']) . '-label"' : '';
                 ?>
                 <tr<?php if (!empty($o['class'])) echo ' class="' . esc_attr($o['class']) . '"'; ?>>
-                    <th scope="row"><?php echo wp_kses_post($o['label']); ?>:</th>
+                    <?php if ($o['label'] !== false): ?>
+                        <th scope="row"<?php echo $thRowspan ?>>
+                            <span <?php echo $labelId ?>>
+                            <?php echo wp_kses_post($o['label']); ?></span>:
+                        </th>
+                    <?php endif; ?>
                     <td>
                         <?php $this->displayFieldByType($o); ?>
-                        <span class="description"><?php echo wp_kses_post($o['note']); ?></span>
+                        <?php if (!empty($o['note'])) :?>
+                            <span class="description"><?php echo wp_kses_post($o['note']); ?></span>
+                        <?php endif; ?>
                     </td>
                 </tr>
             <?php endforeach; ?>
@@ -170,40 +183,57 @@ class MetaBox
         }
         $value = (!empty($value)) ? $value : (isset($o['value']) ? $o['value'] : get_option($o['name']));
         $disabled = !empty($o['disabled']) ? ' disabled' : '';
+        $ariaLabelledby = isset($o['aria-labelledby']) && $o['aria-labelledby'] === false
+            ? ''
+            : (!empty($o['aria-labelledby']) ? $o['aria-labelledby'] : $o['name'] . '-label');
+        $ariaLabelledby = !empty($ariaLabelledby)
+            ? ' aria-labelledby="' . esc_attr($ariaLabelledby) . '" ' : '';
+        $ariaDescribedby = !empty($o['aria-describedby'])
+            ? ' aria-describedby="' . esc_attr($o['aria-describedby']) . '" ' : '';
 
         // Output by type
         switch ($o['type']) {
             case 'text':
-                echo '<input type="text" id="'.$o['name'].'" name="'.$o['name'].'" value="'.esc_attr($value).'" size="20"' . $disabled . '>';
+            case 'number':
+                echo '<input type="' . esc_attr($o['type']) . '" id="' . esc_attr($o['name'])
+                    . '" name="' . esc_attr($o['name']) . '" value="' . esc_attr($value) . '" size="20"'
+                    . $disabled . $ariaLabelledby . $ariaDescribedby . '>';
                 break;
             case 'checkbox':
-                echo '<input type="checkbox" id="'.$o['name'].'" name="'.$o['name'].'" value="true"'.(($value === 'true') ? ' checked="checked"' : '') . $disabled . '>';
+                echo '<input type="checkbox" id="' . esc_attr($o['name']) . '" name="' . esc_attr($o['name'])
+                    . '" value="true"'.(($value === 'true') ? ' checked="checked"' : '')
+                    . $disabled . $ariaLabelledby . $ariaDescribedby . '>';
                 break;
             case 'checkboxes':
-                $i=0;
-                foreach ($o['options'] AS $k=>$v) {
+                $i = 0;
+                foreach ($o['options'] as $k => $v) {
                     $checked = (is_array($value) && in_array($k, $value)) ? ' checked="checked"' : '';
-                    echo '<input type="checkbox" name="'.$o['name'].'[]" value="'.$k.'"'.$checked.' id="'.$o['name'].'-'.$i.'"' . $disabled . '>';
-                    echo ' <label for="'.$o['name'].'-'.$i.'">'.$v.'</label><br />';
+                    echo '<input type="checkbox" name="' . esc_attr($o['name']) . '[]" value="' . esc_attr($k) . '"'
+                        . $checked . ' id="' . esc_attr($o['name']) . '-' . $i . '"' . $disabled . '>';
+                    echo ' <label for="' . esc_attr($o['name']) . '-' . $i . '">' . esc_html($v) . '</label><br>';
                     $i++;
                 }
                 break;
             case 'textarea':
-                echo '<textarea id="'.$o['name'].'" name="'.$o['name'].'" rows="8" style="width: 100%;"' . $disabled . '>'.esc_attr($value).'</textarea>';
+                echo '<textarea id="' . esc_attr($o['name']) . '" name="' . esc_attr($o['name'])
+                    . '" rows="8" style="width: 100%;"' . $disabled . $ariaLabelledby . $ariaDescribedby
+                    . '>' . esc_html($value) . '</textarea>';
                 break;
             case 'dropdown':
-                echo '<select id="'.$o['name'].'" name="'.$o['name'].'"' . $disabled . '>';
-                foreach ($o['options'] AS $k=>$v) {
+                echo '<select id="' . esc_attr($o['name']) . '" name="' . esc_attr($o['name']) . '"'
+                    . $disabled . $ariaLabelledby . $ariaDescribedby . '>';
+                foreach ($o['options'] as $k => $v) {
                     $selected = ($value == $k) ? ' selected="selected"' : '';
-                    echo '<option value="'.$k.'"'.$selected.'>'.$v.'</option>';
+                    echo '<option value="' . esc_attr($k) . '"' . $selected . '>' . esc_html($v) . '</option>';
                 }
                 echo '</select>';
                 break;
             case 'multiselect':
-                echo '<select multiple="multiple" class="chosen-select" id="'.$o['name'].'" name="'.$o['name'].'[]"' . $disabled . '>';
-                foreach ($o['options'] AS $k=>$v) {
+                echo '<select multiple="multiple" class="chosen-select" id="' . esc_attr($o['name']) . '" name=" '
+                    . esc_attr($o['name']) . '[]"' . $disabled . $ariaLabelledby . $ariaDescribedby . '>';
+                foreach ($o['options'] as $k => $v) {
                     $selected = (is_array($value) && in_array($k, $value)) ? ' selected="selected"' : '';
-                    echo '<option value="'.$k.'"'.$selected.'>'.$v.'</option>';
+                    echo '<option value="' . esc_attr($k) . '"' . $selected . '>' . esc_html($v) . '</option>';
                 }
                 echo '</select>';
                 break;
@@ -225,18 +255,31 @@ class MetaBox
                 if (!empty($o['options'])) {
                     foreach ($o['options'] AS $k=>$v) {
                         $description = (!empty($v['note'])) ? ' <span class="description">'.$v['note'].'</span>' : null;
-                        echo '<th class="'.$o['name'].'_'.$k.'">'.$v['label'].$description.'</th>';
+                        echo '<th class="' . esc_attr($o['name']) . '_'
+                            . esc_attr($k).'"><span id="' . esc_attr($o['name']) . '_' . esc_attr($k) . '-label">'
+                            . wp_kses($v['label'] . $description, array(
+                                'span' => array(
+                                    'class' => array(),
+                                    'id' => array(),
+                                    'aria-describedby' => array(),
+                                )
+                            )) . '</a></th>';
                     }
                 }
                 echo '</tr>';
 
                 if (!empty($value)) {
-                    foreach ($value as $val_k=>$val_v) {
+                    foreach ($value as $val_k => $val_v) {
                         echo '<tr>';
-                        foreach ($o['options'] AS $k=>$v) {
-                            echo '<td class="'.$o['name'].'_'.$k.'">';
-                            if (!isset($value[$val_k][$v['name']])) $value[$val_k][$v['name']] = null;
-                            $this->displayFieldByType($v, $o['name'].'['.$val_k.']', $value[$val_k][$v['name']]);
+                        foreach ($o['options'] as $k => $v) {
+                            echo '<td class="' . esc_attr($o['name']) . '_' . esc_attr($k) . '">';
+                            if (empty($v['aria-labelledby'])) {
+                                $v['aria-labelledby'] = $o['name'] . '_' . $k . '-label';
+                            }
+                            if (!isset($value[$val_k][$v['name']])) {
+                                $value[$val_k][$v['name']] = null;
+                            }
+                            $this->displayFieldByType($v, $o['name'] . '[' . $val_k . ']', $value[$val_k][$v['name']]);
                             echo '</td>';
                         }
                         echo '</tr>';
@@ -245,10 +288,15 @@ class MetaBox
 
                 echo '<tr>';
                 if (!empty($o['options'])) {
-                    foreach ($o['options'] AS $k=>$v) {
-                        echo '<td class="'.$o['name'].'_'.$k.'">';
-                        if (!isset($val_k)) $val_k = 0;
-                        $this->displayFieldByType($v, $o['name'].'['.($val_k+1).']');
+                    foreach ($o['options'] as $k => $v) {
+                        echo '<td class="' . esc_attr($o['name']) . '_' . esc_attr($k) . '">';
+                        if (empty($v['aria-labelledby'])) {
+                            $v['aria-labelledby'] = $o['name'] . '_' . $k . '-label';
+                        }
+                        if (!isset($val_k)) {
+                            $val_k = 0;
+                        }
+                        $this->displayFieldByType($v, $o['name'] . '[' . ($val_k + 1) . ']');
                         echo '</td>';
                     }
                 }

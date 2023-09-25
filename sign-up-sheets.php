@@ -3,7 +3,8 @@
 Plugin Name: Sign-up Sheets
 Plugin URI: https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/
 Description: An online sign-up sheet manager where your users/volunteers can sign up for tasks
-Version: 2.2.10
+Version: 2.2.11
+Requires PHP: 5.5
 Requires at least: 5.5
 Author: Fetch Designs
 Author URI: https://www.fetchdesigns.com/
@@ -28,4 +29,4 @@ License: GPL2
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
 
-require_once dirname(__FILE__) . '/main.php';
+require_once dirname(__FILE__) . DIRECTORY_SEPARATOR . 'main.php';

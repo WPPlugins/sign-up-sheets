@@ -37,7 +37,7 @@ class Signup extends PostTypeBase
             'show_in_nav_menus'   => false,
             'publicly_queryable'  => false,
             'exclude_from_search' => true,
-            'has_archive'         => SignupModel::getBaseSlug(),
+            'has_archive'         => false,
             'query_var'           => true,
             'can_export'          => true,
             'rewrite'             => array('slug' => SignupModel::getBaseSlug()),

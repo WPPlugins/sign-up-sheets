@@ -5,6 +5,8 @@
 
 namespace FDSUS\Model;
 
+use FDSUS\Model\Sheet as SheetModel;
+
 class TaskTable
 {
 
@@ -14,11 +16,18 @@ class TaskTable
     /** @var array array('slug' => 'some_slug', 'value' => 'Something for Display')  */
     public $header = array();
 
+    /** @var SheetModel  */
+    protected $sheet;
+
     /**
      * Constructor
+     *
+     * @param SheetModel $sheet
      */
-    public function __construct()
+    public function __construct($sheet)
     {
+        $this->sheet = $sheet;
+
         return $this;
     }
 
@@ -59,26 +68,28 @@ class TaskTable
         /**
          * Filter task table task cell slug
          *
-         * @param string $slug
-         * @param string $value
-         * @param string $class
+         * @param string     $slug
+         * @param string     $value
+         * @param SheetModel $sheet
+         * @param string     $class
          *
          * @return string
          * @since 2.2
          */
-        $slug = apply_filters('fdsus_tasktable_task_cell_slug', $slug, $value, $class);
+        $slug = apply_filters('fdsus_tasktable_task_cell_slug', $slug, $value, $this->sheet, $class);
 
         /**
          * Filter task table task cell value
          *
-         * @param string $value
-         * @param string $slug
-         * @param string $class
+         * @param string     $value
+         * @param string     $slug
+         * @param SheetModel $sheet
+         * @param string     $class
          *
          * @return string
          * @since 2.2
          */
-        $value = apply_filters('fdsus_tasktable_task_cell_value', $value, $slug, $class);
+        $value = apply_filters('fdsus_tasktable_task_cell_value', $value, $slug, $this->sheet, $class);
 
         if ($slug !== false) {
             $this->rows[$rowKey]->addCell($slug, $value, $class, $colspan, $rowspan, $element);
@@ -88,23 +99,24 @@ class TaskTable
     /**
      * Add header cell
      *
-     * @param string $slug
-     * @param string $value
-     * @param string $class
+     * @param string     $slug
+     * @param string     $value
+     * @param string     $class
      */
     public function addHeaderCell($slug, $value, $class = '')
     {
         /**
          * Filter task table header cell slug
          *
-         * @param string $slug
-         * @param string $value
-         * @param string $class
+         * @param string     $slug
+         * @param string     $value
+         * @param SheetModel $sheet
+         * @param string     $class
          *
          * @return string
          * @since 2.2
          */
-        $slug = apply_filters('fdsus_tasktable_header_cell_slug', $slug, $value, $class);
+        $slug = apply_filters('fdsus_tasktable_header_cell_slug', $slug, $value, $this->sheet, $class);
 
         if ($slug !== false) {
             $this->header[] = array(

@@ -38,8 +38,7 @@ class Help
         $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
 
         add_submenu_page(
-            'edit.php?post_type='
-            . SheetModel::POST_TYPE,
+            'edit.php?post_type=' . SheetModel::POST_TYPE,
             esc_html__('Sign-up Sheets Help', 'fdsus'),
             esc_html__('Help', 'fdsus'),
             $caps['read_post'],

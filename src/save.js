@@ -23,15 +23,16 @@ import {useBlockProps} from '@wordpress/block-editor';
  * @return {WPElement} Element to render.
  */
 export default function save({attributes}) {
+    const blockProps = useBlockProps.save();
     const {RawHTML} = wp.element;
     var myShortcode = '[sign_up_sheet' +
         ((attributes.id && attributes.id.length) ? ' id="' + attributes.id + '"' : '') +
         ((attributes.listTitle && attributes.listTitle.length) ? ' list_title="' + attributes.listTitle + '"' : '') +
         ((attributes.categorySlug && attributes.categorySlug.length) ? ' category_slug="' + attributes.categorySlug + '"' : '') +
-        ((attributes.listTitleIsCategory && attributes.listTitleIsCategory.length) ? ' list_title_is_category="' + attributes.listTitleIsCategory + '"' : '') +
+        ((attributes.hasListTitleIsCategory) ? ' list_title_is_category="' + attributes.hasListTitleIsCategory + '"' : '') +
         ']';
 
-    return <div{...useBlockProps.save()}>
+    return <div{...blockProps}>
         <RawHTML>{myShortcode}</RawHTML>
     </div>;
 }

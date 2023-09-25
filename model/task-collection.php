@@ -5,6 +5,7 @@
 
 namespace FDSUS\Model;
 
+use FDSUS\Model\Sheet as SheetModel;
 use FDSUS\Model\Task as TaskModel;
 use WP_Query;
 use WP_Post;
@@ -13,6 +14,9 @@ class TaskCollection extends Base
 {
     /** @var TaskModel[] */
     public $posts = array();
+
+    /** @var SheetModel */
+    public $sheet;
 
     /**
      * Constructor
@@ -27,17 +31,19 @@ class TaskCollection extends Base
     /**
      * Get by sheet id
      *
-     * @param int   $sheetId
-     * @param array $args for get_posts()
+     * @param SheetModel $sheet
+     * @param array      $args for get_posts()
      *
      * @return TaskModel[]
      */
-    public function getBySheetId($sheetId, $args = array())
+    public function getBySheet($sheet, $args = array())
     {
+        $this->sheet = $sheet;
+
         $defaults = array(
             'posts_per_page'   => -1,
             'post_type'        => TaskModel::POST_TYPE,
-            'post_parent'      => $sheetId,
+            'post_parent'      => $sheet->ID,
             'post_status'      => 'publish',
             'suppress_filters' => true,
         );
@@ -87,7 +93,7 @@ class TaskCollection extends Base
          * @var WP_Post $post
          */
         foreach ($this->posts as $key => $post) {
-            $this->posts[$key] = new TaskModel($post);
+            $this->posts[$key] = new TaskModel($post, $this->sheet);
         }
     }
 }

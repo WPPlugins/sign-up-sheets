@@ -108,7 +108,25 @@ class SettingsMetaBoxes
                         'full'      => '"John Smith" - full name',
                         'anonymous' => '"' . esc_html__('Filled', 'fdsus') . '" - ' . esc_html__('anonymous', 'fdsus'),
                     ),
+                    'th-rowspan' => 2,
                     'order'   => 30,
+                    'pro'     => true
+                ),
+                array(
+                    'label'   => false,
+                    'name'    => 'fdsus_display_name_username_override',
+                    'type'    => 'dropdown',
+                    'note'    => '<span id="fdsus_display_name_username_override-label">' . esc_html__(
+                        'For logged in users, override the Front-end Display Name with their WP username on their sign-ups.', 'fdsus'
+                    ) . '</span>',
+                    'options' => array(
+                        ''             => esc_html__('Not Enabled', 'fdsus'),
+                        'display_name' => esc_html__('Public Display Name', 'fdsus'),
+                        'nickname'     => esc_html__('Nickname', 'fdsus'),
+                        'user_login'   => esc_html__('Username', 'fdsus'),
+                    ),
+                    'aria-labelledby' => 'fdsus_display_name_username_override-label',
+                    'order'   => 32,
                     'pro'     => true
                 ),
                 array(
@@ -165,6 +183,14 @@ class SettingsMetaBoxes
                     'pro'   => true
                 ),
                 array(
+                    'label' => esc_html__('Number of days before sheet/task date to allow users to edit their own sign-ups', 'fdsus'),
+                    'name'  => 'fdsus_user_editable_signups',
+                    'type'  => 'number',
+                    'note'  => esc_html__('Leave blank to disable the user edit feature. Number entered will calculate based on the task date, if set, otherwise it will use the sheet date.  If no sheet and task date is set, editing will be allowed indefinitely.  Use negative numbers to allow editing after the date has passed', 'fdsus'),
+                    'order' => 88,
+                    'pro'   => true
+                ),
+                array(
                     'label' => esc_html__('Show Filled Spots in Admin Edit Sheet', 'fdsus'),
                     'name'  => 'dls_sus_show_filled_spots_admin_edit',
                     'type'  => 'checkbox',
@@ -202,7 +228,7 @@ class SettingsMetaBoxes
                         array('label' => 'Name', 'name' => 'name', 'type' => 'text'),
                         array('label' => 'Slug', 'name' => 'slug', 'type' => 'text'),
                         array('label' => 'Type', 'name' => 'type', 'type' => 'dropdown', 'options' => $fieldTypesTask),
-                        array('label' => 'Options', 'name' => 'options', 'type' => 'textarea', 'note' => '*'),
+                        array('label' => 'Options', 'name' => 'options', 'type' => 'textarea', 'note' => '<span aria-describedby="custom-task-fields-options-note">*</span>', 'aria-describedby' => 'custom-task-fields-options-note'),
                         array('label' => 'Sheets', 'name' => 'sheet_ids', 'type' => 'multiselect', 'options' => $sheetSelection),
                     ),
                     'order'   => 110,
@@ -279,12 +305,12 @@ class SettingsMetaBoxes
                     'label'   => esc_html__('Custom Sign-up Fields', 'fdsus'),
                     'name'    => 'dls_sus_custom_fields',
                     'type'    => 'repeater',
-                    'note'    => 'To add more fields, save this page and a new blank row will appear.<br />* Options are for checkbox, radio and dropdown fields.  Put multiple values on new lines.', // TODO translate
+                    'note'    => 'To add more fields, save this page and a new blank row will appear.<br /><span id="custom-signup-fields-options-note">* Options are for checkbox, radio and dropdown fields.  Put multiple values on new lines.</a>', // TODO translate
                     'options' => array(
                         array('label' => 'Name', 'name' => 'name', 'type' => 'text'),
                         array('label' => 'Slug', 'name' => 'slug', 'type' => 'text'),
                         array('label' => 'Type', 'name' => 'type', 'type' => 'dropdown', 'options' => $fieldTypesSignup),
-                        array('label' => 'Options', 'name' => 'options', 'type' => 'textarea', '*'),
+                        array('label' => 'Options', 'name' => 'options', 'type' => 'textarea', 'note' => '<span aria-describedby="custom-signup-fields-options-note">*</span>', 'aria-describedby' => 'custom-signup-fields-options-note'),
                         array('label' => 'Sheets', 'name' => 'sheet_ids', 'type' => 'multiselect', 'options' => $sheetSelection),
                         array('label' => 'Required', 'name' => 'required', 'type' => 'checkbox'),
                         array('label' => 'Results on Frontend', 'name' => 'frontend_results', 'type' => 'checkbox'),
@@ -596,7 +622,9 @@ class SettingsMetaBoxes
                 foreach ($option['options'] as $subKey => $subOption) {
                     if (!empty($subOption['pro'])) {
                         if (!Id::isPro()) {
-                            $options[$key]['options'][$subKey]['label'] = '<span class="dls-sus-pro" title="Pro Feature">Pro</span> ' . $options[$key]['options'][$subKey]['label'];
+                            $options[$key]['options'][$subKey]['label'] = !empty($options[$key]['options'][$subKey]['label'])
+                                ? '<span class="dls-sus-pro" title="Pro Feature">Pro</span> ' . $options[$key]['options'][$subKey]['label']
+                                : $options[$key]['options'][$subKey]['label'];
                             $options[$key]['options'][$subKey]['original_name'] = $options[$key]['options'][$subKey]['name'];
                             $options[$key]['options'][$subKey]['name'] = 'pro_feature_' . (int)$key . '_' . (int)$subKey;
                         }

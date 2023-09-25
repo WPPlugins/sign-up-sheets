@@ -10,6 +10,7 @@ use FDSUS\Model\Sheet as SheetModel;
 use FDSUS\Model\Signup as SignupModel;
 use FDSUS\Model\Task as TaskModel;
 use WP_User;
+use WP_Error;
 
 /**
  * Class SignupFormInitialValues
@@ -41,6 +42,8 @@ class SignupFormInitialValues
 
     /**
      * Get initial
+     *
+     * @return array
      */
     public function get()
     {

@@ -33,7 +33,7 @@ class ManageSignups extends PageBase
         $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
 
         add_submenu_page(
-            null,
+            '',
             esc_html__('Manage Sign-ups', 'fdsus'),
             esc_html__('Manage Sign-ups', 'fdsus'),
             $caps['read_post'],

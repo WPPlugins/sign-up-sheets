@@ -23,7 +23,7 @@ if (!function_exists('\FDSUS\fdsusAutoloader')):
     {
         if (false !== strpos($className, __NAMESPACE__) && !in_array($className, array(__NAMESPACE__ . '\Main'))) {
             $classesDir = realpath(plugin_dir_path(__FILE__)) . DIRECTORY_SEPARATOR;
-            $classFile = str_replace(__NAMESPACE__. '/', '', str_replace('\\', '/', $className)) . '.php';
+            $classFile = str_replace(__NAMESPACE__ . '/', '', str_replace('\\', '/', $className)) . '.php';
             $classFile = strtolower(preg_replace('/\B([A-Z])/', '-$1', $classFile)); // add hyphen before uppercase classes then convert to all lowercase
             require_once $classesDir . $classFile;
         }
@@ -89,6 +89,7 @@ if (!class_exists('\FDSUS\Main')):
             } else {
                 new \FDSUS\Controller\Scode\SignUpForm();
                 new \FDSUS\Controller\Scode\SignUpSheet();
+                new \FDSUS\Controller\Scode\UserSignUps();
             }
             $this->prefix = Id::PREFIX;
 
@@ -157,7 +158,7 @@ if (!class_exists('\FDSUS\Main')):
                 Id::PREFIX . '-style',
                 plugins_url('css/style.css', __FILE__),
                 array(),
-                Id::VERSION
+                Id::version()
             );
 
             $mainSusDeps = array();
@@ -170,7 +171,7 @@ if (!class_exists('\FDSUS\Main')):
                 Id::PREFIX . '-js',
                 plugins_url('js/dist/main.min.js', __FILE__),
                 $mainSusDeps,
-                Id::VERSION
+                Id::version()
             );
 
             wp_localize_script(
@@ -183,7 +184,7 @@ if (!class_exists('\FDSUS\Main')):
                 'fdsus-recaptcha',
                 'https://www.google.com/recaptcha/api.js',
                 array(),
-                Id::VERSION
+                Id::version()
             );
 
             // Enqueue to sheet page
@@ -231,16 +232,16 @@ if (!class_exists('\FDSUS\Main')):
 
         /**
          * Duplicate plugin version check
-         *
-         * @todo Update to use Notice class
          */
         public function dupPluginVersionCheck()
         {
             if ((Id::isPro() && is_plugin_active(Id::FREE_PLUGIN_BASENAME))
                 || (!Id::isPro() && is_plugin_active(Id::PRO_PLUGIN_BASENAME))
             ) {
+                $pluginFileRequire = ABSPATH . 'wp-admin' . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR
+                    . 'plugin.php';
                 if (!function_exists('get_plugins')) {
-                    require_once(ABSPATH . 'wp-admin/includes/plugin.php');
+                    require_once($pluginFileRequire);
                 }
 
                 $plugins = get_plugins();
@@ -248,33 +249,31 @@ if (!class_exists('\FDSUS\Main')):
                 if ($plugins[Id::FREE_PLUGIN_BASENAME]['Version']
                     <> $plugins[Id::PRO_PLUGIN_BASENAME]['Version']
                 ) {
-                    add_action('admin_notices', array($this, 'dupPluginVersionAdminNotice'));
+                    if (!function_exists('get_plugins')) {
+                        require_once($pluginFileRequire);
+                    }
+                    $plugins = get_plugins();
+                    $versionFree = $plugins[Id::FREE_PLUGIN_BASENAME]['Version'];
+                    $versionPro = $plugins[Id::PRO_PLUGIN_BASENAME]['Version'];
+                    $allowedHtml = array(
+                        'strong' => array(),
+                    );
+
+                    Notice::add(
+                        'error', sprintf(
+                            wp_kses(
+                            /* translators: %1$s is replaced with the pro plugin version number, %2$s is replaced with the free plugin version number */
+                                __(
+                                    'The <strong>Sign-up Sheets Pro</strong> plugin version (%1$s) does not match the version number of the main <strong>Sign-up Sheets</strong> plugin (%2$s).  Please update so both version numbers match to prevent possible conflicts.',
+                                    'fdsus'
+                                ),
+                                $allowedHtml
+                            ),
+                            esc_html($versionPro), esc_html($versionFree)
+                        )
+                    );
                 }
             }
-        }
-
-        /**
-         * Duplicate plugin admin notice
-         */
-        function dupPluginVersionAdminNotice()
-        {
-            if (!function_exists('get_plugins')) {
-                require_once(ABSPATH . 'wp-admin/includes/plugin.php');
-            }
-
-            $plugins = get_plugins();
-
-            $versionFree = $plugins[Id::FREE_PLUGIN_BASENAME]['Version'];
-            $versionPro = $plugins[Id::PRO_PLUGIN_BASENAME]['Version']
-            ?>
-            <div id="<?php echo Id::PREFIX; ?>'-dup-plugin" class="error">
-                <p><?php echo sprintf(
-                    /* translators: %1$s is replaced with the pro plugin version number, %2$s is replaced with the free plugin version number */
-                    esc_html__('The Sign-up Sheets Pro plugin version (%1$s) does not match the version number of the main Sign-up Sheets plugin (%2$s).  Please update so both version numbers match to prevent possible conflicts.'),
-                    esc_html($versionPro), esc_html($versionFree)
-                    ); ?></p>
-            </div>
-        <?php
         }
 
         /**
@@ -334,7 +333,7 @@ if (!class_exists('\FDSUS\Main')):
     }
 
     $fdsus = new Main();
-    require_once dirname(__FILE__) . '/template-tags.php';
+    require_once dirname(__FILE__) . DIRECTORY_SEPARATOR . 'template-tags.php';
     is_file(dirname(__FILE__) . DIRECTORY_SEPARATOR . 'pro.php') and include 'pro.php';
 
 endif;

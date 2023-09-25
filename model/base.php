@@ -173,11 +173,16 @@ class Base
      */
     public function getExtraTaskDataBySheet($sheetId)
     {
-        $sql = $this->wpdb->prepare("
-            SELECT MIN(dates.meta_value) AS minDate, MAX(dates.meta_value) AS maxDate, COUNT(dates.meta_id) AS count
+        $sql = $this->wpdb->prepare(
+            "
+            SELECT MIN(dates.meta_value) AS minDate,
+                CASE WHEN MAX(CASE WHEN dates.meta_value IS NULL THEN 1 ELSE 0 END) = 0
+                    THEN MAX(dates.meta_value)
+                END AS maxDate,
+                COUNT(dates.meta_id) AS count
             FROM {$this->wpdb->posts} tasks
-            LEFT JOIN {$this->wpdb->postmeta} dates ON tasks.ID = dates.post_id AND dates.meta_key = '" . Id::PREFIX . "_date'
-            INNER JOIN {$this->wpdb->postmeta} header ON header.post_id = tasks.ID AND header.meta_key = '" . Id::PREFIX . "_task_row_type' AND header.meta_value <> 'header'
+            LEFT JOIN {$this->wpdb->postmeta} dates ON tasks.ID = dates.post_id AND dates.meta_key = 'dlssus_date'
+            INNER JOIN {$this->wpdb->postmeta} header ON header.post_id = tasks.ID AND header.meta_key = 'dlssus_task_row_type' AND header.meta_value <> 'header'
             WHERE post_type = %s AND post_parent = %d;
             ",
             TaskModel::POST_TYPE,

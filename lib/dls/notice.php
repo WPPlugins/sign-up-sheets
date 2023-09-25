@@ -276,4 +276,9 @@ class Notice
     {
         return self::$hideContent;
     }
+
+    public static function resetDisplayCount()
+    {
+        self::$displayCount = 0;
+    }
 }

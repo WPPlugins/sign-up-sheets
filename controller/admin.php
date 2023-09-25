@@ -204,7 +204,7 @@ class Admin
                 Id::PREFIX . '-admin',
                 plugins_url('css/admin.css', dirname(__FILE__)),
                 array(),
-                Id::VERSION
+                Id::version()
             );
         }
 
@@ -222,7 +222,7 @@ class Admin
                     Id::PREFIX . '-jquery-comments',
                     'metabox-main-js'
                 ),
-                Id::VERSION,
+                Id::version(),
                 true
             );
 
@@ -232,7 +232,7 @@ class Admin
                 Id::PREFIX . '-jquery-comments',
                 plugins_url('js/jquery.comments.js', dirname(__FILE__)),
                 array( 'jquery' ),
-                Id::VERSION,
+                Id::version(),
                 true
             );
         }

@@ -50,7 +50,7 @@ class TaskTableRow
             'class'   => $class,
             'colspan' => (int)$colspan,
             'rowspan' => (int)$rowspan,
-            'element'   => $element,
+            'element' => $element,
         );
     }
 }
