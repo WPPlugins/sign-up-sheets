@@ -2,14 +2,14 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sign-up Sheets 2.2.11\n"
+"Project-Id-Version: Sign-up Sheets 2.2.11.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sign-up-sheets\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-09-24T17:49:53+00:00\n"
+"POT-Creation-Date: 2023-09-25T23:17:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: fdsus\n"
@@ -1440,12 +1440,10 @@ msgid "&laquo; View all"
 msgstr ""
 
 #: theme-files/fdsus/sign-up-form-header.php:20
-#: theme-files/pro/fdsus/sign-up-form-header.php:27
 msgid "Sign-up below"
 msgstr ""
 
 #: theme-files/fdsus/sign-up-form-header.php:22
-#: theme-files/pro/fdsus/sign-up-form-header.php:29
 msgid "You are signing up for..."
 msgstr ""
 
@@ -1471,14 +1469,6 @@ msgstr ""
 
 #: theme-files/fdsus/user_sign_ups.php:90
 msgid "Sign-ups Closed"
-msgstr ""
-
-#: theme-files/pro/fdsus/sign-up-form-header.php:21
-msgid "Update Your Sign-up"
-msgstr ""
-
-#: theme-files/pro/fdsus/sign-up-form-header.php:23
-msgid "You are updating the sign-up for..."
 msgstr ""
 
 #: build/block.json

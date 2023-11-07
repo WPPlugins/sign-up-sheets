@@ -407,7 +407,7 @@ if (!function_exists('fdsus_captcha')) {
             return;
         }
 
-        if (Settings::isRecaptchaEnabled() && Settings::getRecaptchaVersion() === 'v2-checkbox') {
+        if (Settings::isRecaptchaEnabled()) {
             /**
              * Filter reCAPTCHA tag attributes
              *

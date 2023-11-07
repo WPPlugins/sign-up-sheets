@@ -1,8 +1,8 @@
 === Sign-up Sheets ===
 Contributors: fetchdesigns
 Tags: sign up, signup, volunteer, timeslot, PTO, PTA, church, photographer, Non-profit, club, sign-up, signup sheet, sign up sheet
-Tested up to: 6.3
-Stable tag: 2.2.11
+Tested up to: 6.4
+Stable tag: 2.2.11.1
 License: GPLv2 or later
 
 An online sign-up sheet manager where your users can sign up for tasks
@@ -114,6 +114,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Upgrade Notice ==
 
+= 2.2.11.1 | 2023-09-25 =
+* Fixed bug that was throwing PHP Warning on some installs
+* Fixed invisible reCAPTCHA which was incorrectly showing the simple CAPTCHA as well
+
 = 2.2.11 | 2023-09-24 =
 * Added [user_sign_ups] shortcode to allow displaying list of their own sign-ups for logged-in users.
 * Added .fdsus-signup-cta class to the sign-up links on the sheet pages and sheet listing pages
@@ -150,6 +154,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 2.2.11.1 | 2023-09-25 =
+* Fixed bug that was throwing PHP Warning on some installs
+* Fixed invisible reCAPTCHA which was incorrectly showing the simple CAPTCHA as well
 
 = 2.2.11 | 2023-09-24 =
 * Added [user_sign_ups] shortcode to allow displaying list of their own sign-ups for logged-in users.

@@ -34,7 +34,8 @@ if (!class_exists('\\' . __NAMESPACE__ . '\Id')):
                     . 'plugin.php');
             }
 
-            $pluginData = get_plugin_data(WP_PLUGIN_DIR . DIRECTORY_SEPARATOR . self::PRO_PLUGIN_BASENAME, false);
+            $baseName = self::isPro() ? self::PRO_PLUGIN_BASENAME : self::FREE_PLUGIN_BASENAME;
+            $pluginData = get_plugin_data(WP_PLUGIN_DIR . DIRECTORY_SEPARATOR . $baseName, false);
 
             return $pluginData && $pluginData['Version'] ? $pluginData['Version'] : '';
         }
