@@ -52,25 +52,11 @@ class ManageSignups extends PageBase
             wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'fdsus'));
         }
 
-        if (empty($_GET['sheet_id'])) {
-            wp_die(esc_html__('No sheet ID found.', 'fdsus'));
+        if (empty($_GET['sheet_id']) || !is_numeric($_GET['sheet_id'])) {
+            wp_die(esc_html__('Missing or invalid sheet ID.', 'fdsus'));
         }
 
-        $sheet_id = null;
-        if (isset($_GET['sheet_id']) && !is_numeric($_GET['sheet_id'])) {
-            wp_die(esc_html__('Invalid sheet ID.', 'fdsus'));
-        } elseif (isset($_GET['sheet_id'])) {
-            $sheet_id = (int)$_GET['sheet_id'];
-        }
-
-        $signup_id = null;
-        if (isset($_GET['signup_id']) && !is_numeric($_GET['signup_id'])) {
-            wp_die(esc_html__('Invalid signup ID.', 'fdsus'));
-        } elseif (isset($_GET['signup_id'])) {
-            $signup_id = (int)$_GET['signup_id'];
-        }
-
-        $sheet = new SheetModel($sheet_id);
+        $sheet = new SheetModel((int)$_GET['sheet_id']);
         if (!is_object($sheet)) {
             wp_die(esc_html__('No sign-up sheet found.', 'fdsus'));
         }

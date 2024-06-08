@@ -7,10 +7,10 @@ namespace FDSUS\Controller\Admin;
 
 use FDSUS\Lib\Dls\Notice;
 use FDSUS\Model\SettingsMetaBoxes;
+use FDSUS\Model\Settings as SettingsModel;
 use FDSUS\Controller\Migrate;
 use FDSUS\Controller\Admin\MetaBox as AdminMetaBoxController;
 use FDSUS\Id;
-use FDSUS\Model\Data;
 use FDSUS\Model\Sheet as SheetModel;
 use FDSUS\Model\DbUpdate;
 use WP_Screen;
@@ -50,7 +50,7 @@ class Settings extends PageBase
             esc_html__('Sign-up Sheets Settings', 'fdsus'),
             esc_html__('Settings', 'fdsus'),
             'manage_options',
-            $this->menuSlug,
+            SettingsModel::$menuSlug,
             array(&$this, 'page')
         );
     }
@@ -85,7 +85,11 @@ class Settings extends PageBase
                 ?>
                 <hr />
                 <p class="submit">
-                    <?php wp_nonce_field('fdsus-settings-update', '_fdsus-nonce') ?>
+                    <?php
+                    wp_nonce_field('fdsus-settings-update', '_fdsus-nonce');
+                    wp_nonce_field('meta-box-order', 'meta-box-order-nonce', false);
+                    wp_nonce_field('closedpostboxes', 'closedpostboxesnonce', false);
+                    ?>
                     <input type="hidden" name="<?php echo esc_attr($this->hiddenFieldName); ?>" value="<?php echo esc_attr($this->hiddenFieldValue) ?>">
                     <input type="submit" name="Submit" class="button-primary" value="<?php esc_attr_e('Save Changes', 'fdsus'); ?>" />
                 </p>
@@ -104,11 +108,19 @@ class Settings extends PageBase
      */
     public function migrateNotice($currentScreen)
     {
-        if ($this->isCurrentScreen($currentScreen)) {
+        if (!$this->isCurrentScreen($currentScreen)) {
             return;
         }
 
         if (!empty($_GET['migrate']) && $_GET['migrate'] == 'rerun-2.1') {
+            if (FDSUS_DISABLE_MIGRATE_2_0_to_2_1) {
+                Notice::add(
+                    'warning', esc_html__('Sorry, I cannot rerun migration.  The migration logic is currently disabled with the FDSUS_DISABLE_MIGRATE_2_0_to_2_1 configuration.', 'fdsus'), false,
+                    'dlssus-migrate-disabled'
+                );
+                return;
+            }
+
             $migrate = new Migrate();
             update_option($migrate->statusKey, array('state' => 'rerun'));
             delete_transient(Id::PREFIX . '_migration_running');
@@ -197,6 +209,8 @@ class Settings extends PageBase
                 }
             }
         }
+
+        SettingsModel::resetUserMetaBoxOrder();
     }
 
     /**

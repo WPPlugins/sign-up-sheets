@@ -1,29 +1,3 @@
-.dls-sus {
-  &.error,
-  &.alert,
-  &.updated {
-    color: #000 !important;
-    display: block !important;
-    float: none;
-    margin: 1em auto;
-    padding: 5px 5px 5px 30px;
-    text-align: left !important;
-    width: auto;
-  }
-
-  &.updated {
-    background: #F0FFDF url('../images/icon-check.gif') no-repeat scroll 8px .5em;
-  }
-
-  &.alert {
-    background: #fff7e2 url('../images/icon-alert.png') no-repeat scroll 8px .5em;
-  }
-
-  &.error {
-    background: #FFF2CF url('../images/icon-alert.png') no-repeat scroll 8px .5em;
-  }
-}
-
 .dlsntc-notice {
   display: block;
   padding: 0;

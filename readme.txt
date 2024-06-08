@@ -1,8 +1,8 @@
 === Sign-up Sheets ===
 Contributors: fetchdesigns
 Tags: sign up, signup, volunteer, timeslot, PTO, PTA, church, photographer, Non-profit, club, sign-up, signup sheet, sign up sheet
-Tested up to: 6.4
-Stable tag: 2.2.11.1
+Tested up to: 6.5
+Stable tag: 2.2.12
 License: GPLv2 or later
 
 An online sign-up sheet manager where your users can sign up for tasks
@@ -114,6 +114,16 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Upgrade Notice ==
 
+= 2.2.12 | 2024-03-03 =
+* Added support for reCAPTCHA v3
+* Added support for the Breeze caching plugin
+* Added classes "wp-block-button__link wp-element-button" on buttons
+* Added workaround to support GoodLayers theme content not displaying on automatically-generated sheet pages
+* Fixed copy sheet action to include nonce for security
+* Fixed postboxes on Settings page to retain sorting and open/close status per user
+* Fixed custom sign-up field bug where field that included "signup_" in the slug wouldn't allow saving the value properly
+* Fixed FDSUS_DISABLE_MIGRATE_2_0_to_2_1 to prevent more unnecessary migration logic from running
+
 = 2.2.11.1 | 2023-09-25 =
 * Fixed bug that was throwing PHP Warning on some installs
 * Fixed invisible reCAPTCHA which was incorrectly showing the simple CAPTCHA as well
@@ -154,6 +164,16 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 2.2.12 | 2024-03-03 =
+* Added support for reCAPTCHA v3
+* Added support for the Breeze caching plugin
+* Added classes "wp-block-button__link wp-element-button" on buttons
+* Added workaround to support GoodLayers theme content not displaying on automatically-generated sheet pages
+* Fixed copy sheet action to include nonce for security
+* Fixed postboxes on Settings page to retain sorting and open/close status per user
+* Fixed custom sign-up field bug where field that included "signup_" in the slug wouldn't allow saving the value properly
+* Fixed FDSUS_DISABLE_MIGRATE_2_0_to_2_1 to prevent more unnecessary migration logic from running
 
 = 2.2.11.1 | 2023-09-25 =
 * Fixed bug that was throwing PHP Warning on some installs

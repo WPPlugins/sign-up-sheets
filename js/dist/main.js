@@ -21,7 +21,7 @@ jQuery(document).ready(function ($) {
     });
 
     // E-mail validation
-    if (!dlssus_validate_email.disable) {
+    if (!FDSUS.dlssus_validate_email.disable) {
         $('.dls-sus-signup-form #signup_email').on('blur', function (e) {
             let warnNoticeOpen = '<div role="alertdialog" class="dlsntc-notice dlsntc-warn"><p class="dlsntc-message"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" focusable="false" width="1em" height="1em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><title>Warning</title><path d="M22.56 16.3L14.89 3.58a3.43 3.43 0 0 0-5.78 0L1.44 16.3a3 3 0 0 0-.05 3A3.37 3.37 0 0 0 4.33 21h15.34a3.37 3.37 0 0 0 2.94-1.66a3 3 0 0 0-.05-3.04zM12 17a1 1 0 1 1 1-1a1 1 0 0 1-1 1zm1-4a1 1 0 0 1-2 0V9a1 1 0 0 1 2 0z"/></svg> ';
             let noticeClose = '</p></div>';
@@ -83,11 +83,13 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             // Validate v2 Checkbox reCAPTCHA
-            const fdsusRecaptchaV2Response = document.querySelector('#fdsus-signup-form #g-recaptcha-response');
-            if (fdsusRecaptchaV2Response !== null) {
-                if (fdsusRecaptchaV2Response.value === '') {
-                    event.preventDefault();
-                    alert('Please check the reCAPTCHA to submit the form.');
+            if (FDSUS.dls_sus_recaptcha_version === 'v2-checkbox') {
+                const fdsusRecaptchaV2Response = document.querySelector('#fdsus-signup-form #g-recaptcha-response');
+                if (fdsusRecaptchaV2Response !== null) {
+                    if (fdsusRecaptchaV2Response.value === '') {
+                        event.preventDefault();
+                        alert('Please check the reCAPTCHA to submit the form.');
+                    }
                 }
             }
         });
@@ -173,7 +175,7 @@ function fdsusIsValidDate(dateString) {
 }
 
 /**
- * Sign-up Form Submit Callback
+ * Sign-up Form Submit Callback (for reCAPTCHA v2 Invisible)
  */
 function fdsusSignupFormSubmit(token) {
     document.getElementById('fdsus-signup-form').submit();

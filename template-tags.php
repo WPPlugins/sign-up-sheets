@@ -435,12 +435,25 @@ if (!function_exists('fdsus_signup_form_button_attributes')) {
      */
     function fdsus_signup_form_button_attributes($tagAttributes = '')
     {
-        if (!Settings::isRecaptchaEnabled() || Settings::getRecaptchaVersion() !== 'v2-invisible') {
-            return 'class="button-primary"';
+        $defaultReturn = 'class="button-primary wp-block-button__link wp-element-button"';
+
+        if (!Settings::isRecaptchaEnabled()) {
+            return $defaultReturn;
         }
 
-        return 'class="button-primary g-recaptcha" data-callback="fdsusSignupFormSubmit"
-            data-sitekey="' . esc_attr(get_option('dls_sus_recaptcha_public_key')) . '"';
+        switch(Settings::getRecaptchaVersion()) {
+            case 'v2-invisible':
+                return 'class="button-primary wp-block-button__link wp-element-button g-recaptcha"
+                    data-callback="fdsusSignupFormSubmit"
+                    data-sitekey="' . esc_attr(get_option('dls_sus_recaptcha_public_key')) . '"';
+            case 'v3':
+                return 'class="button-primary wp-block-button__link wp-element-button g-recaptcha"
+                    data-callback="fdsusSignupFormSubmit"
+                    data-sitekey="' . esc_attr(get_option('dls_sus_recaptcha_public_key')) . '"
+                    data-submit="submit"';
+        }
+
+        return $defaultReturn;
     }
 }
 

@@ -18,7 +18,9 @@ class Ajax
     {
         $this->data = new Data();
 
-        add_action('wp_ajax_' . Id::PREFIX . '_migrate_status', array(&$this, 'getMigrateStatus'));
+        if (!FDSUS_DISABLE_MIGRATE_2_0_to_2_1) {
+            add_action('wp_ajax_' . Id::PREFIX . '_migrate_status', array(&$this, 'getMigrateStatus'));
+        }
     }
 
     /**

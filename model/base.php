@@ -128,8 +128,14 @@ class Base
 
         $cleanedFields = array();
         foreach ($input AS $k => $v) {
+            $cleanedKey = $k;
             if ($prefix === false || (substr($k, 0, strlen($prefix)) == $prefix)) {
-                $cleanedFields[str_replace($prefix, '', $k)] = ($prefix == 'signup_' && !is_array($v))
+                $pos = strpos($k, $prefix);
+                if ($pos !== false) {
+                    $cleanedKey = substr_replace($k, '', $pos, strlen($prefix));
+                }
+
+                $cleanedFields[$cleanedKey] = ($prefix == 'signup_' && !is_array($v))
                     ? sanitize_text_field($v) : $v;
             }
         }

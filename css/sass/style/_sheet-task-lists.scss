@@ -1,5 +1,6 @@
 table.dls-sus-tasks,
-table.dls-sus-sheets {
+table.dls-sus-sheets,
+.fdsus-user-sign-ups-table {
     border-collapse: collapse;
 
     td, th {
@@ -14,7 +15,8 @@ table.dls-sus-sheets {
     width: 100%;
 
     tr.filled {
-        background: #eee;
+        background: var(--fdsus-filled--background);
+        color: var(--fdsus-filled--color);
     }
 
     .column-open_spots {

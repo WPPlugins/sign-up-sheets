@@ -18,7 +18,6 @@ use FDSUS\Model\Task as TaskModel;
 use FDSUS\Model\Signup as SignupModel;
 use FDSUS\Lib\Dls\Notice;
 use FDSUS\Lib\Exception;
-use FDSUS\Lib\ReCaptcha\ReCaptcha;
 use WP_Error;
 
 class SignUpForm extends Base
@@ -40,20 +39,18 @@ class SignUpForm extends Base
     }
 
     /**
-     * Enqueue plugin css and js files
+     * Enqueue sign-up form CSS and JS files
      */
-    public function addCssAndJsToSignUp()
+    public function enqueueScriptsStylesOnSignup()
     {
         wp_enqueue_script('jquery');
         wp_enqueue_style(Id::PREFIX . '-style');
         if (Settings::isEmailValidationEnabled()) {
             wp_enqueue_script(Id::PREFIX . '-mailcheck');
         }
-        wp_enqueue_script(Id::PREFIX . '-js');
+        wp_enqueue_script('dlssus-js');
 
-        if (Settings::isRecaptchaEnabled()) {
-            wp_enqueue_script('fdsus-recaptcha');
-        }
+        do_action('fdsus_enqueue_scripts_styles_on_signup');
     }
 
     /**
@@ -65,7 +62,7 @@ class SignUpForm extends Base
      */
     public function shortcode($atts)
     {
-        $this->addCssAndJsToSignUp();
+        $this->enqueueScriptsStylesOnSignup();
 
         ob_start();
 
@@ -391,28 +388,6 @@ class SignUpForm extends Base
         $successSignupIds = array();
         $signupId = null;
 
-        // Error handling
-        if (!Settings::isAllCaptchaDisabled() && Settings::isRecaptchaEnabled()
-            && empty($_POST['spam_check'])
-            && !isset($_POST['double_signup'])
-        ) {
-            $recaptcha = new ReCaptcha(get_option('dls_sus_recaptcha_private_key'));
-            $resp = $recaptcha->setExpectedHostname($_SERVER['HTTP_HOST'])
-                ->verify($_POST["g-recaptcha-response"], $_SERVER['REMOTE_ADDR']);
-            if (!$resp->isSuccess()) {
-                $err[] = esc_html__('Please check that the reCAPTCHA field is valid.', 'fdsus');
-            }
-        } elseif (!Settings::isRecaptchaEnabled()
-            && (empty($_POST['spam_check']) || (!empty($_POST['spam_check']) && trim($_POST['spam_check']) != '8'))
-            && !Settings::isAllCaptchaDisabled()
-        ) {
-            $err[] = sprintf(
-                /* translators: %s is replaced with the users response to the simple captcha */
-                esc_html__('Oh dear, 7 + 1 does not equal %s. Please try again.', 'fdsus'),
-                esc_attr($_POST['spam_check'])
-            );
-        }
-
         // Add Signup
         if (!$err) {
             try {
@@ -422,21 +397,23 @@ class SignUpForm extends Base
                 } else {
                     $taskIds = array($_GET['task_id']);
                 }
+                $taskIndex = 0;
                 foreach ($taskIds as $taskId) {
                     $errorMsg = '';
                     /**
                      * Filter the error check that runs when processing the signup form before the new signup is added
                      * to the DB
                      *
-                     * @param string $errorMsg
-                     * @param int    $taskId
+                     * @param string|WP_Error $errorMsg
+                     * @param int             $taskId
+                     * @param int             $taskIndex
                      *
-                     * @return string
+                     * @return string|WP_Error
                      *
                      * @api
                      * @since 2.2
                      */
-                    $errorMsg = apply_filters('fdsus_error_before_add_signup', $errorMsg, $taskId);
+                    $errorMsg = apply_filters('fdsus_error_before_add_signup', $errorMsg, $taskId, $taskIndex);
                     if (is_wp_error($errorMsg)) {
                         throw new Exception($errorMsg->get_error_message());
                     }

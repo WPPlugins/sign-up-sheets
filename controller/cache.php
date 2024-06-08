@@ -5,9 +5,7 @@
 
 namespace FDSUS\Controller;
 
-use FDSUS\Id;
 use FDSUS\Model\Data;
-use FDSUS\Controller\Migrate as Migrate;
 
 class Cache
 {
@@ -34,6 +32,10 @@ class Cache
     public function clearSignupCache($signupId, $taskId = 0)
     {
         if ($signupId) {
+
+            // Breeze
+            do_action('breeze_clear_all_cache');
+
             if (!$taskId) {
                 $taskId = wp_get_post_parent_id($signupId);
             }

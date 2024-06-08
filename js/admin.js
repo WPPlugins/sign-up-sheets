@@ -50,9 +50,6 @@
             cursor: 'move'
         });
 
-        // Default settings postboxes to closed
-        $('.dls-sus-settings .postbox').addClass('closed');
-
         // Expand/Collapse all postboxes
         $('.dls-sus-expand-all-postbox').click(function () {
             if ($('.dls-sus-settings .postbox').hasClass('closed')) {
@@ -89,7 +86,7 @@
         }
 
         function dlssusCheckMigrateStatus() {
-            var data = {
+            let data = {
                 action: 'dlssus_migrate_status'
             };
             $.post(ajaxurl, data, function (response) {
@@ -104,10 +101,10 @@
         $('body').on('click', '.dlsmb-js-copy', function (e) {
             e.preventDefault();
             row_key = dlsmb_sus_get_last_css_id();
-            var new_row_template = $(this).parent('TD').parent('TR').parent('TBODY').children('.dlsmb-blank-repeater')[0].outerHTML;
+            let new_row_template = $(this).parent('TD').parent('TR').parent('TBODY').children('.dlsmb-blank-repeater')[0].outerHTML;
             // Update row_keys
             row_key++;
-            var new_element = $(this).closest('TR').after(new_row_template).next('TR');
+            let new_element = $(this).closest('TR').after(new_row_template).next('TR');
             new_element.removeClass('dlsmb-blank-repeater');
             new_element.attr('id', new_element.attr('class').split(' ')[0] + '-' + row_key); // Row ID
 
@@ -158,8 +155,8 @@
         function copy_task_row(original_tr, new_tr, copy_data) {
             copy_data = typeof copy_data !== 'undefined' ? copy_data : false;
 
-            var original_element_name;
-            var original_row_id;
+            let original_element_name;
+            let original_row_id;
             original_tr.find('.dlsmb-field :input').each(function () {
                 original_element_name = $(this).attr('name');
                 let idIndexStart = original_element_name.indexOf('[') + 1;

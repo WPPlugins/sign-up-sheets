@@ -76,6 +76,7 @@ if (!class_exists('\FDSUS\Main')):
             new \FDSUS\Controller\Block(__DIR__);
             new \FDSUS\Controller\MailCustomization();
             new \FDSUS\Controller\Cache();
+            new \FDSUS\Controller\Captcha();
             if (is_admin() || defined('FD_UNIT_TEST')) { // TODO keep?  or move all non-admin specific things like save actions into proper controller
                 new \FDSUS\Controller\Admin();
                 new \FDSUS\Controller\Admin\Dashboard();
@@ -168,23 +169,27 @@ if (!class_exists('\FDSUS\Main')):
             }
 
             wp_register_script(
-                Id::PREFIX . '-js',
+                'dlssus-js',
                 plugins_url('js/dist/main.min.js', __FILE__),
                 $mainSusDeps,
                 Id::version()
             );
 
-            wp_localize_script(
-                Id::PREFIX . '-js',
-                Id::PREFIX . '_validate_email',
-                array('disable' => (!Settings::isEmailValidationEnabled()) ? 'true' : '')
+            $inlineScriptArray = array(
+                'dlssus_validate_email' => array('disable' => !Settings::isEmailValidationEnabled()),
+                'dls_sus_recaptcha_version' => esc_js(Settings::getRecaptchaVersion()), // TODO CAPTCHA - move to Captcha class
             );
 
-            wp_register_script(
-                'fdsus-recaptcha',
-                'https://www.google.com/recaptcha/api.js',
-                array(),
-                Id::version()
+            /**
+             * Filter for wp_add_inline_script FDSUS constant array value
+             *
+             * @param array $inlineScriptArray
+             * @since 2.2.12
+             */
+            $inlineScriptArray = apply_filters('fdsus_add_inline_script_array', $inlineScriptArray);
+
+            wp_add_inline_script(
+                'dlssus-js', 'const FDSUS = ' . json_encode($inlineScriptArray), 'before'
             );
 
             // Enqueue to sheet page
@@ -194,7 +199,7 @@ if (!class_exists('\FDSUS\Main')):
                 if (Settings::isEmailValidationEnabled()) {
                     wp_enqueue_script(Id::PREFIX . '-mailcheck');
                 }
-                wp_enqueue_script(Id::PREFIX . '-js');
+                wp_enqueue_script('dlssus-js');
             }
         }
 

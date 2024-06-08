@@ -31,7 +31,7 @@ class UserSignUps extends Base
     {
         wp_enqueue_script('jquery');
         wp_enqueue_style(Id::PREFIX . '-style');
-        wp_enqueue_script(Id::PREFIX . '-js');
+        wp_enqueue_script('dlssus-js');
     }
 
     /**

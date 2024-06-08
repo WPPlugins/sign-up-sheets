@@ -34,7 +34,7 @@ class SignUpSheet extends Base
         if (Settings::isEmailValidationEnabled()) {
             wp_enqueue_script(Id::PREFIX . '-mailcheck');
         }
-        wp_enqueue_script(Id::PREFIX . '-js');
+        wp_enqueue_script('dlssus-js');
     }
 
     /**

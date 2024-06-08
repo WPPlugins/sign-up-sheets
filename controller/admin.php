@@ -40,7 +40,7 @@ class Admin
         ) {
             add_action('admin_footer', array(&$this, 'footer'));
         }
-        add_action('admin_init', array(&$this, 'process_sheet_copy'), 11);
+        add_action('admin_init', array(&$this, 'maybeProcessSheetCopy'), 11);
         add_action('wp_print_scripts', array(&$this, 'dequeueUnused'), 100);
         add_action('admin_enqueue_scripts', array(&$this, 'add_scripts'), 999);
         add_action('admin_notices', array(&$this, 'admin_notices'), 99999);
@@ -77,6 +77,10 @@ class Admin
      */
     public function checkMigrateStatus()
     {
+        if (FDSUS_DISABLE_MIGRATE_2_0_to_2_1) {
+            return;
+        }
+
         // if migrate is running add notice;
         $migrate = new Migrate();
         $status = $migrate->getStatus();
@@ -143,33 +147,28 @@ class Admin
     }
 
     /**
-     * Process sheet copy
+     * Maybe process sheet copy
      */
-    public function process_sheet_copy()
+    public function maybeProcessSheetCopy()
     {
-        if (!isset($_GET['action']) || $_GET['action'] != 'copysheet') {
+        if (empty($_GET['action']) || $_GET['action'] !== 'fdsus-copysheet') {
             return;
-        }
-
-        $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
-        if (!current_user_can($caps['read_post'])) {
-            wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'fdsus'));
         }
 
         if (empty($_GET['sheet_id'])) {
             wp_die(esc_html__('No sheet ID found.', 'fdsus'));
         }
 
-        $sheetId = null;
-        if (isset($_GET['sheet_id']) && !is_numeric($_GET['sheet_id'])) {
-            wp_die(esc_html__('Invalid sheet ID.', 'fdsus'));
-        } else {
-            if (isset($_GET['sheet_id'])) {
-                $sheetId = (int)$_GET['sheet_id'];
-            }
+        if (!wp_verify_nonce($_GET['_fdsus-nonce'], 'fdsus-copysheet-' . $_GET['sheet_id'])) {
+            wp_die(esc_html__('Copy action failed.  Please try again.', 'fdsus'));
         }
 
-        // Copy Whole Sheet
+        $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
+        if (!current_user_can($caps['edit_post'])) {
+            wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'fdsus'));
+        }
+
+        $sheetId = (int)$_GET['sheet_id'];
         $sheet = new SheetModel($sheetId);
         $newSheetId = $sheet->copy();
         if (!is_wp_error($newSheetId)) {
@@ -290,8 +289,8 @@ class Admin
     {
         if ($post->post_type == SheetModel::POST_TYPE) {
 
-            $id = array('dlssus-id' => sprintf(
-                '<span class="dlssus-id-value">' . esc_html__('ID', 'fdsus') . ': %s</span>',
+            $id = array('fdsus-id' => sprintf(
+                '<span class="fdsus-id-value">' . esc_html__('ID', 'fdsus') . ': %s</span>',
                 $post->ID
             ));
             $actions = $id + $actions;
@@ -303,11 +302,25 @@ class Admin
                     esc_html__('Manage Sign-ups', 'fdsus')
                 );
 
-                $actions['dlssus-copy'] = sprintf(
-                    '<a href="%s" title="" rel="permalink">%s</a>',
-                    add_query_arg(array('action' => 'copysheet'), Settings::getManageSignupsPageUrl($post->ID)),
-                    esc_html__('Copy', 'fdsus')
-                );
+                $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
+                if (current_user_can($caps['edit_post'])) {
+                    $actions['fdsus-copysheet'] = sprintf(
+                        '<a href="%s" title="" rel="permalink">%s</a>',
+                        wp_nonce_url(
+                            add_query_arg(
+                                array(
+                                    'post_type' => SheetModel::POST_TYPE,
+                                    'action' => 'fdsus-copysheet',
+                                    'sheet_id' => $post->ID
+                                ),
+                                Settings::getManageSignupsPageUrl($post->ID)
+                            ),
+                            'fdsus-copysheet-' . $post->ID,
+                            '_fdsus-nonce'
+                        ),
+                        esc_html__('Copy', 'fdsus')
+                    );
+                }
             }
         }
 

@@ -20,8 +20,8 @@
 
     .dls-sus-task-expired {
         th, td {
-            background: #f2f2f2;
-            color: #000;
+            background: var(--fdsus-expired--background);
+            color: var(--fdsus-expired--color);
         }
     }
 

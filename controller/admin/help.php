@@ -5,7 +5,6 @@
 
 namespace FDSUS\Controller\Admin;
 
-use FDSUS\Controller\Migrate;
 use WP_Error;
 use FDSUS\Id;
 use FDSUS\Model\Data;

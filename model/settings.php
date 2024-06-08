@@ -31,6 +31,9 @@ class Settings extends SettingsParent
     /** @var array  */
     public static $defaultMailMessages = array();
 
+    /** @var string */
+    public static $menuSlug = 'fdsus-settings';
+
     /**
      * Constructor (instantiation disallowed)
      */
@@ -291,5 +294,23 @@ class Settings extends SettingsParent
         }
 
         return $displayCheckTime;
+    }
+
+    /**
+     * Reset user meta box order settings
+     *
+     * @return bool|int|\mysqli_result|resource|null
+     */
+    public static function resetUserMetaBoxOrder()
+    {
+        global $wpdb;
+        $sql = $wpdb->prepare(
+            "DELETE FROM $wpdb->usermeta WHERE meta_key IN (%s, %s, %s)",
+            'meta-box-order_dlssus_sheet_page_' . self::$menuSlug,
+            'closedpostboxes_dlssus_sheet_page_' . self::$menuSlug,
+            'metaboxhidden_dlssus_sheet_page_' . self::$menuSlug
+        );
+
+        return $wpdb->query($sql);
     }
 }

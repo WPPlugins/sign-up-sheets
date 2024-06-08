@@ -32,6 +32,7 @@ class Sheet extends PostTypeBase
         add_filter('posts_join', array(&$this, 'modifyCollectionJoin'), 10, 2);
         add_action('posts_where', array(&$this, 'modifyCollectionWhere'), 10, 2);
         add_filter('the_content', array(&$this, 'modifyTheContent'));
+        add_action('gdlr_core_print_page_builder', array(&$this, 'goodlayersWorkaround'), 10, 0);
         add_action('wp', array(&$this, 'maybeAddSheetNotices'), 0);
 
         parent::__construct();
@@ -354,6 +355,27 @@ class Sheet extends PostTypeBase
             }
         }
         return $before . $content . $after;
+    }
+
+    /**
+     * Workaround fix for Goodlayers themes that don't use the_content
+     *
+     * @return void
+     */
+    public function goodlayersWorkaround()
+    {
+        if (!is_singular() || !is_main_query() || get_post_type() !== SheetModel::POST_TYPE) {
+            return;
+        }
+
+        $template = strtolower(get_option('template'));
+        ?>
+        <div class="<?php echo esc_attr($template) ?>-content-container <?php echo esc_attr($template) ?>-container">
+            <div class="<?php echo esc_attr($template) ?>-content-area <?php echo esc_attr($template) ?>-item-pdlr <?php echo esc_attr($template) ?>-sidebar-style-none clearfix">
+                <?php the_content(); ?>
+            </div>
+        </div>
+        <?php
     }
 
     /**

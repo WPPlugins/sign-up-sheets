@@ -206,7 +206,7 @@ class Signup extends SignupParent
             $msg .= '
                     <input type="hidden" name="double_signup" value="1" />
                     <input type="hidden" name="mode" value="submitted" />
-                    <input type="submit" name="Submit" class="button-primary dls-sus-double-signup-confirm-button" value="' . esc_html__('Yes, sign me up', 'fdsus') . '" />
+                    <input type="submit" name="Submit" class="button-primary wp-block-button__link wp-element-button dls-sus-double-signup-confirm-button" value="' . esc_html__('Yes, sign me up', 'fdsus') . '" />
                     <a href="' . fdsus_back_to_sheet_url($task->ID) . '">' . esc_html__('No, thanks', 'fdsus') . '</a>
                 </form>
             ';
@@ -541,6 +541,7 @@ class Signup extends SignupParent
          */
         $missingFieldNames = apply_filters('fdsus_sign_up_form_errors_required_fields', $missingFieldNames, $sheet);
 
+        // TODO CAPTCHA - move to Captcha class
         if (!is_admin() && !Settings::isAllCaptchaDisabled() && !Settings::isRecaptchaEnabled() && empty($fields['spam_check'])) {
             $missingFieldNames[] = esc_html__('Math Question', 'fdsus');
         }
