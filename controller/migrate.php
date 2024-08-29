@@ -79,7 +79,7 @@ class Migrate extends MigrateParent
             $output = sprintf(
                 /* translators: %1$s is replaced with the URL to retry */
                 esc_html__('Migration has already been completed. <a href="%1$s" class="button">Run Migration Again</a>', 'fdsus'),
-                add_query_arg('retry', 'true', $this->data->getCurrentUrl())
+                esc_url(add_query_arg('retry', 'true', $this->data->getCurrentUrl()))
             );
             wp_die($output);
         }

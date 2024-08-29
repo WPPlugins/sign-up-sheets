@@ -1,11 +1,11 @@
 === Sign-up Sheets ===
 Contributors: fetchdesigns
-Tags: sign up, signup, volunteer, timeslot, PTO, PTA, church, photographer, Non-profit, club, sign-up, signup sheet, sign up sheet
-Tested up to: 6.5
-Stable tag: 2.2.12
+Tags: sign up, volunteer, non-profit, signup, sign-up
+Tested up to: 6.6
+Stable tag: 2.2.13
 License: GPLv2 or later
 
-An online sign-up sheet manager where your users can sign up for tasks
+An online sign-up sheet manager where your users can sign up for tasks.
 
 
 == Description ==
@@ -114,6 +114,14 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Upgrade Notice ==
 
+= 2.2.13 | 2024-07-19 =
+* Added Sign-up link auto-scrolling with a hash so that when clicking the sign-up links/buttons the user is taking right to the form no matter how much content you put before the sign-up sheet.  This can be disabled in the admin under Sign-up Sheets > Settings > Sign-up Form > Disable sign-up link auto-scroll to sheet
+* Fixed issue where non-logged-in user could submit a sign-up and assign it to another user's account.
+* Fixed XSS issue in admin on Help page email test form and added some additional URL sanitization throughout the plugin.
+* Fixed missing rel="noreferrer" on target="_blank" instances and removed some instances that were not needed to improve accessibility/usability.
+* Fixed PHP deprecated error when non-string or empty string is passed to strpos
+* Fixed PHP syntax error with unexpected ')' for PHP versions prior to 7.3
+
 = 2.2.12 | 2024-03-03 =
 * Added support for reCAPTCHA v3
 * Added support for the Breeze caching plugin
@@ -164,6 +172,14 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 2.2.13 | 2024-07-19 =
+* Added Sign-up link auto-scrolling with a hash so that when clicking the sign-up links/buttons the user is taking right to the form no matter how much content you put before the sign-up sheet.  This can be disabled in the admin under Sign-up Sheets > Settings > Sign-up Form > Disable sign-up link auto-scroll to sheet
+* Fixed issue where non-logged-in user could submit a sign-up and assign it to another user's account.
+* Fixed XSS issue in admin on Help page email test form and added some additional URL sanitization throughout the plugin.
+* Fixed missing rel="noreferrer" on target="_blank" instances and removed some instances that were not needed to improve accessibility/usability.
+* Fixed PHP deprecated error when non-string or empty string is passed to strpos
+* Fixed PHP syntax error with unexpected ')' for PHP versions prior to 7.3
 
 = 2.2.12 | 2024-03-03 =
 * Added support for reCAPTCHA v3

@@ -50,7 +50,7 @@ class Ajax
         $status = $migrate->getStatus();
         $out['status'] = $status['state'];
         $restartButton = sprintf(' <a href="%s" class="button">%s</a>',
-            add_query_arg('migrate', 'rerun-2.1', $this->data->getSettingsUrl()),
+            esc_url(add_query_arg('migrate', 'rerun-2.1', $this->data->getSettingsUrl())),
             esc_html__('Restart Upgrade', 'fdsus')
         );
         if ($status['state'] == 'complete') {

@@ -7,6 +7,7 @@ namespace FDSUS\Controller;
 
 use FDSUS\Id;
 use FDSUS\Controller\Migrate as Migrate;
+use FDSUS\Model\Capabilities;
 use FDSUS\Model\Data;
 use FDSUS\Model\Sheet as SheetModel;
 use FDSUS\Model\SignupCollection as SignupCollection;
@@ -163,8 +164,8 @@ class Admin
             wp_die(esc_html__('Copy action failed.  Please try again.', 'fdsus'));
         }
 
-        $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
-        if (!current_user_can($caps['edit_post'])) {
+        $sheetCaps = new Capabilities(SheetModel::POST_TYPE);
+        if (!current_user_can($sheetCaps->get('edit_post'))) {
             wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'fdsus'));
         }
 
@@ -298,15 +299,15 @@ class Admin
             if ($post->post_status != 'trash') {
                 $actions['fdsus-manage'] = sprintf(
                     '<a href="%s" title="" rel="permalink">%s</a>',
-                    Settings::getManageSignupsPageUrl($post->ID),
+                    esc_url(Settings::getManageSignupsPageUrl($post->ID)),
                     esc_html__('Manage Sign-ups', 'fdsus')
                 );
 
-                $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
-                if (current_user_can($caps['edit_post'])) {
+                $sheetCaps = new Capabilities(SheetModel::POST_TYPE);
+                if (current_user_can($sheetCaps->get('edit_post'))) {
                     $actions['fdsus-copysheet'] = sprintf(
                         '<a href="%s" title="" rel="permalink">%s</a>',
-                        wp_nonce_url(
+                        esc_url(wp_nonce_url(
                             add_query_arg(
                                 array(
                                     'post_type' => SheetModel::POST_TYPE,
@@ -317,7 +318,7 @@ class Admin
                             ),
                             'fdsus-copysheet-' . $post->ID,
                             '_fdsus-nonce'
-                        ),
+                        )),
                         esc_html__('Copy', 'fdsus')
                     );
                 }
@@ -393,7 +394,7 @@ class Admin
     function settingsLink($links)
     {
         $settingsLink = sprintf( '<a href="%s">%s</a>',
-            $this->data->getSettingsUrl(),
+            esc_url($this->data->getSettingsUrl()),
             esc_html__('Settings', 'fdsus')
         );
         array_unshift($links, $settingsLink);

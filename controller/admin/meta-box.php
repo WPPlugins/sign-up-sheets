@@ -240,7 +240,7 @@ class MetaBox
             case 'button':
                 echo sprintf(
                     '<a href="%s" class="button button-secondary %s" id="%s"%s%s>%s</a>',
-                    $o['options']['href'],
+                    esc_url($o['options']['href']),
                     (!empty($o['options']['class'])) ? esc_attr($o['options']['class']) : null,
                     $o['name'],
                     (!empty($o['options']['target'])) ? ' target="' . esc_attr($o['options']['target']) . '"' : null,

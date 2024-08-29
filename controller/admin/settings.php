@@ -6,6 +6,7 @@
 namespace FDSUS\Controller\Admin;
 
 use FDSUS\Lib\Dls\Notice;
+use FDSUS\Model\Capabilities;
 use FDSUS\Model\SettingsMetaBoxes;
 use FDSUS\Model\Settings as SettingsModel;
 use FDSUS\Controller\Migrate;
@@ -60,8 +61,8 @@ class Settings extends PageBase
      */
     public function page()
     {
-        $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
-        if (!current_user_can('manage_options') && !current_user_can($caps['read_post'])) {
+        $sheetCaps = new Capabilities(SheetModel::POST_TYPE);
+        if (!current_user_can('manage_options') && !current_user_can($sheetCaps->get('read_post'))) {
             wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'fdsus'));
         }
         ?>
@@ -151,8 +152,8 @@ class Settings extends PageBase
             wp_die(esc_html__('Invalid request.', 'fdsus'));
         }
 
-        $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
-        if (!current_user_can('manage_options') && !current_user_can($caps['read_post'])) {
+        $sheetCaps = new Capabilities(SheetModel::POST_TYPE);
+        if (!current_user_can('manage_options') && !current_user_can($sheetCaps->get('read_post'))) {
             wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'fdsus'));
         }
 
@@ -228,8 +229,8 @@ class Settings extends PageBase
             wp_die(esc_html__('Invalid request.', 'fdsus'));
         }
 
-        $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
-        if (!current_user_can('manage_options') && !current_user_can($caps['read_post'])) {
+        $sheetCaps = new Capabilities(SheetModel::POST_TYPE);
+        if (!current_user_can('manage_options') && !current_user_can($sheetCaps->get('read_post'))) {
             wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'fdsus'));
         }
 

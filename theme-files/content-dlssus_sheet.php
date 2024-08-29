@@ -14,7 +14,7 @@
  */
 ?>
 
-<div class="dls-sus-sheet">
+<div class="dls-sus-sheet" id="<?php echo get_the_ID() ? 'dls-sus-sheet-' . get_the_ID() : '' ?>">
 
     <h3><?php esc_attr_e('Sign up below...', 'fdsus'); ?></h3>
 

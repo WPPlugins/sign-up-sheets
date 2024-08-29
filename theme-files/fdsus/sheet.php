@@ -18,13 +18,13 @@
 
 <?php if ($args['show_backlink']): ?>
     <p class="dls-sus-backlink">
-        <a href="<?php echo esc_attr(remove_query_arg(array('sheet_id', 'task_id'), $_SERVER['REQUEST_URI'])); ?>">
+        <a href="<?php echo esc_url(remove_query_arg(array('sheet_id', 'task_id'), $_SERVER['REQUEST_URI'])); ?>">
             <?php esc_attr_e('&laquo; View all', 'fdsus'); ?>
         </a>
     </p>
 <?php endif; ?>
 
-<div class="dls-sus-sheet">
+<div class="dls-sus-sheet" id="<?php echo get_the_ID() ? 'dls-sus-sheet-' . get_the_ID() : '' ?>">
 
     <?php fdsus_the_signup_form_response(); ?>
 

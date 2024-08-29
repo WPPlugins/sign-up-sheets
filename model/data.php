@@ -458,9 +458,9 @@ class Data extends Base
     {
         /** @global WP_Roles $wp_roles */
         global $wp_roles;
-        $all_roles = $wp_roles->get_names();
-        if (!is_array($all_roles)) {
-            $all_roles = array();
+        $allRoles = $wp_roles->get_names();
+        if (!is_array($allRoles)) {
+            $allRoles = array();
         }
         $manager_roles = get_option('dls_sus_roles');
         if (!is_array($manager_roles)) {
@@ -468,34 +468,38 @@ class Data extends Base
         }
         $manager_roles[] = 'administrator';
         $manager_roles[] = 'signup_sheet_manager';
-        $caps_all = array(
-            $this->get_add_caps_array(SheetModel::POST_TYPE),
-            $this->get_add_caps_array(TaskModel::POST_TYPE),
-            $this->get_add_caps_array(SignupModel::POST_TYPE)
+
+        $sheetCaps = new Capabilities(SheetModel::POST_TYPE);
+        $taskCaps = new Capabilities(TaskModel::POST_TYPE);
+        $signupCaps = new Capabilities(SignupModel::POST_TYPE);
+        $capsAll = array(
+            $sheetCaps->getAll(),
+            $taskCaps->getAll(),
+            $signupCaps->getAll()
         );
 
-        foreach ($all_roles as $k => $v) {
+        foreach ($allRoles as $k => $v) {
             $role = get_role($k);
             if (is_object($role)) {
                 if (in_array($k, $manager_roles)) {
                     if ($k == 'signup_sheet_manager') {
                         $role->add_cap('read');
                     }
-                    foreach ($caps_all as $caps) {
+                    foreach ($capsAll as $caps) {
                         foreach ($caps as $cap) {
                             $role->add_cap($cap);
                         }
                         reset($caps);
                     }
-                    reset($caps_all);
+                    reset($capsAll);
                 } else {
-                    foreach ($caps_all as $caps) {
+                    foreach ($capsAll as $caps) {
                         foreach ($caps as $cap) {
                             $role->remove_cap($cap);
                         }
                         reset($caps);
                     }
-                    reset($caps_all);
+                    reset($capsAll);
                 }
             }
         }
@@ -509,21 +513,25 @@ class Data extends Base
         /** @global WP_Roles $wp_roles */
         global $wp_roles;
 
-        $caps_all = array(
-            $this->get_add_caps_array(SheetModel::POST_TYPE),
-            $this->get_add_caps_array(TaskModel::POST_TYPE)
+        $sheetCaps = new Capabilities(SheetModel::POST_TYPE);
+        $taskCaps = new Capabilities(TaskModel::POST_TYPE);
+        $signupCaps = new Capabilities(SignupModel::POST_TYPE);
+        $capsAll = array(
+            $sheetCaps->getAll(),
+            $taskCaps->getAll(),
+            $signupCaps->getAll()
         );
 
-        $all_roles = $wp_roles->get_names();
-        foreach ($all_roles as $k => $v) {
+        $allRoles = $wp_roles->get_names();
+        foreach ($allRoles as $k => $v) {
             $role = get_role($k);
-            foreach ($caps_all as $caps) {
+            foreach ($capsAll as $caps) {
                 foreach ($caps as $cap) {
                     $role->remove_cap($cap);
                 }
                 reset($caps);
             }
-            reset($caps_all);
+            reset($capsAll);
         }
     }
 
@@ -547,32 +555,6 @@ class Data extends Base
     public function generate_token()
     {
         return sha1(uniqid(mt_rand(), true));
-    }
-
-    /**
-     * Get add caps array
-     *
-     * @param $cap_type
-     *
-     * @return array
-     */
-    public function get_add_caps_array($cap_type)
-    {
-        return array(
-            'edit_post'              => "edit_{$cap_type}",
-            'read_post'              => "read_{$cap_type}",
-            'delete_post'            => "delete_{$cap_type}",
-            'edit_posts'             => "edit_{$cap_type}s",
-            'edit_others_posts'      => "edit_others_{$cap_type}s",
-            'publish_posts'          => "publish_{$cap_type}s",
-            'read_private_posts'     => "read_private_{$cap_type}s",
-            'delete_posts'           => "delete_{$cap_type}s",
-            'delete_private_posts'   => "delete_private_{$cap_type}s",
-            'delete_published_posts' => "delete_published_{$cap_type}s",
-            'delete_others_posts'    => "delete_others_{$cap_type}s",
-            'edit_private_posts'     => "edit_private_{$cap_type}s",
-            'edit_published_posts'   => "edit_published_{$cap_type}s",
-        );
     }
 
     /**

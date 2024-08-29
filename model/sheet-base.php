@@ -399,8 +399,8 @@ class SheetBase extends Base
     public function isVisibleOnFrontend()
     {
         $frontendStatuses = array('publish');
-        $sheetCaps = $this->data->get_add_caps_array(self::POST_TYPE);
-        if (current_user_can($sheetCaps['read_private_posts'])) {
+        $sheetCaps = new Capabilities(self::POST_TYPE);
+        if (current_user_can($sheetCaps->get('read_private_posts'))) {
             $frontendStatuses[] = 'private';
         }
         return in_array($this->post_status, $frontendStatuses);

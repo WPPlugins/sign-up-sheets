@@ -7,6 +7,7 @@ namespace FDSUS\Controller\Admin;
 
 use FDSUS\Id;
 use FDSUS\Lib\Dls\Notice;
+use FDSUS\Model\Capabilities;
 use FDSUS\Model\Data;
 use FDSUS\Model\Sheet as SheetModel;
 use FDSUS\Model\Task as TaskModel;
@@ -40,13 +41,13 @@ class EditSignupPage extends PageBase
      */
     public function menu()
     {
-        $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
+        $sheetCaps = new Capabilities(SheetModel::POST_TYPE);
 
         add_submenu_page(
             '',
             esc_html__('Edit Sign-up', 'fdsus'),
             '',
-            $caps['edit_posts'],
+            $sheetCaps->get('edit_posts'),
             $this->menuSlug,
             array(&$this, 'page')
         );
@@ -57,8 +58,8 @@ class EditSignupPage extends PageBase
      */
     public function page()
     {
-        $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
-        if (!current_user_can($caps['edit_posts'])) {
+        $sheetCaps = new Capabilities(SheetModel::POST_TYPE);
+        if (!current_user_can($sheetCaps->get('edit_posts'))) {
             wp_die(esc_html__('You do not have sufficient permissions to access this page.'));
         }
 
@@ -190,8 +191,8 @@ class EditSignupPage extends PageBase
             return;
         }
 
-        $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
-        if (!current_user_can($caps['edit_posts'])) {
+        $sheetCaps = new Capabilities(SheetModel::POST_TYPE);
+        if (!current_user_can($sheetCaps->get('edit_posts'))) {
             wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'fdsus'));
         }
 
@@ -257,8 +258,8 @@ class EditSignupPage extends PageBase
             return;
         }
 
-        $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
-        if (!current_user_can($caps['edit_posts'])) {
+        $sheetCaps = new Capabilities(SheetModel::POST_TYPE);
+        if (!current_user_can($sheetCaps->get('edit_posts'))) {
             wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'fdsus'));
         }
 

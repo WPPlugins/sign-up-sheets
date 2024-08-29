@@ -6,6 +6,7 @@
 namespace FDSUS\Controller\Admin;
 
 use FDSUS\Id;
+use FDSUS\Model\Capabilities;
 use FDSUS\Model\Data;
 use FDSUS\Model\Sheet as SheetModel;
 use FDSUS\Lib\Dls\Notice;
@@ -30,13 +31,13 @@ class ManageSignups extends PageBase
      */
     public function menu()
     {
-        $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
+        $sheetCaps = new Capabilities(SheetModel::POST_TYPE);
 
         add_submenu_page(
             '',
             esc_html__('Manage Sign-ups', 'fdsus'),
             esc_html__('Manage Sign-ups', 'fdsus'),
-            $caps['read_post'],
+            $sheetCaps->get('read_post'),
             $this->menuSlug,
             array(&$this, 'page')
         );
@@ -47,8 +48,8 @@ class ManageSignups extends PageBase
      */
     public function page()
     {
-        $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
-        if (!current_user_can($caps['read_post'])) {
+        $sheetCaps = new Capabilities(SheetModel::POST_TYPE);
+        if (!current_user_can($sheetCaps->get('read_post'))) {
             wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'fdsus'));
         }
 
@@ -162,7 +163,7 @@ class ManageSignups extends PageBase
     {
         echo sprintf(
             '<a href="%s" id="dls-sus-manage-signups" class="quick-info-item">%s</a>',
-            admin_url(
+            esc_url(admin_url(
                 add_query_arg(
                     array(
                         'post_type' => SheetModel::POST_TYPE,
@@ -170,7 +171,7 @@ class ManageSignups extends PageBase
                         'sheet_id'  => (int)$post->ID
                     ), 'edit.php'
                 )
-            ),
+            )),
             esc_html__('Manage Sign-ups', 'fdsus')
         );
     }

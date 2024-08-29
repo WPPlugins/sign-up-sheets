@@ -54,13 +54,13 @@
                 ?>
                 <tr<?php echo(($openSpots === 0) ? ' class="filled"' : '') ?>>
                     <td class="column-title">
-                        <a href="<?php echo get_the_permalink($sheet->ID); ?>"><?php echo wp_kses_post($sheet->post_title); ?></a>
+                        <a href="<?php echo esc_url(get_the_permalink($sheet->ID)); ?>"><?php echo wp_kses_post($sheet->post_title); ?></a>
                     </td>
                     <td class="column-date"><?php echo esc_html($displayDate); ?></td>
                     <td class="column-open_spots"><?php echo (int)$openSpots; ?></td>
                     <td class="column-view_link">
                         <?php if ($openSpots > 0): ?>
-                            <a href="<?php echo get_the_permalink($sheet->ID); ?>" class="fdsus-signup-cta"><?php esc_html_e('View &amp; sign-up', 'fdsus'); ?><span class="sr-only"> <?php
+                            <a href="<?php echo esc_url(get_the_permalink($sheet->ID)); ?>" class="fdsus-signup-cta"><?php esc_html_e('View &amp; sign-up', 'fdsus'); ?><span class="sr-only"> <?php
                                 /* translators: %s is replaced with the sheet title */
                                 echo esc_html(sprintf(__('for %s', 'fdsus'), $sheet->post_title)); ?></span></a>
                         <?php else: ?>

@@ -217,6 +217,7 @@ class SignUpForm extends Base
             'states'              => $states->get(),
             'submit_button_text'  => $submitButtonText,
             'go_back_url'         => $goBackUrl,
+            'signup_link_hash'    => Settings::maybeGetSignUpLinkHash($sheet->ID)
         );
         dlssus_get_template_part('fdsus/sign-up-form', null, true, $args);
         return ob_get_clean();

@@ -416,7 +416,7 @@ class TaskTable extends Base
                                         <i class="dashicons dashicons-trash" aria-hidden="true"></i>
                                     </a>
                                 </span>
-                                <a href="' . Settings::getAdminEditSignupPageUrl($signup->ID, $_GET['sheet_id']) . '">
+                                <a href="' . esc_url(Settings::getAdminEditSignupPageUrl($signup->ID, $_GET['sheet_id'])) . '">
                                     <span class="sr-only">' . __('Edit', 'fdsus') . '</span>
                                     <i class="dashicons dashicons-edit" aria-hidden="true"></i>
                                 </a>
@@ -512,7 +512,7 @@ class TaskTable extends Base
                         $signupLink = esc_html__('(empty)', 'fdsus');
                         if (is_admin()) {
                             $signupLink .= '
-                                <a href="' . Settings::getAdminEditSignupPageUrl($task->ID, $_GET['sheet_id'], 'add') . '">
+                                <a href="' . esc_url(Settings::getAdminEditSignupPageUrl($task->ID, $_GET['sheet_id'], 'add')) . '">
                                     <span class="sr-only">' . __('Add Sign-up', 'fdsus') . '</span>
                                     <i class="dashicons dashicons-plus" aria-hidden="true"></i>
                                 </a>';
@@ -574,7 +574,7 @@ class TaskTable extends Base
 
         // Build Table
         ?>
-        <form action="<?php echo $formUrl; ?>" method="post" id="sus_form" class="fdsus-form">
+        <form action="<?php echo esc_url($formUrl); ?>" method="post" id="sus_form" class="fdsus-form">
             <table class="dls-sus-tasks <?php echo is_admin() ? 'wp-list-table widefat' : null; ?>">
                 <thead><?php echo $header; ?></thead>
                 <tfoot><?php echo $header; ?></tfoot>

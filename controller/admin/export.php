@@ -6,6 +6,7 @@
 namespace FDSUS\Controller\Admin;
 
 use FDSUS\Id;
+use FDSUS\Model\Capabilities;
 use FDSUS\Model\Data;
 use FDSUS\Model\Sheet as SheetModel;
 use FDSUS\Model\Signup as SignupModel;
@@ -45,7 +46,7 @@ class Export
     {
         $views['export_all'] = sprintf(
             '<a href="%s">%s</a>',
-            admin_url(
+            esc_url(admin_url(
                 add_query_arg(
                     array(
                         'post_type' => SheetModel::POST_TYPE,
@@ -53,7 +54,7 @@ class Export
                         'action'    => $this->action
                     ), 'edit.php'
                 )
-            ),
+            )),
             esc_html__('Export All as CSV', 'fdsus')
         );
         return $views;
@@ -78,7 +79,7 @@ class Export
     {
         echo sprintf(
             '<a href="%s" id="dls-sus-export-sheet" class="quick-info-item">%s</a>',
-            $this->getExportUrl($post),
+            esc_url($this->getExportUrl($post)),
             esc_html__('Export as CSV', 'fdsus')
         );
     }
@@ -92,7 +93,7 @@ class Export
     {
         echo sprintf(
             '<a href="%s" class="add-new-h2 page-title-action"><span class="dashicons dashicons-download"></span> %s</a>',
-            $this->getExportUrl($sheet),
+            esc_url($this->getExportUrl($sheet)),
             esc_html__('Export as CSV', 'fdsus')
         );
     }
@@ -115,8 +116,8 @@ class Export
             return;
         }
 
-        $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
-        if (!current_user_can('manage_options') && !current_user_can($caps['read_post'])) {
+        $sheetCaps = new Capabilities(SheetModel::POST_TYPE);
+        if (!current_user_can('manage_options') && !current_user_can($sheetCaps->get('read_post'))) {
             wp_die(esc_html__('You do not have sufficient permissions to export.', 'fdsus'));
         }
 

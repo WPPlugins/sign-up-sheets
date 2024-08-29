@@ -8,7 +8,7 @@
  * @subpackage  Sign_Up_Sheets
  * @see         https://www.fetchdesigns.com/sign-up-sheets-pro-overriding-templates-in-your-theme/
  * @since       2.2 (plugin version)
- * @version     1.1.0 (template file version)
+ * @version     1.1.1 (template file version)
  */
 
 /** @var array $args */
@@ -18,12 +18,15 @@
 /** @var array $initial */
 /** @var string $submit_button_text */
 /** @var string $go_back_url */
+/** @var string $signup_link_hash */
+/** @var array $states */
+/** @var string $multi_tag */
 extract($args);
 
 dlssus_get_template_part((fdsus_is_pro() ? 'pro/' : '') . 'fdsus/sign-up-form-header', null, true, $args);
 ?>
 
-<form id="fdsus-signup-form" name="dls-sus-signup-form" method="post" action="<?php echo esc_url(fdsus_current_url()); ?>" class="dls-sus-signup-form">
+<form id="fdsus-signup-form" name="dls-sus-signup-form" method="post" action="<?php echo esc_url(fdsus_current_url() . $signup_link_hash); ?>" class="dls-sus-signup-form">
     <p>
         <label for="signup_firstname" class="signup_firstname">
             <?php esc_html_e('First Name', 'fdsus'); ?>
@@ -32,7 +35,7 @@ dlssus_get_template_part((fdsus_is_pro() ? 'pro/' : '') . 'fdsus/sign-up-form-he
         <input type="text" id="signup_firstname" class="signup_firstname" name="signup_firstname"
                maxlength="100" required aria-required="true" autocomplete="given-name"
                value="<?php echo esc_attr($initial['firstname']); ?>"/>
-        <?php echo $args['multi_tag']; ?>
+        <?php echo $multi_tag; ?>
     </p>
 
     <p>
@@ -111,7 +114,7 @@ dlssus_get_template_part((fdsus_is_pro() ? 'pro/' : '') . 'fdsus/sign-up-form-he
             <select id="signup_state" class="signup_state" name="signup_state" <?php if ($sheet->isAddressRequired()) echo 'required aria-required="true"'; ?> autocomplete="address-level1">
                 <option value=""></option>
                 <?php
-                foreach ($args['states'] as $abbr => $name) {
+                foreach ($states as $abbr => $name) {
                     $selected = ($initial['state'] == $abbr) ? ' selected="selected"' : null;
                     echo sprintf( '<option value="%s"%s>%s</option>', $abbr, $selected, $abbr);
                 }

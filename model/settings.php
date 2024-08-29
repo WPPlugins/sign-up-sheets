@@ -146,13 +146,35 @@ class Settings extends SettingsParent
     }
 
     /**
-     * Is spam honeypot disabled?
+     * Is email validation enabled?
      *
      * @return bool
      */
     public static function isEmailValidationEnabled()
     {
         return get_option('dls_sus_deactivate_email_validation') !== 'true';
+    }
+
+    /**
+     * Is sign-up link hash enabled?
+     *
+     * @return bool
+     */
+    public static function isSignUpLinkHashEnabled()
+    {
+        return get_option('fdsus_disable_signup_link_hash') !== 'true';
+    }
+
+    /**
+     * If enabled, get the sign-up link hash string
+     *
+     * @param int $sheetId
+     *
+     * @return string
+     */
+    public static function maybeGetSignUpLinkHash($sheetId)
+    {
+        return Settings::isSignUpLinkHashEnabled() ? '#dls-sus-sheet-' . $sheetId : '';
     }
 
     /**

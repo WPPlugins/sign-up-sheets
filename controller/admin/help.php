@@ -5,6 +5,7 @@
 
 namespace FDSUS\Controller\Admin;
 
+use FDSUS\Model\Capabilities;
 use WP_Error;
 use FDSUS\Id;
 use FDSUS\Model\Data;
@@ -34,13 +35,13 @@ class Help
      */
     public function menu()
     {
-        $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
+        $sheetCaps = new Capabilities(SheetModel::POST_TYPE);
 
         add_submenu_page(
             'edit.php?post_type=' . SheetModel::POST_TYPE,
             esc_html__('Sign-up Sheets Help', 'fdsus'),
             esc_html__('Help', 'fdsus'),
-            $caps['read_post'],
+            $sheetCaps->get('read_post'),
             Id::PREFIX . '-help',
             array(&$this, 'page')
         );
@@ -51,8 +52,8 @@ class Help
      */
     public function page()
     {
-        $caps = $this->data->get_add_caps_array(SheetModel::POST_TYPE);
-        if (!current_user_can($caps['read_post'])) {
+        $sheetCaps = new Capabilities(SheetModel::POST_TYPE);
+        if (!current_user_can($sheetCaps->get('read_post'))) {
             wp_die(esc_html__('You do not have sufficient permissions to access this page.'));
         }
 
@@ -74,9 +75,9 @@ class Help
 
         <h3>Need Help?</h3>
         <ol>
-            <li>View the <a href="https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/#faq" target="_blank">Frequently Asked Questions</a></li>
+            <li>View the <a href="https://www.fetchdesigns.com/sign-up-sheets-wordpress-plugin/#faq">Frequently Asked Questions</a></li>
             <li>View and post questions on the <a href="https://www.fetchdesigns.com/forums/forum/sign-up-sheets-support/">Support Forum</a></li>
-            <li>Didn't find your answer with any of the above options? <a href="https://www.fetchdesigns.com/contact/" target="_blank">Email Fetch Designs</a></li>
+            <li>Didn't find your answer with any of the above options? <a href="https://www.fetchdesigns.com/contact/">Email Fetch Designs</a></li>
         </ol>
 
         <?php
@@ -143,7 +144,7 @@ class Help
                     'We may request this information to help us troubleshoot your support request. You can now find this under',
                     'fdsus'
                 ),
-                admin_url('site-health.php?tab=debug'),
+                esc_url(admin_url('site-health.php?tab=debug')),
                 esc_html__('Tools > Site Health > Info', 'fdsus')
             ) ?></p>
         <textarea readonly="readonly" class="dls-sus-system-info" rows="1" onclick="this.focus(); this.select();"><?php esc_html_e('System information has moved to Tools > Site Health > Info', 'fdsus') ?></textarea>
@@ -172,7 +173,7 @@ class Help
                         '<a href="https://wordpress.org/plugins/mailgun/">Mailgun for WordPress plugin</a>'
                     ) ?></li>
             </ol>
-            <form method="post" action="<?php echo $_SERVER['REQUEST_URI'] ?>" class="dlssus-email-test">
+            <form method="post" action="<?php echo esc_url($_SERVER['REQUEST_URI']) ?>" class="dlssus-email-test">
                 <fieldset>
                     <p>
                         <label for="from"><?php esc_html_e('From', 'fdsus') ?></label><br />

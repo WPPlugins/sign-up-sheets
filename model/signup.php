@@ -182,7 +182,7 @@ class Signup extends SignupParent
             && $task->isEmailOnTask($fields['signup_email'])
         ) {
             $msg = esc_html__('You have already signed up for this task.  Do you want to sign up again?', 'fdsus') . '
-                <form method="post" action="' . $this->getCurrentUrl(true) . '">';
+                <form method="post" action="' . esc_url($this->getCurrentUrl(true) . Settings::maybeGetSignUpLinkHash($sheet->ID)) . '">';
 
             foreach ($fields as $key => $value) {
                 if (is_array($value)) {
@@ -207,7 +207,7 @@ class Signup extends SignupParent
                     <input type="hidden" name="double_signup" value="1" />
                     <input type="hidden" name="mode" value="submitted" />
                     <input type="submit" name="Submit" class="button-primary wp-block-button__link wp-element-button dls-sus-double-signup-confirm-button" value="' . esc_html__('Yes, sign me up', 'fdsus') . '" />
-                    <a href="' . fdsus_back_to_sheet_url($task->ID) . '">' . esc_html__('No, thanks', 'fdsus') . '</a>
+                    <a href="' . esc_url(fdsus_back_to_sheet_url($task->ID)) . '">' . esc_html__('No, thanks', 'fdsus') . '</a>
                 </form>
             ';
 

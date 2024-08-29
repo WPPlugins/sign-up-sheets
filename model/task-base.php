@@ -501,8 +501,8 @@ class TaskBase extends Base
             '<a href="%s" class="fdsus-signup-cta">%s</a>',
             add_query_arg(
                 array('task_id' => $this->ID),
-                remove_query_arg(array('action', 'status', 'tasks', 'signups', 'remove_spot_task_id', '_susnonce'))
-            ),
+                esc_url(remove_query_arg(array('action', 'status', 'tasks', 'signups', 'remove_spot_task_id', '_susnonce')))
+            ) . Settings::maybeGetSignUpLinkHash($this->post_parent),
             $linkText
         );
     }

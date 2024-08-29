@@ -5,6 +5,7 @@ namespace FDSUS\Model;
 use FDSUS\Id;
 use FDSUS\Model\Sheet as SheetModel;
 use FDSUS\Model\Task as TaskModel;
+use FDSUS\Model\Signup as SignupModel;
 use wpdb;
 use WP_Post;
 
@@ -127,12 +128,26 @@ class Base
         }
 
         $cleanedFields = array();
-        foreach ($input AS $k => $v) {
+        foreach ($input as $k => $v) {
             $cleanedKey = $k;
+
+            // Disallow sending the user ID if not an admin with proper permissions
+            $signupCaps = new Capabilities(SignupModel::POST_TYPE);
+            if ($k === 'signup_user_id'
+                && (
+                    !is_admin()
+                    || !current_user_can($signupCaps->get('edit_post'))
+                )
+            ) {
+                continue;
+            }
+
             if ($prefix === false || (substr($k, 0, strlen($prefix)) == $prefix)) {
-                $pos = strpos($k, $prefix);
-                if ($pos !== false) {
-                    $cleanedKey = substr_replace($k, '', $pos, strlen($prefix));
+                if (!empty($prefix)) {
+                    $pos = strpos($k, $prefix);
+                    if ($pos !== false) {
+                        $cleanedKey = substr_replace($k, '', $pos, strlen($prefix));
+                    }
                 }
 
                 $cleanedFields[$cleanedKey] = ($prefix == 'signup_' && !is_array($v))

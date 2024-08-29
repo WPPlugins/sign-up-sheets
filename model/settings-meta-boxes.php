@@ -294,6 +294,13 @@ class SettingsMetaBoxes
                     'order' => 50
                 ),
                 array(
+                    'label' => esc_html__('Disable sign-up link auto-scroll to sheet (hash in sign-up link)', 'fdsus'),
+                    'name'  => 'fdsus_disable_signup_link_hash',
+                    'type'  => 'checkbox',
+                    'note'  => esc_html__('The hash on the sign-up link is useful especially on longer pages where sheets are embedded further down the page or where the sheet description is longer.  When the feature is enabled and the user clicks the sign-up link, it includes a `#` hash to and ID pointing to that same location where the sign-up form will appear on the next page.', 'fdsus'),
+                    'order' => 55
+                ),
+                array(
                     'label' => esc_html__('Sign-up Success Message Receipt', 'fdsus'),
                     'name'  => 'dls_sus_signup_receipt',
                     'type'  => 'checkbox',
