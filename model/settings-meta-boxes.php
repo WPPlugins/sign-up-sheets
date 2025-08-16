@@ -611,7 +611,12 @@ class SettingsMetaBoxes
                     'name' => 'dls_sus_rerun_migrate',
                     'type' => 'button',
                     'note' => '<span id="dlssus-rerun-migrate"></span>',
-                    'options' => array('href' => add_query_arg('migrate', 'rerun-2.1', $this->data->getSettingsUrl()))),
+                    'options' => array('href' => wp_nonce_url(
+                        add_query_arg('migrate', 'rerun-2.1', $this->data->getSettingsUrl()),
+                        'fdsus-migrate-rerun',
+                        '_fdsus-migrate-nonce'
+                    ))
+                ),
                 array(
                     'label' => esc_html__('Display Detailed Errors', 'sign-up-sheets'),
                     'name' => 'dls_sus_detailed_errors',

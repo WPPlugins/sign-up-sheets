@@ -2,7 +2,7 @@
 Contributors: fetchdesigns
 Tags: sign up, volunteer, non-profit, signup, sign-up
 Tested up to: 6.8
-Stable tag: 2.3.3
+Stable tag: 2.3.3.1
 License: GPLv2 or later
 
 An online sign-up sheet manager where your users can sign up for tasks.
@@ -104,6 +104,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Upgrade Notice ==
 
+= 2.3.3.1 | 2025-08-15 =
+* Added CSRF protection for legacy re-run migration feature for users upgrading from an old 1.x version of the plugin.
+
 = 2.3.3 | 2025-08-15 =
 * Added support for cache flushing when sign-ups occur for WP Rocket, WP Engine, GoDaddy Managed WordPress MU System Plugin, SiteGround Optimizer, Nginx Helper, Kinsta, Cloudflare plugin, and core object cache.
 * Updated all PHP files to add a missing `ABSPATH` check to prevent direct access.
@@ -167,6 +170,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 2.3.3.1 | 2025-08-15 =
+* Added CSRF protection for legacy re-run migration feature for users upgrading from an old 1.x version of the plugin.
+
 
 = 2.3.3 | 2025-08-15 =
 * Added support for cache flushing when sign-ups occur for WP Rocket, WP Engine, GoDaddy Managed WordPress MU System Plugin, SiteGround Optimizer, Nginx Helper, Kinsta, Cloudflare plugin, and core object cache.
