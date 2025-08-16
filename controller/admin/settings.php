@@ -5,6 +5,8 @@
 
 namespace FDSUS\Controller\Admin;
 
+if (!defined('ABSPATH')) exit; // Exit if accessed directly
+
 use FDSUS\Lib\Dls\Notice;
 use FDSUS\Model\Capabilities;
 use FDSUS\Model\SettingsMetaBoxes;

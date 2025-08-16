@@ -5,6 +5,8 @@
 
 namespace FDSUS\Model;
 
+if (!defined('ABSPATH')) exit; // Exit if accessed directly
+
 use FDSUS\Id as Id;
 use FDSUS\Model\Settings\SheetOrder;
 use FDSUS\Model\SheetCollection as SheetCollectionModel;
@@ -483,6 +485,13 @@ class SettingsMetaBoxes
                                 . esc_html__('If you just enabled/disabled this, you may need to refresh this page to see the updated "Next scheduled check"', 'sign-up-sheets')
                             . '</li>'
                         . '</ul>',
+                    'pro' => true
+                ),
+                array(
+                    'label' => esc_html__('Enable Reminders on all Auto-Clearing Sheets', 'sign-up-sheets'),
+                    'name'  => 'fdsus_reminder_email_on_auto_clear',
+                    'type'  => 'checkbox',
+                    'note'  => esc_html__('If Auto-Clearing is enabled, reminder emails will be sent based on the dates they will be auto-cleared.  For example, if you have a sheet that auto-clears every Friday and your reminders are set to be sent 1 day prior, those sheets will have a reminder email sent every Thursday.  Without this enabled, reminders will only be sent for sheets with a sheet or task date set.', 'sign-up-sheets'),
                     'pro' => true
                 ),
                 array(
